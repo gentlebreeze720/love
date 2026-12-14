@@ -24,10 +24,12 @@
 .flip{display:block;width:100%;margin-top:24px;padding:0;border:none;background:transparent;text-align:left;color:inherit;perspective:1400px}
 .flip-in{position:relative;display:block;height:240px;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 .flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;padding:24px 28px;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.face{position:absolute;inset:0;padding:24px 28px;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
 .face.front{background:#F5F5F5}
 .face.back{background:#FFFFFF;border:2px solid #111111;transform:rotateY(180deg)}
-.face .hint{margin-top:auto;align-self:flex-end;font-family:'JetBrains Mono',monospace;font-size:13px;color:#6B6B6B}
+.corner{position:absolute;right:0;bottom:0;width:40px;height:40px;border-top-left-radius:8px;background:linear-gradient(135deg,#F5F5F5 50%,#D9D9D9 50%);box-shadow:-2px -2px 5px rgba(0,0,0,.06);transition:width .2s ease,height .2s ease}
+.face.back .corner{background:linear-gradient(135deg,#FFFFFF 50%,#111111 50%);box-shadow:none}
+.flip:hover .corner{width:48px;height:48px}
 @media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
 .info{flex:1 1 360px;min-width:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
 .info div{padding:14px 0;border-top:1px solid #E4E4E4}
@@ -80,7 +82,7 @@ table.c tbody tr:last-child td{border-bottom:none}
 <script>
 // 선수 정보 — image/gallery에 사진 주소를 넣으면 표시됩니다.
 const players = {
-  1: { ign: '', redact: true, name: '류빛가람', pos: '패스파인더', debut: '2019.11.16', birthday: '11.28', truth: '실상 글을 적는 자리입니다.',
+  1: { ign: '', redact: true, name: '류빛가람', pos: '패스파인더', debut: '2019.11.16', birthday: '02.11.28', truth: '실상 글을 적는 자리입니다.',
        span: '2019 – 2022',
        seasons: [
          { year: 2019, note: '1군 승격' },
@@ -89,7 +91,7 @@ const players = {
          { year: 2022, note: '계약 만료' }
        ],
        intro: '소개글 준비 중입니다.', image: '', gallery: [] },
-  2: { ign: 'VEXA', redact: false, name: '임열해', pos: '원거리 딜러', debut: '2017.11.16', birthday: '09.18', truth: '실상 글을 적는 자리입니다.',
+  2: { ign: 'VEXA', redact: false, name: '임열해', pos: '원거리 딜러', debut: '2017.11.16', birthday: '00.09.18', truth: '실상 글을 적는 자리입니다.',
        span: '2017 – 2020',
        seasons: [
          { year: 2017, note: '1군 승격' },
@@ -126,8 +128,8 @@ function render() {
       </dl>
       <button type="button" class="flip" id="flip" aria-pressed="false" aria-label="선수 소개 카드 뒤집기">
         <span class="flip-in">
-          <span class="face front"><span style="font-size:13px;font-weight:700">선수 소개</span><span style="margin-top:10px;font-size:15px;line-height:1.9;color:#444444">${p.intro}</span><span class="hint">True ↻</span></span>
-          <span class="face back"><span class="mono" style="font-size:12px;letter-spacing:.1em">TRUE</span><span style="margin-top:10px;font-size:15px;line-height:1.9;color:#111111;font-weight:700">${p.truth}</span><span class="hint">↻</span></span>
+          <span class="face front"><span style="font-size:13px;font-weight:700">선수 소개</span><span style="margin-top:10px;font-size:15px;line-height:1.9;color:#444444">${p.intro}</span><span class="corner" aria-hidden="true"></span></span>
+          <span class="face back"><span class="mono" style="font-size:12px;letter-spacing:.1em">TRUE</span><span style="margin-top:10px;font-size:15px;line-height:1.9;color:#111111;font-weight:700">${p.truth}</span><span class="corner" aria-hidden="true"></span></span>
         </span>
       </button>`;
     const flip = document.getElementById('flip');
