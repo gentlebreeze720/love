@@ -18,6 +18,17 @@
 .ptabs button{min-height:52px;padding:0 22px;border:none;border-bottom:3px solid transparent;background:transparent;font-size:15px;font-weight:700;color:#6B6B6B}
 .ptabs button.on{color:#111111;border-bottom-color:#111111}
 .panel{margin-top:28px}
+.info5{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));column-gap:16px}
+.info5 div{padding:14px 16px 14px 0;border-top:1px solid #E4E4E4}
+.info5 dt{font-size:12px;color:#6B6B6B}.info5 dd{margin:4px 0 0;font-size:16px}
+.flip{display:block;width:100%;margin-top:24px;padding:0;border:none;background:transparent;text-align:left;color:inherit;perspective:1400px}
+.flip-in{position:relative;display:block;height:240px;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;padding:24px 28px;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.face.front{background:#F5F5F5}
+.face.back{background:#FFFFFF;border:2px solid #111111;transform:rotateY(180deg)}
+.face .hint{margin-top:auto;align-self:flex-end;font-family:'JetBrains Mono',monospace;font-size:13px;color:#6B6B6B}
+@media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
 .info{flex:1 1 360px;min-width:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
 .info div{padding:14px 0;border-top:1px solid #E4E4E4}
 .info dt{font-size:12px;color:#6B6B6B}.info dd{margin:4px 0 0;font-size:16px}
@@ -69,7 +80,7 @@ table.c tbody tr:last-child td{border-bottom:none}
 <script>
 // 선수 정보 — image/gallery에 사진 주소를 넣으면 표시됩니다.
 const players = {
-  1: { ign: '', redact: true, name: '류빛가람', pos: '패스파인더', debut: '2019.11.16',
+  1: { ign: '', redact: true, name: '류빛가람', pos: '패스파인더', debut: '2019.11.16', birthday: '11.28', truth: '실상 글을 적는 자리입니다.',
        span: '2019 – 2022',
        seasons: [
          { year: 2019, note: '1군 승격' },
@@ -78,7 +89,7 @@ const players = {
          { year: 2022, note: '계약 만료' }
        ],
        intro: '소개글 준비 중입니다.', image: '', gallery: [] },
-  2: { ign: 'VEXA', redact: false, name: '임열해', pos: '원거리 딜러', debut: '2017.11.16',
+  2: { ign: 'VEXA', redact: false, name: '임열해', pos: '원거리 딜러', debut: '2017.11.16', birthday: '09.18', truth: '실상 글을 적는 자리입니다.',
        span: '2017 – 2020',
        seasons: [
          { year: 2017, note: '1군 승격' },
@@ -106,17 +117,21 @@ function render() {
 
   const panel = document.getElementById('panel');
   if (tab === 'profile') {
-    panel.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:32px">
-      <dl class="info">
+    panel.innerHTML = `<dl class="info5">
         <div><dt>본명</dt><dd>${p.name}</dd></div>
         <div><dt>포지션</dt><dd>${p.pos}</dd></div>
         <div><dt>데뷔</dt><dd>${p.debut}</dd></div>
         <div><dt>로스터 기간</dt><dd>${p.span}</dd></div>
+        <div><dt>생일</dt><dd>${p.birthday}</dd></div>
       </dl>
-      <div style="flex:1 1 360px;min-width:0;padding:20px 24px;border-radius:14px;background:#F5F5F5">
-        <div style="font-size:13px;font-weight:700">선수 소개</div>
-        <p style="margin:8px 0 0;font-size:14px;line-height:1.8;color:#444444">${p.intro}</p>
-      </div></div>`;
+      <button type="button" class="flip" id="flip" aria-pressed="false" aria-label="선수 소개 카드 뒤집기">
+        <span class="flip-in">
+          <span class="face front"><span style="font-size:13px;font-weight:700">선수 소개</span><span style="margin-top:10px;font-size:15px;line-height:1.9;color:#444444">${p.intro}</span><span class="hint">True ↻</span></span>
+          <span class="face back"><span class="mono" style="font-size:12px;letter-spacing:.1em">TRUE</span><span style="margin-top:10px;font-size:15px;line-height:1.9;color:#111111;font-weight:700">${p.truth}</span><span class="hint">↻</span></span>
+        </span>
+      </button>`;
+    const flip = document.getElementById('flip');
+    flip.addEventListener('click', () => flip.setAttribute('aria-pressed', flip.getAttribute('aria-pressed') !== 'true'));
   } else if (tab === 'career') {
     panel.innerHTML = `<div style="overflow-x:auto"><table class="c">
       <thead><tr><th scope="col" style="width:20%">시즌</th><th scope="col" style="width:25%">소속</th><th scope="col" style="width:55%">기록</th></tr></thead>
