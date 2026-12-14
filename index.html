@@ -35,6 +35,12 @@ header{height:76px;flex:none;padding:0 40px;display:flex;align-items:center;just
 .banner .empty-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5A6690;font-size:14px;font-weight:700}
 .tag{position:absolute;right:14px;top:12px;padding:5px 10px;background:#2F45D0;color:#FFFFFF;font-size:12px;letter-spacing:.06em;display:none}
 .row.on.filled .tag{display:block}
+.info{width:100%;margin-bottom:12px;padding:18px 20px;display:block;text-align:left;color:inherit;border-radius:16px;border:2px solid #D5DAE6;background:#F7F8FC;opacity:0;animation:slide .5s ease 3.1s both}
+.info[aria-expanded="true"]{border-color:#16205A;background:#FFFFFF}
+.info-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.info-tag{padding:5px 10px;background:#16205A;color:#FFFFFF;font-size:13px;letter-spacing:.08em}
+.info-body{display:none;margin-top:14px;font-size:14px;line-height:1.8;color:#2A3D66;white-space:pre-line}
+.info[aria-expanded="true"] .info-body{display:block}
 .slotlabel{padding:4px 10px;border:1px solid #B5BDD3;color:#5A6690;font-size:12px;font-weight:700}
 footer{height:96px;flex:none;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid #D5DAE6;background:#F7F8FC;animation:up .5s ease 3.6s both}
 .btn-ghost{min-height:52px;padding:0 20px;border:1px solid #D5DAE6;border-radius:4px;background:#FFFFFF;color:#3A4A86;font-size:14px;font-weight:700}
@@ -67,11 +73,17 @@ footer{height:96px;flex:none;padding:0 40px;display:flex;align-items:center;just
 </header>
 
 <div class="sub">
-<span style="font-size:18px;color:#3A4A86">캐릭터 <b>2</b> / 6</span>
+<span style="font-size:18px;color:#3A4A86">캐릭터 <b>2</b></span>
 <span style="font-size:13px;color:#5A6690">캐릭터를 누르면 선택됩니다</span>
 </div>
 
-<div class="list" id="list"></div>
+<div class="list" id="list">
+<button type="button" class="info" id="info" aria-expanded="false">
+<span class="info-head"><span style="display:flex;align-items:center;gap:14px"><span class="info-tag pixel">INFO</span><span style="font-size:16px;font-weight:900;color:#16205A">성향</span></span><span class="pixel" id="infoHint" style="font-size:12px;color:#5A6690">OPEN +</span></span>
+<span class="info-body">[성향글을 적는 자리입니다.
+두 캐릭터의 성향이나 관계를 자유롭게 적어 주세요.]</span>
+</button>
+</div>
 
 <footer>
 <div style="min-width:0">
@@ -98,11 +110,17 @@ footer{height:96px;flex:none;padding:0 40px;display:flex;align-items:center;just
 const characters = [
   { name: '무음', cls: '검귀', lv: 277, image: '', link: '' },
   { name: '벡사', cls: '호렌', lv: 270, image: '', link: 'roster.html' },
-  null, null, null, null
 ];
 const star = '<svg viewBox="0 0 40 40" style="width:40px;height:40px"><path d="M20 3 L23.5 16.5 L37 20 L23.5 23.5 L20 37 L16.5 23.5 L3 20 L16.5 16.5 Z" fill="currentColor"/></svg>';
 const plus = '<svg viewBox="0 0 40 40" style="width:32px;height:32px"><path d="M20 8 V32 M8 20 H32" stroke="#A9B3CF" stroke-width="3" stroke-linecap="round"/></svg>';
 const list = document.getElementById('list');
+const infoBtn = document.getElementById('info');
+infoBtn.addEventListener('click', () => {
+  const open = infoBtn.getAttribute('aria-expanded') !== 'true';
+  infoBtn.setAttribute('aria-expanded', open);
+  document.getElementById('infoHint').textContent = open ? 'CLOSE −' : 'OPEN +';
+});
+const rows = [];
 let sel = 0;
 characters.forEach((c, i) => {
   const b = document.createElement('button');
@@ -119,10 +137,11 @@ characters.forEach((c, i) => {
        <div class="banner empty"><span class="empty-label">+ 새 캐릭터 생성</span></div>`;
   b.addEventListener('click', () => select(i));
   list.appendChild(b);
+  rows.push(b);
 });
 function select(i) {
   sel = i;
-  [...list.children].forEach((el, j) => { el.classList.toggle('on', j === i); el.setAttribute('aria-pressed', j === i); });
+  rows.forEach((el, j) => { el.classList.toggle('on', j === i); el.setAttribute('aria-pressed', j === i); });
   const c = characters[i];
   document.getElementById('selName').textContent = c ? c.name : '빈 슬롯 ' + (i + 1);
   document.getElementById('selMeta').textContent = c ? c.cls + ' · Lv.' + c.lv : '새 캐릭터를 생성할 수 있습니다';
