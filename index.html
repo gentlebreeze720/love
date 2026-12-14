@@ -24,8 +24,8 @@ header{height:76px;flex:none;padding:0 40px;display:flex;align-items:center;just
 .row.on{border-color:#2F45D0;background:#FFFFFF}
 .icon{width:64px;flex:none;display:flex;justify-content:center;color:#2F45D0}
 .txt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px}
-.name{font-size:30px;font-weight:900;color:#16205A;line-height:1.15}
-.meta{font-size:15px;font-weight:700;color:#3A4A86}
+.name{font-size:22px;font-weight:900;color:#16205A;line-height:1.2}
+.meta{font-size:13px;font-weight:700;color:#3A4A86}
 .meta i{font-style:normal;color:#B5BDD3;font-weight:400}
 .banner{position:relative;width:52%;height:100px;flex:none;overflow:hidden;clip-path:polygon(7% 0,100% 0,100% 100%,0 100%);border-radius:0 18px 18px 0;background:#F7F8FC;opacity:.6}
 .banner.empty{background:repeating-linear-gradient(135deg,#E2E6F0 0 10px,#EAEDF5 10px 20px);opacity:.85}
@@ -115,7 +115,7 @@ characters.forEach((c, i) => {
        <div class="txt"><span class="name">${c.name}</span><span class="meta">${c.cls} <i>|</i> Lv.${c.lv}</span></div>
        <div class="banner">${c.image ? `<img src="${c.image}" alt="">` : '<span class="ph">캐릭터 배너 이미지</span>'}<span class="tag pixel">SELECTED</span></div>`
     : `<div class="icon" aria-hidden="true">${plus}</div>
-       <div class="txt"><span class="slotlabel">SLOT 0${i + 1}</span><span style="font-size:24px;font-weight:700;color:#8A94B4">빈 슬롯</span></div>
+       <div class="txt"><span class="slotlabel">SLOT 0${i + 1}</span><span style="font-size:18px;font-weight:700;color:#8A94B4">빈 슬롯</span></div>
        <div class="banner empty"><span class="empty-label">+ 새 캐릭터 생성</span></div>`;
   b.addEventListener('click', () => select(i));
   list.appendChild(b);
@@ -129,6 +129,8 @@ function select(i) {
   const start = document.getElementById('start');
   start.textContent = c ? 'GAME START' : 'CREATE';
   start.setAttribute('href', c && c.link ? c.link : '#');
+  // 길드 페이지 10번 슬롯에 쓸 캐릭터 저장
+  if (c) { try { localStorage.setItem('bf-character', c.name); } catch (e) {} }
 }
 document.getElementById('start').addEventListener('click', (e) => { if (e.currentTarget.getAttribute('href') === '#') e.preventDefault(); });
 select(0);
