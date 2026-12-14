@@ -1,0 +1,47 @@
+/* 로스터 · 프로필 페이지 공용 스타일 */
+*{box-sizing:border-box}
+body{margin:0;background:#FFFFFF;color:#111111;font-family:'IBM Plex Sans KR',sans-serif}
+a{color:#6B6B6B;text-decoration:none}a:hover{color:#111111}
+button{font:inherit;cursor:pointer}
+.page{min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.mono{font-family:'JetBrains Mono',monospace}
+.display{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.02em}
+.small{font-size:12px}
+.muted{color:#6B6B6B}
+
+.top{border-bottom:1px solid #E4E4E4}
+.top-in{padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;color:#111111;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:21px;letter-spacing:.08em}
+.mark{width:34px;height:34px;border-radius:8px;background:#111111;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:19px;letter-spacing:0}
+.menu{display:flex;flex-wrap:wrap;gap:6px 28px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.12em}
+.menu a.on{color:#111111;border-bottom:2px solid #111111;padding-bottom:4px}
+
+.band{border-bottom:1px solid #E4E4E4}
+.band-in{padding-top:36px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+
+.pill{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #CFCFCF;background:transparent;color:#444444;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;display:inline-flex;align-items:center}
+.pill.on{background:#111111;border-color:#111111;color:#FFFFFF;font-weight:700}
+.pill:disabled{border-color:#ECECEC;color:#B0B0B0;cursor:default}
+.pill.now{background:#2457D6;border-color:#2457D6;color:#FFFFFF;font-weight:700}
+.pill.now:hover{color:#FFFFFF;background:#1B46B5}
+
+.tabs{margin-top:28px;display:flex;border-bottom:1px solid #E4E4E4}
+.tab{flex:1 1 0;min-height:52px;padding:0 20px;border:none;border-bottom:3px solid transparent;background:transparent;color:#6B6B6B;font-size:16px;font-weight:700;letter-spacing:.04em}
+.tab.on{background:#F5F5F5;color:#111111;border-bottom-color:#111111}
+
+.grid{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px}
+.card{border-radius:12px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #E4E4E4}
+.card.player{background:#F5F5F5;color:#111111;transition:transform .15s ease}
+.card.player:hover{transform:translateY(-3px)}
+.card.anon{background:#FFFFFF}
+.photo{position:relative;aspect-ratio:3/4;background:#EBEBEB;color:#8A8A8A;display:flex;align-items:center;justify-content:center;font-size:13px;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.anon-photo{background:#F0F0F0;align-items:flex-end}
+.num{position:absolute;top:10px;left:12px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;line-height:1;color:#111111}
+.card-body{padding:14px 16px 16px}
+.pos{font-size:11px;font-weight:700;letter-spacing:.08em}
+.ign{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;line-height:1.1}
+
+.foot{border-top:1px solid #E4E4E4}
+.foot-in{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:#6B6B6B}

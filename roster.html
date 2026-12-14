@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROSTER · 석영.love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="page">
+<header class="top">
+<div class="wrap top-in">
+<a class="brand" href="index.html"><span class="mark">P</span><span>[TEAM NAME]</span></a>
+<nav class="menu">
+<a href="#">INFO</a><a href="roster.html" class="on">ROSTER</a><a href="#">ARCHIVE</a><a href="#">SHOP</a><a href="#">GUESTBOOK</a>
+</nav>
+</div>
+</header>
+
+<div class="band">
+<div class="wrap band-in">
+<div>
+<div class="mono small muted">HOME / ROSTER</div>
+<h1 class="display" style="margin:8px 0 0;font-size:52px;line-height:1">ROSTER</h1>
+</div>
+<p class="muted" style="margin:0;max-width:420px;font-size:14px;line-height:1.7">시즌을 고르면 그해 등록된 1군 · 2군 선수 명단을 볼 수 있습니다.</p>
+</div>
+</div>
+
+<main class="wrap" style="padding-top:28px;padding-bottom:64px;flex:1">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
+<span class="mono small muted" style="letter-spacing:.1em">SEASON</span>
+<div id="years" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</div>
+
+<div class="tabs" id="squads" role="tablist"></div>
+
+<div style="margin-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px" class="muted">
+<span id="caption"></span><span class="mono">6 SLOTS</span>
+</div>
+
+<div class="grid" id="slots"></div>
+</main>
+
+<footer class="foot"><div class="wrap foot-in mono"><span>© [TEAM NAME] ROSTER OFFICE</span><span>2016 – 2026</span></div></footer>
+</div>
+
+<script>
+// 선수 정보 — image에 사진 주소를 넣으면 카드에 표시됩니다.
+const p1 = { id: 1, num: '07', ign: '[IGN 1]', name: '[본명]', pos: '[포지션]', image: '' };
+const p2 = { id: 2, num: '11', ign: '[IGN 2]', name: '[본명]', pos: '[포지션]', image: '' };
+// 시즌별 1군 명단 (2019–2020 두 명, 2017–2018 한 명)
+const firstByYear = {
+  2017: [p1, null, null, null, null, null],
+  2018: [p1, null, null, null, null, null],
+  2019: [p1, p2, null, null, null, null],
+  2020: [p1, p2, null, null, null, null]
+};
+const second = [null, null, null, null, null, null];
+const openYears = [2017, 2018, 2019, 2020];
+let year = 2020, squad = 'first';
+
+const silhouette = '<svg aria-hidden="true" viewBox="0 0 100 100" style="width:70%;display:block"><circle cx="50" cy="38" r="18" fill="#D6D6D6"/><path d="M14 100 C14 72 30 62 50 62 C70 62 86 72 86 100 Z" fill="#D6D6D6"/></svg>';
+
+function render() {
+  const yearsEl = document.getElementById('years');
+  yearsEl.innerHTML = '';
+  for (let y = 2016; y <= 2025; y++) {
+    const open = openYears.includes(y);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill' + (y === year ? ' on' : '');
+    b.textContent = y;
+    b.disabled = !open;
+    b.setAttribute('aria-pressed', y === year);
+    if (open) b.addEventListener('click', () => { year = y; render(); });
+    yearsEl.appendChild(b);
+  }
+  const now = document.createElement('a');
+  now.href = 'guild.html';
+  now.className = 'pill now';
+  now.textContent = '2026';
+  now.setAttribute('aria-label', '2026 시즌 페이지로 이동');
+  yearsEl.appendChild(now);
+
+  const squadsEl = document.getElementById('squads');
+  squadsEl.innerHTML = '';
+  [['first', '1군 · FIRST TEAM'], ['second', '2군 · ACADEMY']].forEach(([key, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', key === squad);
+    b.className = 'tab' + (key === squad ? ' on' : '');
+    b.innerHTML = label + ' <span class="mono" style="font-size:12px;opacity:.8">6 / 6</span>';
+    b.addEventListener('click', () => { squad = key; render(); });
+    squadsEl.appendChild(b);
+  });
+
+  document.getElementById('caption').textContent = year + ' 시즌 · ' + (squad === 'first' ? '1군 명단' : '2군 명단');
+
+  const list = squad === 'first' ? firstByYear[year] : second;
+  const slotsEl = document.getElementById('slots');
+  slotsEl.innerHTML = list.map((p, i) => {
+    const slot = String(i + 1).padStart(2, '0');
+    if (p) {
+      return `<a class="card player" href="profile.html?player=${p.id}" aria-label="${p.ign} 프로필 보기">
+        <div class="photo">${p.image ? `<img src="${p.image}" alt="">` : '선수 사진'}<span class="num">#${p.num}</span></div>
+        <div class="card-body"><div class="pos">${p.pos}</div><div class="ign">${p.ign}</div><div class="small muted">${p.name}</div><div class="mono" style="margin-top:10px;font-size:11px">PROFILE →</div></div>
+      </a>`;
+    }
+    return `<article class="card anon">
+      <div class="photo anon-photo">${silhouette}<span class="num" style="color:#B5B5B5">#??</span></div>
+      <div class="card-body"><div class="mono" style="font-size:11px;color:#8A8A8A;letter-spacing:.08em">SLOT ${slot}</div><div class="ign" style="color:#8A8A8A">ANONYMOUS</div><div class="small muted">익명 선수 · 비공개</div></div>
+    </article>`;
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>
