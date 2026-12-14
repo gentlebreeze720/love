@@ -69,10 +69,10 @@ table.c tbody tr:last-child td{border-bottom:none}
 <script>
 // 선수 정보 — image/gallery에 사진 주소를 넣으면 표시됩니다.
 const players = {
-  1: { ign: '', redact: true, name: '류빛가람', pos: '패스파인더', debut: '[2017.MM]', game: '[게임 이름]',
-       years: [2017, 2018, 2019, 2020], intro: '[플레이 스타일, 별명, 기억에 남는 경기 등을 적는 자리입니다.]', image: '', gallery: [] },
-  2: { ign: 'VEXA', redact: false, name: '임열해', pos: '원거리 딜러', debut: '[2019.MM]', game: '[게임 이름]',
-       years: [2019, 2020], intro: '[플레이 스타일, 별명, 기억에 남는 경기 등을 적는 자리입니다.]', image: '', gallery: [] }
+  1: { ign: '', redact: true, name: '류빛가람', pos: '패스파인더', debut: '[2019.MM]', game: '[게임 이름]',
+       years: [2019, 2020], intro: '[플레이 스타일, 별명, 기억에 남는 경기 등을 적는 자리입니다.]', image: '', gallery: [] },
+  2: { ign: 'VEXA', redact: false, name: '임열해', pos: '원거리 딜러', debut: '[2017.MM]', game: '[게임 이름]',
+       years: [2017, 2018, 2019, 2020], intro: '[플레이 스타일, 별명, 기억에 남는 경기 등을 적는 자리입니다.]', image: '', gallery: [] }
 };
 const params = new URLSearchParams(location.search);
 let player = players[params.get('player')] ? Number(params.get('player')) : 1;
