@@ -9,15 +9,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="site.css">
 <style>
-.switch{display:flex;gap:6px;padding:4px;border-radius:999px;background:#F2F2F2}
-.switch button{min-height:44px;padding:0 18px;border:none;border-radius:999px;background:transparent;color:#444444;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.04em}
-.switch button.on{background:#111111;color:#FFFFFF}
-.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end}
-.hero-photo{flex:0 1 340px;min-width:240px;aspect-ratio:3/4;border-radius:16px;background:#EBEBEB;color:#6B6B6B;font-size:13px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding-bottom:28px;border-bottom:1px solid #E4E4E4}
+.hero-photo{width:120px;height:120px;flex:none;border-radius:12px;background:#EBEBEB;color:#6B6B6B;font-size:13px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bignum{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:120px;line-height:.85;color:transparent;-webkit-text-stroke:2px #111111}
-.chip{padding:5px 12px;border-radius:999px;font-size:12px}
-.ptabs{margin-top:48px;display:flex;flex-wrap:wrap;border-bottom:1px solid #E4E4E4}
+.chip{padding:4px 10px;border-radius:999px;font-size:11px}
+.redact-name{display:block;width:96px;height:30px;margin-top:8px;background:#111111}
+.ptabs{margin-top:8px;display:flex;flex-wrap:wrap;border-bottom:1px solid #E4E4E4}
 .ptabs button{min-height:52px;padding:0 22px;border:none;border-bottom:3px solid transparent;background:transparent;font-size:15px;font-weight:700;color:#6B6B6B}
 .ptabs button.on{color:#111111;border-bottom-color:#111111}
 .panel{margin-top:28px}
@@ -37,7 +34,7 @@ table.c tbody tr:last-child td{border-bottom:none}
 <div class="page">
 <header class="top">
 <div class="wrap top-in">
-<a class="brand" href="index.html"><span class="mark">P</span><span>[TEAM NAME]</span></a>
+<a class="brand" href="index.html"><span class="mark">K</span><span>KARON</span></a>
 <nav class="menu">
 <a href="#">INFO</a><a href="roster.html" class="on">ROSTER</a><a href="#">ARCHIVE</a><a href="#">SHOP</a><a href="#">GUESTBOOK</a>
 </nav>
@@ -46,19 +43,18 @@ table.c tbody tr:last-child td{border-bottom:none}
 
 <div class="wrap" style="padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between">
 <a href="roster.html" class="mono" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;letter-spacing:.08em"><span aria-hidden="true">←</span> HOME / ROSTER / PLAYER</a>
-<div class="switch" id="switch" role="tablist" aria-label="선수 선택"></div>
 </div>
 
-<main class="wrap" style="padding-top:32px;padding-bottom:80px">
+<main class="wrap" style="padding-top:20px;padding-bottom:80px">
 <section class="hero">
 <div class="hero-photo" id="photo">선수 사진</div>
-<div style="flex:1 1 420px;min-width:0">
-<div class="bignum" id="num"></div>
-<h1 class="display" id="ign" style="margin:16px 0 0;font-size:72px;line-height:1"></h1>
-<div id="sub" style="margin-top:8px;font-size:16px;color:#444444"></div>
-<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px">
+<div style="min-width:0">
+<div id="pos" style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#444444"></div>
+<h1 id="ign" class="display" style="margin:4px 0 0;font-size:36px;line-height:1.1"></h1>
+<div id="sub" style="margin-top:6px;font-size:14px;color:#444444"></div>
+<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px">
 <span class="chip mono" style="background:#111111;color:#FFFFFF">RETIRED</span>
-<span class="chip" style="border:1px solid #CFCFCF">[TEAM NAME]</span>
+<span class="chip" style="border:1px solid #CFCFCF">KARON</span>
 </div>
 </div>
 </section>
@@ -67,15 +63,15 @@ table.c tbody tr:last-child td{border-bottom:none}
 <div class="panel" id="panel"></div>
 </main>
 
-<footer class="foot"><div class="wrap foot-in mono"><span>© [TEAM NAME] ROSTER OFFICE</span><span>2016 – 2026</span></div></footer>
+<footer class="foot"><div class="wrap foot-in mono"><span>© KARON ROSTER OFFICE</span><span>2016 – 2026</span></div></footer>
 </div>
 
 <script>
 // 선수 정보 — image/gallery에 사진 주소를 넣으면 표시됩니다.
 const players = {
-  1: { num: '07', ign: '[IGN 1]', name: '[본명]', pos: '[포지션]', debut: '[2017.MM]', retire: '[YYYY.MM]', game: '[게임 이름]',
+  1: { ign: '', redact: true, name: '류빛가람', pos: '패스파인더', debut: '[2017.MM]', game: '[게임 이름]',
        years: [2017, 2018, 2019, 2020], intro: '[플레이 스타일, 별명, 기억에 남는 경기 등을 적는 자리입니다.]', image: '', gallery: [] },
-  2: { num: '11', ign: '[IGN 2]', name: '[본명]', pos: '[포지션]', debut: '[2019.MM]', retire: '[YYYY.MM]', game: '[게임 이름]',
+  2: { ign: 'VEXA', redact: false, name: '임열해', pos: '원거리 딜러', debut: '[2019.MM]', game: '[게임 이름]',
        years: [2019, 2020], intro: '[플레이 스타일, 별명, 기억에 남는 경기 등을 적는 자리입니다.]', image: '', gallery: [] }
 };
 const params = new URLSearchParams(location.search);
@@ -84,18 +80,12 @@ let tab = 'profile';
 
 function render() {
   const p = players[player];
-  document.title = p.ign + ' · 석영.love';
-  document.getElementById('switch').innerHTML = Object.entries(players).map(([id, q]) =>
-    `<button type="button" role="tab" data-id="${id}" aria-selected="${Number(id) === player}" class="${Number(id) === player ? 'on' : ''}">#${q.num} ${q.ign}</button>`).join('');
-  document.querySelectorAll('#switch button').forEach(b => b.addEventListener('click', () => {
-    player = Number(b.dataset.id);
-    history.replaceState(null, '', '?player=' + player);
-    render();
-  }));
-  document.getElementById('photo').innerHTML = p.image ? `<img src="${p.image}" alt="${p.ign}">` : '선수 사진';
-  document.getElementById('num').textContent = '#' + p.num;
-  document.getElementById('ign').textContent = p.ign;
-  document.getElementById('sub').textContent = p.name + ' · ' + p.pos;
+  document.title = (p.redact ? '비공개 선수' : p.ign) + ' · KARON';
+  document.getElementById('photo').innerHTML = p.image ? `<img src="${p.image}" alt="">` : '선수 사진';
+  document.getElementById('pos').textContent = p.pos;
+  const ignEl = document.getElementById('ign');
+  ignEl.innerHTML = p.redact ? '<span class="redact-name" title="비공개"></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">비공개</span>' : p.ign;
+  document.getElementById('sub').textContent = p.name;
 
   const tabs = [['profile', 'PROFILE · 기본 정보'], ['career', 'CAREER · 시즌 기록'], ['gallery', 'GALLERY · 사진']];
   document.getElementById('ptabs').innerHTML = tabs.map(([id, label]) =>
@@ -106,9 +96,9 @@ function render() {
   if (tab === 'profile') {
     panel.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:32px">
       <dl class="info">
+        <div><dt>본명</dt><dd>${p.name}</dd></div>
+        <div><dt>포지션</dt><dd>${p.pos}</dd></div>
         <div><dt>데뷔</dt><dd>${p.debut}</dd></div>
-        <div><dt>은퇴</dt><dd>${p.retire}</dd></div>
-        <div><dt>주 종목</dt><dd>${p.game}</dd></div>
         <div><dt>로스터 기간</dt><dd>${p.years[0]} – ${p.years[p.years.length - 1]}</dd></div>
       </dl>
       <div style="flex:1 1 360px;min-width:0;padding:20px 24px;border-radius:14px;background:#F5F5F5">
@@ -118,7 +108,7 @@ function render() {
   } else if (tab === 'career') {
     panel.innerHTML = `<div style="overflow-x:auto"><table class="c">
       <thead><tr><th scope="col" style="width:18%">시즌</th><th scope="col" style="width:22%">소속</th><th scope="col" style="width:16%">구분</th><th scope="col" style="width:44%">주요 기록</th></tr></thead>
-      <tbody>${p.years.map(y => `<tr><td class="mono">${y}</td><td>[TEAM NAME]</td><td style="font-weight:700">1군</td><td style="color:#444444">[대회 · 성적]</td></tr>`).join('')}</tbody>
+      <tbody>${p.years.map(y => `<tr><td class="mono">${y}</td><td>KARON</td><td style="font-weight:700">1군</td><td style="color:#444444">[대회 · 성적]</td></tr>`).join('')}</tbody>
     </table></div>`;
   } else {
     const shots = p.gallery.length ? p.gallery : ['', '', '', '', '', ''];

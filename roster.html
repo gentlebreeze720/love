@@ -13,7 +13,7 @@
 <div class="page">
 <header class="top">
 <div class="wrap top-in">
-<a class="brand" href="index.html"><span class="mark">P</span><span>[TEAM NAME]</span></a>
+<a class="brand" href="index.html"><span class="mark">K</span><span>KARON</span></a>
 <nav class="menu">
 <a href="#">INFO</a><a href="roster.html" class="on">ROSTER</a><a href="#">ARCHIVE</a><a href="#">SHOP</a><a href="#">GUESTBOOK</a>
 </nav>
@@ -45,13 +45,13 @@
 <div class="grid" id="slots"></div>
 </main>
 
-<footer class="foot"><div class="wrap foot-in mono"><span>© [TEAM NAME] ROSTER OFFICE</span><span>2016 – 2026</span></div></footer>
+<footer class="foot"><div class="wrap foot-in mono"><span>© KARON ROSTER OFFICE</span><span>2016 – 2026</span></div></footer>
 </div>
 
 <script>
 // 선수 정보 — image에 사진 주소를 넣으면 카드에 표시됩니다.
-const p1 = { id: 1, num: '07', ign: '[IGN 1]', name: '[본명]', pos: '[포지션]', image: '' };
-const p2 = { id: 2, num: '11', ign: '[IGN 2]', name: '[본명]', pos: '[포지션]', image: '' };
+const p1 = { id: 1, ign: '', redact: true, name: '류빛가람', pos: '패스파인더', image: '' };
+const p2 = { id: 2, ign: 'VEXA', redact: false, name: '임열해', pos: '원거리 딜러', image: '' };
 // 시즌별 1군 명단 (2019–2020 두 명, 2017–2018 한 명)
 const firstByYear = {
   2017: [p1, null, null, null, null, null],
@@ -106,14 +106,14 @@ function render() {
   slotsEl.innerHTML = list.map((p, i) => {
     const slot = String(i + 1).padStart(2, '0');
     if (p) {
-      return `<a class="card player" href="profile.html?player=${p.id}" aria-label="${p.ign} 프로필 보기">
-        <div class="photo">${p.image ? `<img src="${p.image}" alt="">` : '선수 사진'}<span class="num">#${p.num}</span></div>
-        <div class="card-body"><div class="pos">${p.pos}</div><div class="ign">${p.ign}</div><div class="small muted">${p.name}</div><div class="mono" style="margin-top:10px;font-size:11px">PROFILE →</div></div>
+      return `<a class="card player" href="profile.html?player=${p.id}" aria-label="${p.redact ? p.id + '번 선수' : p.ign} 프로필 보기">
+        <div class="photo">${p.image ? `<img src="${p.image}" alt="">` : '선수 사진'}</div>
+        <div class="card-body"><div class="pos">${p.pos}</div>${p.redact ? '<div class="redact" title="비공개" style="margin-top:6px;height:24px;width:72px"></div>' : `<div class="ign">${p.ign}</div>`}<div class="small muted" style="margin-top:4px">${p.name}</div><div class="mono" style="margin-top:10px;font-size:11px">PROFILE →</div></div>
       </a>`;
     }
-    return `<article class="card anon">
-      <div class="photo anon-photo">${silhouette}<span class="num" style="color:#B5B5B5">#??</span></div>
-      <div class="card-body"><div class="mono" style="font-size:11px;color:#8A8A8A;letter-spacing:.08em">SLOT ${slot}</div><div class="ign" style="color:#8A8A8A">ANONYMOUS</div><div class="small muted">익명 선수 · 비공개</div></div>
+    return `<article class="card anon" aria-label="비공개 선수">
+      <div class="photo anon-photo">${silhouette}</div>
+      <div class="card-body"><div class="mono" style="font-size:11px;color:#8A8A8A;letter-spacing:.08em">SLOT ${slot}</div><div class="redact" style="margin-top:8px;height:24px;width:72%"></div><div class="redact" style="margin-top:8px;height:12px;width:45%"></div></div>
     </article>`;
   }).join('');
 }
