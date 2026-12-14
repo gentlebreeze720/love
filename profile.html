@@ -69,10 +69,23 @@ table.c tbody tr:last-child td{border-bottom:none}
 <script>
 // 선수 정보 — image/gallery에 사진 주소를 넣으면 표시됩니다.
 const players = {
-  1: { ign: '', redact: true, name: '류빛가람', pos: '패스파인더', debut: '[2019.MM]', game: '[게임 이름]',
-       years: [2019, 2020], intro: '[플레이 스타일, 별명, 기억에 남는 경기 등을 적는 자리입니다.]', image: '', gallery: [] },
-  2: { ign: 'VEXA', redact: false, name: '임열해', pos: '원거리 딜러', debut: '[2017.MM]', game: '[게임 이름]',
-       years: [2017, 2018, 2019, 2020], intro: '[플레이 스타일, 별명, 기억에 남는 경기 등을 적는 자리입니다.]', image: '', gallery: [] }
+  1: { ign: '', redact: true, name: '류빛가람', pos: '패스파인더', debut: '2019.11.16',
+       span: '2019 – 2022',
+       seasons: [
+         { year: 2019, squad: '1군', note: '—' },
+         { year: 2020, squad: '1군 → 2군', note: '카론 프런티어 리그 준우승 · 2군 강등' },
+         { year: 2022, squad: '2군', note: '계약 만료' }
+       ],
+       intro: '소개글 준비 중입니다.', image: '', gallery: [] },
+  2: { ign: 'VEXA', redact: false, name: '임열해', pos: '원거리 딜러', debut: '2017.11.16',
+       span: '2017 – 2020',
+       seasons: [
+         { year: 2017, squad: '1군', note: '—' },
+         { year: 2018, squad: '1군', note: '—' },
+         { year: 2019, squad: '1군', note: '—' },
+         { year: 2020, squad: '1군', note: '카론 프런티어 리그 준우승' }
+       ],
+       intro: '소개글 준비 중입니다.', image: '', gallery: [] }
 };
 const params = new URLSearchParams(location.search);
 let player = players[params.get('player')] ? Number(params.get('player')) : 1;
@@ -99,7 +112,7 @@ function render() {
         <div><dt>본명</dt><dd>${p.name}</dd></div>
         <div><dt>포지션</dt><dd>${p.pos}</dd></div>
         <div><dt>데뷔</dt><dd>${p.debut}</dd></div>
-        <div><dt>로스터 기간</dt><dd>${p.years[0]} – ${p.years[p.years.length - 1]}</dd></div>
+        <div><dt>로스터 기간</dt><dd>${p.span}</dd></div>
       </dl>
       <div style="flex:1 1 360px;min-width:0;padding:20px 24px;border-radius:14px;background:#F5F5F5">
         <div style="font-size:13px;font-weight:700">선수 소개</div>
@@ -108,7 +121,7 @@ function render() {
   } else if (tab === 'career') {
     panel.innerHTML = `<div style="overflow-x:auto"><table class="c">
       <thead><tr><th scope="col" style="width:18%">시즌</th><th scope="col" style="width:22%">소속</th><th scope="col" style="width:16%">구분</th><th scope="col" style="width:44%">주요 기록</th></tr></thead>
-      <tbody>${p.years.map(y => `<tr><td class="mono">${y}</td><td>KARON</td><td style="font-weight:700">1군</td><td style="color:#444444">[대회 · 성적]</td></tr>`).join('')}</tbody>
+      <tbody>${p.seasons.map(r => `<tr><td class="mono">${r.year}</td><td>KARON</td><td style="font-weight:700">${r.squad}</td><td style="color:#444444">${r.note}</td></tr>`).join('')}</tbody>
     </table></div>`;
   } else {
     const shots = p.gallery.length ? p.gallery : ['', '', '', '', '', ''];
