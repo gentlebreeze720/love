@@ -83,6 +83,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .noti .bd{margin-top:2px;font-size:12px;color:#4A4A55;line-height:1.5}
 @keyframes notiIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
 .fwin{position:absolute;z-index:41;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:12px;overflow:hidden;background:#FFFFFF;border:1px solid rgba(28,28,34,.15);box-shadow:0 30px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;animation:fwIn .35s cubic-bezier(.2,.9,.3,1.1) both}
+.fwin .win-bar{cursor:grab;user-select:none;-webkit-user-select:none}
 .fwin .win-bar button.d{border:none;padding:0;cursor:pointer}
 @keyframes fwIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%)}}
 .files{width:min(420px,calc(100vw - 32px))}
@@ -270,9 +271,35 @@ const $ = id => document.getElementById(id);
 function showNoti() { $('noti').hidden = false; }
 $('noti').addEventListener('click', () => { $('noti').hidden = true; $('files').hidden = false; $('openPoster').focus(); });
 $('openPoster').addEventListener('click', () => {
-  $('files').hidden = true;
   if (!$('posterFrame').getAttribute('src')) $('posterFrame').setAttribute('src', 'poster.html');
   $('viewer').hidden = false;
+});
+
+// 팝업 창(작업물·포스터·X): 제목줄을 끌어서 옮기고, 누른 창이 맨 앞으로
+let topZ = 50;
+function front(w) { w.style.zIndex = ++topZ; }
+document.querySelectorAll('.fwin').forEach(w => {
+  const bar = w.querySelector('.win-bar');
+  let sx, sy, ox, oy, drag = false;
+  w.addEventListener('pointerdown', () => front(w));
+  bar.addEventListener('pointerdown', e => {
+    if (e.target.closest('button,a')) return;
+    const r = w.getBoundingClientRect(), d = w.offsetParent.getBoundingClientRect();
+    w.style.left = (r.left - d.left) + 'px'; w.style.top = (r.top - d.top) + 'px';
+    w.style.transform = 'none'; w.style.animation = 'none';
+    drag = true; sx = e.clientX; sy = e.clientY; ox = r.left - d.left; oy = r.top - d.top;
+    bar.setPointerCapture(e.pointerId); document.body.style.userSelect = 'none';
+  });
+  bar.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const d = w.offsetParent;
+    w.style.left = Math.min(Math.max(ox + e.clientX - sx, -w.offsetWidth + 120), d.clientWidth - 120) + 'px';
+    w.style.top = Math.min(Math.max(oy + e.clientY - sy, 0), d.clientHeight - 40) + 'px';
+  });
+  const end = () => { drag = false; document.body.style.userSelect = ''; };
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+  // 새로 열릴 때 맨 앞으로
+  new MutationObserver(() => { if (!w.hidden) front(w); }).observe(w, { attributes: true, attributeFilter: ['hidden'] });
 });
 window.addEventListener('message', e => { if (e.data && e.data.type === 'open-x') $('xwin').hidden = false; });
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { $(b.dataset.close).hidden = true; }));
