@@ -88,8 +88,12 @@
   // 점의 화면 위치 (창을 점에서 띄울 때 사용)
   window.mapDotRect = (i) => { const g = svg.querySelector('[data-dot="' + i + '"] circle:nth-of-type(2)'); return g ? g.getBoundingClientRect() : null; };
   svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
-  if (window.MAP_INTRO && !sessionStorage.getItem('bf-intro') && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    sessionStorage.setItem('bf-intro', '1');
+  // 인트로는 처음 들어올 때 한 번만: 사이트 안에서 돌아온 경우(창 닫기 등)는 건너뜀
+  let seen = false;
+  try { seen = !!sessionStorage.getItem('bf-intro'); sessionStorage.setItem('bf-intro', '1'); } catch (e) {}
+  let inner = false;
+  try { inner = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
+  if (window.MAP_INTRO && !seen && !inner && location.hash !== '#desk' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     prog = 0; desk.classList.add('introing');
     const ld = document.createElement('div'); ld.className = 'intro-load'; ld.setAttribute('aria-live', 'polite');
     ld.innerHTML = '<div class="il-t">loading.</div><div class="il-bar"><i></i></div><div class="il-p">0%</div>';

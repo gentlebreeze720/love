@@ -18,7 +18,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .g-head{flex:none;border-bottom:1px solid #D5DAE6;padding:14px 32px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .chip{padding:8px 14px;border-radius:999px;font-family:'Unbounded',sans-serif;font-size:11px}
 .g-main{flex:1;min-height:0;padding:20px 32px 0;display:flex;flex-direction:column}
-.list{flex:1;min-height:0;overflow-y:auto;border-top:1px solid #D5DAE6;scrollbar-width:thin;scrollbar-color:#A9B3CF transparent}
+.list{flex:1;min-height:0;overflow-y:auto;padding-bottom:min(46vh,380px);border-top:1px solid #D5DAE6;scrollbar-width:thin;scrollbar-color:#A9B3CF transparent}
 .row{width:100%;min-height:84px;padding:12px 16px;display:flex;align-items:center;gap:16px;text-align:left;border:none;border-bottom:1px solid #D5DAE6;border-left:5px solid transparent;background:transparent;animation:gIn .4s ease both}
 .row[aria-selected="true"]{border-left-color:#2F45D0;background:#FFFFFF}
 .glyph{width:64px;flex:none;display:flex;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:22px}
@@ -98,6 +98,20 @@ button{font:inherit;cursor:pointer;color:inherit}
 .viewer iframe{flex:1;width:100%;border:0;background:#E9ECF2}
 .row .chev{margin-left:8px;font-size:12px;color:#5A6690;transition:transform .2s}
 .row[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.xwin{z-index:43;width:min(560px,calc(100% - 24px));height:min(86%,760px)}
+.xwin .addr{flex:none;height:36px;padding:0 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #E4E4E8;background:#FFFFFF;font-size:12px;color:#4A4A55}
+.xwin .addr span{flex:1;padding:5px 12px;border-radius:999px;background:#F1F2F5}
+.xbody{flex:1;min-height:0;overflow-y:auto;background:#FFFFFF;color:#0F1419;font-family:'Noto Sans KR',sans-serif}
+.xban{height:150px;background:#C9D3E3}
+.xpro{position:relative;padding:0 16px 12px}
+.xav{width:96px;height:96px;margin-top:-48px;border-radius:50%;border:4px solid #FFFFFF;background:#8FA2C2}
+.xfol{position:absolute;right:16px;top:12px;padding:8px 18px;border-radius:999px;border:none;background:#0F1419;color:#FFFFFF;font-size:14px;font-weight:700}
+.xname{margin-top:8px;font-size:20px;font-weight:900}
+.xid2{font-size:14px;color:#536471}
+.xbio{margin:10px 0 0;font-size:14px;line-height:1.6;color:#536471}
+.xstat{margin-top:10px;display:flex;gap:16px;font-size:13px;color:#536471}.xstat b{color:#0F1419}
+.xtabs{display:flex;border-bottom:1px solid #EFF3F4}.xtabs span{flex:1;padding:14px 0;text-align:center;font-size:14px;font-weight:700;color:#536471}.xtabs span.on{color:#0F1419;box-shadow:inset 0 -4px 0 #1D9BF0}
+.xempty{padding:48px 32px;text-align:center}.xempty b{display:block;font-size:22px;font-weight:900}.xempty span{display:block;margin-top:8px;font-size:14px;color:#536471}
 @media (max-width:700px){.g-head,.g-main,.g-foot{padding-left:16px;padding-right:16px}.glyph{width:36px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
@@ -109,7 +123,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <header class="menubar"><div class="left"><span class="star" aria-hidden="true">✦</span><b>BLUE FAIRY</b><span>게임</span><span>창</span></div><span>QUARTZ</span></header>
 <div class="stage">
 <section class="win" aria-label="BLUE FAIRY 길드원">
-<div class="win-bar"><a class="d r" href="index.html" aria-label="게임 창 닫기"></a><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY</span></div>
+<div class="win-bar"><a class="d r" href="index.html#desk" aria-label="게임 창 닫기"></a><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY</span></div>
 <div class="win-body" style="overflow:hidden">
 <div class="g">
 <div class="burst" id="burst" aria-hidden="true"></div>
@@ -158,13 +172,26 @@ button{font:inherit;cursor:pointer;color:inherit}
 <button type="button" class="file" id="openPoster"><span class="th" aria-hidden="true"></span><span><b>untitled_1128.png</b><span>794 × 1123 · 마지막 수정 ????.11.27 23:59</span></span></button>
 </div>
 </section>
+<section class="fwin xwin" id="xwin" hidden aria-label="X · @dearmy...">
+<div class="win-bar"><button type="button" class="d r" data-close="xwin" aria-label="닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">X</span></div>
+<div class="addr"><span>x.com/dearmy...</span></div>
+<div class="xbody">
+<div class="xban"></div>
+<div class="xpro"><div class="xav" aria-hidden="true"></div><button type="button" class="xfol">팔로우</button>
+<div class="xname">dearmy</div><div class="xid2">@dearmy...</div>
+<p class="xbio">[소개글]</p>
+<div class="xstat"><span><b>0</b> 팔로우 중</span><span><b>0</b> 팔로워</span></div></div>
+<div class="xtabs"><span class="on">게시물</span><span>답글</span><span>미디어</span></div>
+<div class="xempty"><b>아직 게시물이 없습니다</b><span>올라오면 여기에 표시됩니다.</span></div>
+</div>
+</section>
 <section class="fwin viewer" id="viewer" hidden aria-label="untitled_1128.png">
 <div class="win-bar"><button type="button" class="d r" data-close="viewer" aria-label="닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">untitled_1128.png</span></div>
 <iframe id="posterFrame" title="생일카페 포스터" loading="lazy"></iframe>
 </section>
 </div>
 <script src="desk.js"></script>
-<script src="mapwall.js?v=7"></script>
+<script src="mapwall.js?v=8"></script>
 <script>
 // 길드원 9명 + 10번은 캐릭터 선택 화면에서 고른 캐릭터
 const chars = { '무음': ['검귀', 277], '벡사': ['호렌', 270] };
@@ -227,7 +254,7 @@ function toggleDetail() {
   if (!open) { detail.remove(); return; }
   detail.setAttribute('aria-label', me + ' 소개');
   detail.innerHTML = `<div>${mark}<p class="quote">${d.quote}</p><p class="desc" style="white-space:pre-line">${d.desc}</p></div>
-    <div><div class="sec">온라인</div>${d.info.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+    <div style="border-top:1px solid #D5DAE6">${d.info.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
   meRow.after(detail);
   requestAnimationFrame(() => detail.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
   // 처음 펼쳤을 때만, 설명을 읽을 틈을 준 뒤 이벤트
@@ -236,6 +263,8 @@ function toggleDetail() {
   setTimeout(() => { if (me === '무음') showNoti(); else showError(); }, 3200);
 }
 meRow.addEventListener('click', toggleDetail);
+// 5초 동안 누르지 않으면 저절로 펼쳐서 다음으로 넘어갑니다.
+setTimeout(() => { if (!fired) { select(members.length - 1); toggleDetail(); } }, 5000);
 // 무음: 오른쪽 위 알림 → 저장되지 않은 작업물 → 포스터
 const $ = id => document.getElementById(id);
 function showNoti() { $('noti').hidden = false; }
@@ -245,6 +274,7 @@ $('openPoster').addEventListener('click', () => {
   if (!$('posterFrame').getAttribute('src')) $('posterFrame').setAttribute('src', 'poster.html');
   $('viewer').hidden = false;
 });
+window.addEventListener('message', e => { if (e.data && e.data.type === 'open-x') $('xwin').hidden = false; });
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { $(b.dataset.close).hidden = true; }));
 // 벡사: 경로를 찾을 수 없습니다 (??? 처리는 아래 기존 코드)
 function showError() {

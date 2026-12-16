@@ -65,17 +65,20 @@ footer{height:96px;flex:none;padding:0 40px;display:flex;align-items:center;just
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
 @media (max-width:760px){header,.sub,.list,footer{padding-left:16px;padding-right:16px}.row{gap:12px}.icon{display:none}.name{font-size:22px}.banner{width:45%}.sub span:last-child,.btn-ghost{display:none}footer{gap:12px}.start{padding:0 20px;font-size:16px}}
+.quick .loader{display:none}
+.quick header,.quick .sub,.quick footer,.quick .row{animation-delay:0s!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
+<script>try{if(sessionStorage.getItem("bf-select"))document.documentElement.classList.add("quick");sessionStorage.setItem("bf-select","1")}catch(e){}</script>
 <div class="desk" data-theme="char">
 <img class="wall mu" src="assets/mueum-banner.webp" alt="" aria-hidden="true">
 <img class="wall ve" src="assets/vexa-banner.webp" alt="" aria-hidden="true">
 <header class="menubar"><div class="left"><span class="star" aria-hidden="true">✦</span><b>BLUE FAIRY</b><span>게임</span><span>창</span></div><span>QUARTZ</span></header>
 <div class="stage">
 <section class="win" aria-label="BLUE FAIRY 캐릭터 선택">
-<div class="win-bar"><a class="d r" href="index.html" aria-label="게임 창 닫기"></a><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY</span></div>
+<div class="win-bar"><a class="d r" href="index.html#desk" aria-label="게임 창 닫기"></a><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY</span></div>
 <div class="win-body" style="overflow:hidden">
 <div class="screen">
 <header>
@@ -84,7 +87,7 @@ footer{height:96px;flex:none;padding:0 40px;display:flex;align-items:center;just
 </div>
 <div style="display:flex;align-items:center;gap:16px">
 <span style="font-size:13px;font-weight:700;color:#3A4A86"><span style="color:#1F9D5C">●</span> QUARTZ · CH.1128</span>
-<a class="exit" href="index.html">로그아웃 <span aria-hidden="true">↗</span></a>
+<a class="exit" href="index.html#desk">로그아웃 <span aria-hidden="true">↗</span></a>
 </div>
 </header>
 
@@ -126,7 +129,7 @@ footer{height:96px;flex:none;padding:0 40px;display:flex;align-items:center;just
 </div>
 
 <script src="desk.js"></script>
-<script src="mapwall.js?v=7"></script>
+<script src="mapwall.js?v=8"></script>
 <script>
 // 캐릭터 목록 — image에 배너 이미지 주소를 넣으면 배너에 표시됩니다.
 // link: GAME START를 눌렀을 때 이동할 주소 (비워 두면 이동하지 않음)
