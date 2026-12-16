@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="desk.css?v=5">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -234,7 +234,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 <button type="button" class="dk" data-open="cal" aria-label="CALENDAR"><span class="tile" style="width:52px;height:52px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" id="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" id="calDay">16</span></span></span></button>
 </div>
 </div>
-<script src="mapwall.js?v=4"></script>
+<script>window.MAP_INTRO = true;</script>
+<script src="mapwall.js?v=5"></script>
 <script>
 // 창 열고 닫기
 const deskEl = document.querySelector('.desk');
