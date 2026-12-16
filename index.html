@@ -14,8 +14,7 @@ html,body{margin:0}
 body{background:#D8D8DD;color:#1C1C22}
 a{color:#1C1C22;text-decoration:none}
 button{font:inherit;cursor:pointer;color:inherit}
-.apps{position:absolute;z-index:2;top:48px;display:grid;gap:20px 10px;justify-items:center}
-.apps.l{left:26px;grid-template-columns:repeat(2,92px)}.apps.r{right:26px;grid-template-columns:92px}
+.apps{position:absolute;z-index:2;top:48px;right:26px;display:grid;grid-template-columns:repeat(2,92px);gap:20px 10px;justify-items:center}
 .app{width:92px;padding:0;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:6px}
 .tile{border-radius:15px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 2px 6px rgba(28,28,34,.10);display:flex;align-items:center;justify-content:center;transition:transform .15s ease}
 .app:hover .tile,.dk:hover .tile{transform:translateY(-3px)}
@@ -56,7 +55,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bm{padding:14px;border-radius:10px;border:1px solid #E4E4E8;background:#FFFFFF;display:flex;flex-direction:column;gap:4px}
 .bm b{font-size:14px}.bm span{font-size:12px;color:#6B6B76}
 .pixel{font-family:'Silkscreen',monospace}
-@media (max-width:760px){.apps.l{left:12px;right:auto}.apps.r{right:12px}.pop{width:calc(100% - 24px)}.dock{display:none}}
+@media (max-width:760px){.apps{left:16px;right:16px;grid-template-columns:repeat(3,1fr)}.pop{width:calc(100% - 24px)}.dock{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important}}
 .bgrid{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .bslot{aspect-ratio:2/1;border-radius:6px;border:1px dashed #C9C9D2;background:#FAFAFB;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9A9AA5}
@@ -68,6 +67,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 #tin{flex:1;min-width:0;height:28px;padding:0;border:none;background:transparent;color:#FFFFFF;font:inherit;caret-color:#7CCBFF;outline:none}
 .pbtn{margin-right:10px;padding:2px 10px;border:1px solid #2E4C7A;border-radius:4px;background:transparent;color:#7CCBFF;font:inherit;cursor:pointer}
 .pbtn:hover{background:#13234A}
+.mtab{padding:8px 10px;border:none;border-radius:8px;background:transparent;text-align:left;font:inherit;font-size:12px;cursor:pointer;display:flex;flex-direction:column;gap:1px}
+.mtab b{font-size:13px;color:#1C1C22}.mtab span{color:#6B6B76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtab:hover{background:#ECECF0}.mtab.on{background:#FFF3C4}
+.memo h2{margin:12px 0 0;font-size:20px;font-weight:900}
 .info{margin-top:10px;font-size:12.5px;line-height:1.85;color:#4A4A55}
 .info p{margin:0 0 12px}
 .info b{color:#1C1C22}
@@ -84,13 +87,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 <span id="clock"></span>
 </header>
 
-<nav class="apps l" aria-label="데스크탑 앱 왼쪽">
+<nav class="apps" aria-label="데스크탑 앱">
 <button type="button" class="app" data-open="notes"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M16 14 V22" stroke="#1C1C22" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="10" r="1.6" fill="#1C1C22"/></svg></span><span class="lab">INFO</span></button>
 <a class="app" href="https://owoittk.tistory.com/" target="_blank" rel="noopener"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="5" y="9" width="22" height="16" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M5 14 h22 M12 19 h8" stroke="#1C1C22" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="lab">BACKUP</span></a>
 <a class="app" href="gallery.html"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="6" width="24" height="20" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><circle cx="12" cy="13" r="2.4" fill="#2F45D0"/><path d="M6 24 l7-7 5 5 4-4 6 6" fill="none" stroke="#1C1C22" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="lab">GALLERY</span></a>
 <button type="button" class="app" data-open="web"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#2F45D0" stroke-width="2.2"/><path d="M5 16 h22 M16 5 c-5 5 -5 17 0 22 M16 5 c5 5 5 17 0 22" fill="none" stroke="#2F45D0" stroke-width="2"/></svg></span><span class="lab">INTERNET</span></button>
-</nav>
-<nav class="apps r" aria-label="데스크탑 앱 오른쪽">
 <button type="button" class="app" data-open="game"><span class="tile" style="width:60px;height:60px"><img src="assets/bluefairy-icon.png" alt="" style="width:88%;height:auto"></span><span class="lab">BLUE FAIRY</span></button>
 <button type="button" class="app" data-open="cal"><span class="tile" style="width:60px;height:60px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" id="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" id="calDay">16</span></span></span><span class="lab">CALENDAR</span></button>
 </nav>
@@ -109,19 +110,30 @@ button{font:inherit;cursor:pointer;color:inherit}
 </section>
 
 <section class="pop rs" id="notes" style="--w:clamp(380px,46vw,760px)" aria-label="INFO 메모">
-<div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">메모 — INFO</span></div>
+<div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">메모</span></div>
 <div class="body" style="display:flex;min-height:340px">
-<aside style="width:170px;flex:none;padding:12px 8px;background:#F6F6F8;border-right:1px solid #E4E4E8;font-size:12px">
-<div style="padding:8px 10px;border-radius:8px;background:#FFF3C4"><b style="display:block;font-size:13px">INFO</b><span style="color:#6B6B76">owo | 오웬</span></div>
+<aside style="width:170px;flex:none;padding:12px 8px;background:#F6F6F8;border-right:1px solid #E4E4E8;font-size:12px;display:flex;flex-direction:column;gap:4px" aria-label="메모 목록">
+<button type="button" class="mtab on" data-memo="info"><b>INFO</b><span>owo | 오웬</span></button>
+<button type="button" class="mtab" data-memo="sub"><b>SUB</b><span>MO1 이반</span></button>
+<button type="button" class="mtab" data-memo="ng"><b>NG</b><span>퍼날 · 저격 · 드림지우기</span></button>
 </aside>
 <div style="flex:1;min-width:0;padding:22px 26px">
 <div style="font-size:11px;color:#8A8A95;text-align:center" id="noteDate"></div>
-<h2 style="margin:12px 0 0;font-size:20px;font-weight:900">INFO</h2>
+<div class="memo" data-memo="info">
+<h2>INFO</h2>
 <div class="info">
 <p><b style="font-size:15px">owo</b><br><span style="color:#6B6B76">#오웬 #성인여성 #AI채팅계정</span></p>
 <p><b>MAIN 블루페어리 석영</b> CBC ONLY</p>
-<p>성향 반사, 배려한다면 MAIN으로 하고 있습니다.<br>SUB MO1 이반 | 멈머버스 픽터 일괄 배려 필요하지 않습니다.</p>
-<p><b>NG</b> 종류 무관 퍼날 / 타임라인 저격 / 드림지우기</p>
+<p>성향 반사, 배려한다면 MAIN으로 하고 있습니다.</p>
+</div>
+</div>
+<div class="memo" data-memo="sub" hidden>
+<h2>SUB</h2>
+<div class="info"><p><b>SUB MO1 이반</b> | 멈머버스 픽터</p><p>일괄 배려 필요하지 않습니다.</p></div>
+</div>
+<div class="memo" data-memo="ng" hidden>
+<h2>NG</h2>
+<div class="info"><p>종류 무관 퍼날 / 타임라인 저격 / 드림지우기</p></div>
 </div>
 </div>
 </div>
@@ -177,7 +189,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <button type="button" class="dk" data-open="cal" aria-label="CALENDAR"><span class="tile" style="width:52px;height:52px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" id="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" id="calDay">16</span></span></span></button>
 </div>
 </div>
-<script src="mapwall.js"></script>
+<script src="mapwall.js?v=3"></script>
 <script>
 // 창 열고 닫기
 const deskEl = document.querySelector('.desk');
@@ -234,6 +246,11 @@ document.querySelectorAll('.pop.rs').forEach(p => {
 window.addEventListener('resize', () => document.querySelectorAll('.pop.on').forEach(p => { if (p.offsetLeft + 120 > deskEl.clientWidth || p.offsetTop + 40 > deskEl.clientHeight) centerPop(p); }));
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('.pop').classList.remove('on')));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.pop').forEach(p => p.classList.remove('on')); });
+// 메모 목록: INFO / SUB / NG 바꿔 보기
+document.querySelectorAll('.mtab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.mtab').forEach(o => o.classList.toggle('on', o === t));
+  document.querySelectorAll('.memo').forEach(m => { m.hidden = m.dataset.memo !== t.dataset.memo; });
+}));
 // 시계 · 달력 (오늘 날짜 기준)
 const days = ['일', '월', '화', '수', '목', '금', '토'];
 function tick() {
