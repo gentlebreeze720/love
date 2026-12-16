@@ -30,8 +30,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bar{height:8px;border-radius:4px;background:#ECECF0;overflow:hidden}
 .bar div{height:100%;width:0;background:#2F45D0}
 .pop.on .bar div{animation:fill 1.4s steps(14) .3s both}
-.go{margin-top:10px;min-height:56px;padding:0 10px 0 30px;display:inline-flex;align-items:center;gap:22px;border-radius:16px;background:#2F45D0;color:#FFFFFF!important;font-size:17px;font-weight:800;letter-spacing:.24em;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(47,69,208,.30);opacity:0;transition:transform .15s ease}
-.go:hover{transform:translateY(-2px)}
+.go{margin-top:10px;min-height:52px;padding:0 34px;display:inline-flex;align-items:center;gap:12px;border:2px solid #1C1C22;border-radius:10px;background:#FFFFFF;color:#1C1C22!important;font-size:17px;font-weight:900;letter-spacing:.2em;opacity:0;transition:background .15s ease}
+.go:hover{background:#F2F2F5}
 .chipx{width:36px;height:36px;border-radius:50%;background:#FFFFFF;color:#2F45D0;display:inline-flex;align-items:center;justify-content:center}
 .pop.on .go{animation:show .4s ease 1.8s both}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
@@ -72,7 +72,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <div style="display:flex;justify-content:space-between;font-size:12px;color:#6B6B76"><span>클라이언트 확인 중</span><span class="pixel">QUARTZ · CH.1128</span></div>
 <div class="bar" style="margin-top:6px"><div></div></div>
 </div>
-<a class="go" href="select.html">접속<span aria-hidden="true" class="chipx"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12 H18 M13 7 L18 12 L13 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="go" href="select.html">접속 <span class="pixel" style="font-size:12px;letter-spacing:.06em;color:#2F45D0">ENTER ↵</span></a>
 </div>
 </section>
 
