@@ -37,6 +37,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .past .gb{color:#3BE0FF;animation:glB 1.8s steps(1) infinite}
 .past span:last-child{position:relative}
 [hidden]{display:none!important}
+.errbox{width:260px;padding:12px 14px;border-radius:10px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 12px 30px rgba(28,28,34,.18);display:flex;gap:10px;align-items:flex-start;animation:gbPop .35s cubic-bezier(.2,.9,.3,1.2) both}
+.errbox .ico{width:22px;height:22px;flex:none;border-radius:50%;background:#F5BF4F;color:#1C1C22;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.qq{padding:4px 14px;border-radius:6px;background:#2F45D0;color:#FFFFFF!important;font-size:12px;font-weight:700}
+.qq:hover{background:#1B2A8C}
+@keyframes gbPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 .macro{margin-left:6px;min-height:36px;padding:0 6px 0 12px;display:inline-flex;align-items:center;gap:8px;border-radius:8px;border:1px solid #C9CEDD;background:#FFFFFF;font-size:12px;font-weight:700}
 .macro:hover{border-color:#16205A}
 .macro kbd{padding:3px 6px;border-radius:5px;background:#ECEFF6;font-family:'Silkscreen',monospace;font-size:10px;color:#5A6690}
@@ -83,7 +88,14 @@ button{font:inherit;cursor:pointer;color:inherit}
 <footer class="g-foot">
 <div style="min-width:0"><div class="pixel" style="font-size:11px;color:#5A6690">SELECTED</div><div style="margin-top:2px;font-size:17px;font-weight:900"><span id="selName"></span> <span id="selMeta" style="font-size:13px;font-weight:700;color:#3A4A86"></span></div></div>
 <a class="next" id="next" href="#">광장으로 <span aria-hidden="true">→</span></a>
-<a class="past" id="past" href="rewind.html" aria-label="???" hidden><span class="gr" aria-hidden="true">???</span><span class="gb" aria-hidden="true">???</span><span>???</span></a>
+<div class="errbox" id="past" role="alertdialog" aria-label="경로를 찾을 수 없습니다" hidden>
+<span class="ico" aria-hidden="true">!</span>
+<div style="flex:1;min-width:0">
+<div style="font-size:12px;font-weight:700;color:#1C1C22">경로를 찾을 수 없습니다</div>
+<div class="pixel" style="margin-top:2px;font-size:10px;color:#8A8A95">ERR · 2020.??.??</div>
+<div style="margin-top:8px;display:flex;justify-content:flex-end"><a class="qq" href="rewind.html">???</a></div>
+</div>
+</div>
 </footer>
 </div>
 </div>
