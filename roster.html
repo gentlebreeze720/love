@@ -11,15 +11,10 @@
 <link rel="stylesheet" href="desk.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>
-.warp{position:fixed;inset:0;z-index:50;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}
-.warp.on{opacity:1;visibility:visible}
-.warp .yr{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:96px;line-height:1;letter-spacing:.02em;color:#111111}
-.warp .bar{width:280px;max-width:70%;height:4px;background:#E4E4E4;overflow:hidden}
-.warp .bar div{height:100%;width:0;background:#2457D6}
-.warp.on .bar div{animation:warpFill 1.8s cubic-bezier(.6,.1,.3,1) .2s both}
-.warp .msg{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:#444444;animation:warpBlink 1.1s ease-in-out infinite}
-@keyframes warpFill{from{width:0}to{width:100%}}
-@keyframes warpBlink{0%,100%{opacity:.4}50%{opacity:1}}
+.tabbtn{font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-right:-8px}
+.tabbtn:not(.on){background:transparent;border-color:transparent;color:#8A8A95}
+.tabbtn:not(.on):hover{color:#1C1C22}
+.page[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -30,11 +25,11 @@
 <div class="stage">
 <section class="win" aria-label="ROSTER">
 <div class="browser-bar">
-<div class="tabs-row"><div class="lights"><a class="d r" href="index.html" aria-label="창 닫기"></a><span class="d y"></span><span class="d g"></span></div><span class="btab">KARON · ROSTER</span><span class="plus" aria-hidden="true">＋</span></div>
+<div class="tabs-row"><div class="lights"><a class="d r" href="index.html" aria-label="창 닫기"></a><span class="d y"></span><span class="d g"></span></div><button type="button" class="btab tabbtn on" data-tab="roster" data-addr="석영.love/roster">KARON · ROSTER</button><button type="button" class="btab tabbtn" data-tab="season" data-addr="석영.love/2020">KARON · 2020 시즌</button><span class="plus" aria-hidden="true">＋</span></div>
 <div class="addr-row"><span class="nav" aria-hidden="true">‹ ›</span><div class="addr"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#8A8A95"/><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="#8A8A95" stroke-width="1.6"/></svg><span id="addr">석영.love/roster</span></div></div>
 </div>
 <div class="win-body">
-<div class="page">
+<div class="page" data-panel="roster">
 <header class="top">
 <div class="wrap top-in">
 <a class="brand" href="index.html"><span class="mark">K</span><span>KARON</span></a>
@@ -71,17 +66,32 @@
 
 <footer class="foot"><div class="wrap foot-in mono"><span>© KARON ROSTER OFFICE</span><span>2016 – 2026</span></div></footer>
 </div>
+<div class="page" data-panel="season" hidden>
+<header class="top">
+<div class="wrap top-in">
+<span class="brand"><span class="mark">K</span><span>KARON</span></span>
+</div>
+</header>
+<section class="wrap" style="padding-top:40px;padding-bottom:64px;flex:1">
+<div class="mono small muted">KARON / 2020 SEASON</div>
+<h1 class="display" style="margin:8px 0 0;font-size:52px;line-height:1">2020 시즌</h1>
+<div style="margin-top:32px;min-height:260px;border:1px dashed #D6D6D6;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#8A8A8A;font-size:14px">내용 준비 중</div>
+</section>
+</div>
 </div>
 </section>
 </div>
 </div>
 <script src="desk.js"></script>
-
-<div class="warp" id="warp" role="status" aria-live="polite">
-<div class="yr" id="warpYear">2020</div>
-<div class="bar"><div></div></div>
-<div class="msg">과거에서 현재로 이동중...</div>
-</div>
+<script>
+// 브라우저 탭 바꾸기
+document.querySelectorAll('.tabbtn').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tabbtn').forEach(o => o.classList.toggle('on', o === t));
+  document.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== t.dataset.tab; });
+  document.getElementById('addr').textContent = t.dataset.addr;
+  document.querySelector('.win-body').scrollTop = 0;
+}));
+</script>
 
 <script>
 // 선수 정보 — image에 사진 주소를 넣으면 카드에 표시됩니다.
@@ -103,7 +113,7 @@ const silhouette = '<svg aria-hidden="true" viewBox="0 0 100 100" style="width:7
 function render() {
   const yearsEl = document.getElementById('years');
   yearsEl.innerHTML = '';
-  for (let y = 2016; y <= 2025; y++) {
+  for (let y = 2016; y <= 2026; y++) {
     const open = openYears.includes(y);
     const b = document.createElement('button');
     b.type = 'button';
@@ -114,24 +124,6 @@ function render() {
     if (open) b.addEventListener('click', () => { year = y; render(); });
     yearsEl.appendChild(b);
   }
-  const now = document.createElement('a');
-  now.href = 'guild.html';
-  now.className = 'pill now';
-  now.textContent = '2026';
-  now.setAttribute('aria-label', '2026 시즌 페이지로 이동');
-  now.addEventListener('click', (e) => {
-    e.preventDefault();
-    // 2026 시즌으로 넘어가기 전 연도가 올라가는 로딩 화면
-    const warp = document.getElementById('warp');
-    const yr = document.getElementById('warpYear');
-    warp.classList.add('on');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let y = year;
-    yr.textContent = y;
-    const tick = setInterval(() => { if (y < 2026) { y++; yr.textContent = y; } else clearInterval(tick); }, reduce ? 10 : 260);
-    setTimeout(() => { location.href = now.href; }, reduce ? 200 : 2300);
-  });
-  yearsEl.appendChild(now);
 
   const squadsEl = document.getElementById('squads');
   squadsEl.innerHTML = '';
@@ -165,7 +157,6 @@ function render() {
   }).join('');
 }
 render();
-window.addEventListener('pageshow', () => document.getElementById('warp').classList.remove('on'));
 </script>
 </body>
 </html>
