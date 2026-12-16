@@ -157,16 +157,6 @@ function select(i) {
 }
 document.getElementById('next').addEventListener('click', e => e.preventDefault());
 select(0);
-// 벡사로 접속했으면 잠시 구경하다 보면 '광장으로'가 버그 난 것처럼 '과거로'로 바뀜
-if (me === '벡사') {
-  setTimeout(() => {
-    document.getElementById('burst').classList.add('on');
-    setTimeout(() => {
-      document.getElementById('next').hidden = true;
-      document.getElementById('pastWrap').hidden = false;
-    }, 250);
-  }, 6000 + Math.random() * 3000);
-}
 // ??? 누르면 글리치로 찢어지며 로스터로
 document.getElementById('qq').addEventListener('click', e => {
   e.preventDefault();
