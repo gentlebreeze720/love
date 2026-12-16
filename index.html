@@ -51,9 +51,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .fav .fi{width:68px;height:68px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E4E8;box-shadow:0 4px 12px rgba(28,28,34,.08);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;transition:transform .15s}
 .fav:hover .fi{transform:translateY(-3px)}
 .fav b{font-size:13px}.fav span:last-child{margin-top:-4px;font-size:11px;color:#6B6B76}
-.bms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.bm{padding:14px;border-radius:10px;border:1px solid #E4E4E8;background:#FFFFFF;display:flex;flex-direction:column;gap:4px}
-.bm b{font-size:14px}.bm span{font-size:12px;color:#6B6B76}
 .pixel{font-family:'Silkscreen',monospace}
 @media (max-width:760px){.apps{left:16px;right:16px;grid-template-columns:repeat(3,1fr)}.pop{width:calc(100% - 24px)}.dock{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important}}
@@ -71,8 +68,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pblock .ph{display:flex;align-items:center;justify-content:space-between;padding:4px 10px;background:#13234A;color:#7CCBFF;font-size:12px}
 .pblock .ph .pbtn{margin:0}
 .pblock pre{margin:0;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:12px;line-height:1.7;color:#CFE6FF;user-select:text;-webkit-user-select:text}
-.plink{color:#7CCBFF;text-decoration:underline;text-underline-offset:3px}
-.plink:hover{color:#FFFFFF}
 .pbtn:hover{background:#13234A}
 .pbtn:disabled{opacity:.4;cursor:default;background:transparent}
 .mtab{padding:8px 10px;border:none;border-radius:8px;background:transparent;text-align:left;font:inherit;font-size:12px;cursor:pointer;display:flex;flex-direction:column;gap:1px}
@@ -82,7 +77,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .info{margin-top:10px;font-size:12.5px;line-height:1.85;color:#4A4A55}
 .info p{margin:0 0 12px}
 .info b{color:#1C1C22}
-.caret{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .pop.dotin{animation:dotIn .45s cubic-bezier(.2,.9,.3,1.05) both}
 @keyframes dotIn{from{opacity:0;transform:scale(.04)}60%{opacity:1}to{opacity:1;transform:none}}
@@ -124,7 +118,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .mus .ytwrap{width:252px;height:200px;margin-bottom:12px;border-radius:10px;overflow:hidden;background:#0B1328}
 .mus .ytwrap iframe{display:block;border:0}
 
-.mus .art{width:56px;height:56px;flex:none;border-radius:10px;background:linear-gradient(135deg,#2F45D0,#7CCBFF);color:#FFFFFF;display:flex;align-items:center;justify-content:center}
 .mus .mt{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mus .ma{margin-top:2px;font-size:11px;color:#6B6B76}
 .mus .mbar{margin-top:14px;height:4px;border-radius:2px;background:rgba(28,28,34,.12);cursor:pointer}
@@ -172,7 +165,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <button type="button" class="app" data-open="gal"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="6" width="24" height="20" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><circle cx="12" cy="13" r="2.4" fill="#2F45D0"/><path d="M6 24 l7-7 5 5 4-4 6 6" fill="none" stroke="#1C1C22" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="lab">GALLERY</span></button>
 <button type="button" class="app" data-open="web"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#2F45D0" stroke-width="2.2"/><path d="M5 16 h22 M16 5 c-5 5 -5 17 0 22 M16 5 c5 5 5 17 0 22" fill="none" stroke="#2F45D0" stroke-width="2"/></svg></span><span class="lab">INTERNET</span></button>
 <button type="button" class="app" data-open="game"><span class="tile" style="width:60px;height:60px"><img src="assets/bluefairy-icon.png" alt="" style="width:88%;height:auto"></span><span class="lab">BLUE FAIRY</span></button>
-<button type="button" class="app" data-open="cal"><span class="tile" style="width:60px;height:60px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" id="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" id="calDay">16</span></span></span><span class="lab">CALENDAR</span></button>
+<button type="button" class="app" data-open="cal"><span class="tile" style="width:60px;height:60px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" class="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" class="calDay">16</span></span></span><span class="lab">CALENDAR</span></button>
 <a class="app" style="grid-column:2" href="https://xn--o39a02tnmbw8i.info/" target="_blank" rel="noopener"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><rect x="3" y="10" width="26" height="14" rx="7" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M10 14 v6 M7 17 h6" stroke="#1C1C22" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="15.5" r="1.6" fill="#2F45D0"/><circle cx="24.5" cy="18.5" r="1.6" fill="#2F45D0"/></svg></span><span class="lab">GAME</span></a>
 </nav>
 
@@ -284,7 +277,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <button type="button" class="dk" data-open="gal" aria-label="GALLERY"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="6" width="24" height="20" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><circle cx="12" cy="13" r="2.4" fill="#2F45D0"/><path d="M6 24 l7-7 5 5 4-4 6 6" fill="none" stroke="#1C1C22" stroke-width="2.2" stroke-linejoin="round"/></svg></span></button>
 <button type="button" class="dk" data-open="web" aria-label="INTERNET"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#2F45D0" stroke-width="2.2"/><path d="M5 16 h22 M16 5 c-5 5 -5 17 0 22 M16 5 c5 5 5 17 0 22" fill="none" stroke="#2F45D0" stroke-width="2"/></svg></span></button>
 <button type="button" class="dk" data-open="game" aria-label="BLUE FAIRY"><span class="tile" style="width:52px;height:52px"><img src="assets/bluefairy-icon.png" alt="" style="width:88%;height:auto"></span></button>
-<button type="button" class="dk" data-open="cal" aria-label="CALENDAR"><span class="tile" style="width:52px;height:52px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" id="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" id="calDay">16</span></span></span></button>
+<button type="button" class="dk" data-open="cal" aria-label="CALENDAR"><span class="tile" style="width:52px;height:52px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" class="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" class="calDay">16</span></span></span></button>
 <a class="dk" href="https://xn--o39a02tnmbw8i.info/" target="_blank" rel="noopener" aria-label="GAME"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="3" y="10" width="26" height="14" rx="7" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M10 14 v6 M7 17 h6" stroke="#1C1C22" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="15.5" r="1.6" fill="#2F45D0"/><circle cx="24.5" cy="18.5" r="1.6" fill="#2F45D0"/></svg></span></a>
 </div>
 </div>
@@ -394,7 +387,7 @@ function calToNow() { const d = new Date(); calY = d.getFullYear(); calM = d.get
 document.getElementById('calPrev').addEventListener('click', () => { calM--; if (calM < 0) { calM = 11; calY--; } renderCal(); });
 document.getElementById('calNext').addEventListener('click', () => { calM++; if (calM > 11) { calM = 0; calY++; } renderCal(); });
 document.getElementById('calNow').addEventListener('click', calToNow);
-{ const d = new Date(); document.getElementById('calMon').textContent = d.toLocaleString('en', { month: 'short' }).toUpperCase(); document.getElementById('calDay').textContent = d.getDate(); }
+{ const d = new Date(); document.querySelectorAll('.calMon').forEach(e => e.textContent = d.toLocaleString('en', { month: 'short' }).toUpperCase()); document.querySelectorAll('.calDay').forEach(e => e.textContent = d.getDate()); }
 calToNow();
 // PROMPT 터미널: 부팅 → 비밀번호(생일) → 1 / 3 선택
 // 각 프롬프트 내용: text 안에 그대로 붙여 넣으면 터미널에 복사 가능한 블록으로 쌓입니다.
