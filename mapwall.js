@@ -45,9 +45,14 @@
       + '<path d="' + cells(D.C['3']) + '" fill="#5A1E45" fill-opacity=".85" stroke="#FF6FB5" stroke-opacity=".55" stroke-width=".7"/>'
       + '<path d="' + cells(D.C['4']) + '" fill="#2E2163" fill-opacity=".9" stroke="#B79BFF" stroke-opacity=".55" stroke-width=".7"/>'
       + '<path d="' + edges + '" stroke="#7CCBFF" stroke-width="4" opacity=".25" fill="none"/><path d="' + edges + '" stroke="#9AD8FF" stroke-width="1.3" fill="none"/>';
-    // 설치 구역·진영 표시: 글자 대신 빛나는 점
-    D.L.forEach(([x, y, , col], i) => { const [px, py] = P(x, y, 0).split(','); h += '<g class="dot" data-dot="' + i + '"><circle class="pulse" cx="' + px + '" cy="' + py + '" r="11" fill="' + col + '" filter="url(#wpGlow)"/><circle cx="' + px + '" cy="' + py + '" r="3.8" fill="#FFFFFF"/><circle cx="' + px + '" cy="' + py + '" r="18" fill="transparent"/></g>'; });
     for (const o of b) h += '<path d="' + o.f + '" fill="#040A1A" fill-opacity=".9" stroke="' + o.col + '" stroke-width="3" stroke-opacity=".22"/><path d="' + o.f + '" fill="none" stroke="' + o.col + '" stroke-width="1.1"/><path d="' + o.l + '" fill="none" stroke="' + o.col + '" stroke-width=".5" opacity=".5"/>';
+    // 설치 구역·진영 표시: 글자 대신 빛나는 점
+    D.L.forEach(([x, y, , col], i) => {
+      // 점은 하늘 높이 띄우고, 바닥까지 가는 빛줄기로 위치 표시
+      const g0 = P(x, y, 0), [px, py] = P(x, y, 300).split(',');
+      h += '<path d="M' + g0 + 'L' + px + ',' + py + '" stroke="' + col + '" stroke-width="1.4" stroke-dasharray="3 4" opacity=".7"/>'
+        + '<g class="dot" data-dot="' + i + '"><circle class="pulse" cx="' + px + '" cy="' + py + '" r="16" fill="' + col + '" filter="url(#wpGlow)"/><circle cx="' + px + '" cy="' + py + '" r="5.5" fill="#FFFFFF"/><circle cx="' + px + '" cy="' + py + '" r="24" fill="transparent"/></g>';
+    });
     dyn.innerHTML = h;
   }
   function tick() { if (dirty) { draw(); dirty = false; } requestAnimationFrame(tick); }
