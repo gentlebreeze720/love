@@ -63,6 +63,41 @@ button{font:inherit;cursor:pointer;color:inherit}
 @keyframes glJit{0%,86%,100%{transform:none;clip-path:none}88%{transform:translate(-3px,1px);clip-path:inset(0 0 55% 0)}90%{transform:translate(4px,-1px);clip-path:inset(40% 0 0 0)}92%{transform:translate(-2px,0)}94%{transform:none;clip-path:inset(20% 0 30% 0)}}
 @keyframes glR{0%,70%,100%{transform:none;opacity:0}72%{transform:translate(-4px,1px);opacity:.9}76%{transform:translate(3px,-1px);opacity:.8}80%{opacity:0}}
 @keyframes glB{0%,70%,100%{transform:none;opacity:0}73%{transform:translate(4px,-1px);opacity:.9}77%{transform:translate(-3px,1px);opacity:.8}81%{opacity:0}}
+/* 캐릭터 설명 */
+.detail{margin:8px 0 14px;padding:24px 26px;border-radius:18px;background:#F7F8FC;border:1px solid #D5DAE6;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 36px;animation:dIn .45s ease both}
+.detail .mark{display:block;width:26px;height:20px;color:#2F45D0}
+.detail .quote{margin:12px 0 14px;font-size:24px;font-weight:900;line-height:1.4;color:#16205A}
+.detail .desc{margin:0;font-size:14px;line-height:1.9;color:#3A4A6E}
+.detail .sec{padding-bottom:10px;border-bottom:1px solid #D5DAE6;font-size:12px;font-weight:700;color:#2F45D0}
+.detail .kv{display:grid;grid-template-columns:96px 1fr;align-items:center;padding:10px 0;border-bottom:1px solid #D5DAE6}
+.detail .kv span{font-size:12px;color:#5A6690}
+.detail .kv b{font-size:15px;font-weight:900;color:#16205A}
+@keyframes dIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.detail{grid-template-columns:1fr;padding:18px}.detail .quote{font-size:20px}}
+/* 무음: 알림 → 저장되지 않은 작업물 → 포스터 */
+.noti{position:absolute;z-index:40;top:36px;right:14px;width:min(340px,calc(100% - 28px));padding:12px 14px;display:flex;gap:12px;align-items:flex-start;text-align:left;border-radius:14px;border:1px solid rgba(28,28,34,.1);background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 36px rgba(28,28,34,.2);color:#1C1C22;font-family:'Noto Sans KR',sans-serif;animation:notiIn .5s cubic-bezier(.2,.9,.3,1.1) both}
+.noti:hover{background:#FFFFFF}
+.noti img{width:38px;height:38px;flex:none;border-radius:9px}
+.noti .top{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#6A6A75}
+.noti .tt{margin-top:2px;font-size:13px;font-weight:700}
+.noti .bd{margin-top:2px;font-size:12px;color:#4A4A55;line-height:1.5}
+@keyframes notiIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.fwin{position:absolute;z-index:41;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:12px;overflow:hidden;background:#FFFFFF;border:1px solid rgba(28,28,34,.15);box-shadow:0 30px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;animation:fwIn .35s cubic-bezier(.2,.9,.3,1.1) both}
+.fwin .win-bar button.d{border:none;padding:0;cursor:pointer}
+@keyframes fwIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%)}}
+.files{width:min(420px,calc(100vw - 32px))}
+.files .body{padding:18px 20px 20px;font-family:'Noto Sans KR',sans-serif}
+.files .warn{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#1C1C22;line-height:1.6}
+.files .warn i{width:22px;height:22px;flex:none;border-radius:50%;background:#F5BF4F;font-style:normal;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.file{margin-top:16px;width:100%;padding:10px 12px;display:flex;align-items:center;gap:12px;border-radius:10px;border:1px solid #E4E4E8;background:#F6F6F8;text-align:left}
+.file:hover,.file:focus-visible{border-color:#2F45D0;background:#EEF1FC}
+.file .th{width:36px;height:50px;flex:none;border:1px solid #C9D2E2;background:#FFFFFF url(assets/poster-photo.png) center 30%/70% auto no-repeat;box-shadow:inset 0 -14px 0 #5F7DA3}
+.file b{display:block;font-size:13px;color:#1C1C22}
+.file span{font-size:11px;color:#6A6A75}
+.viewer{height:min(88%,900px);aspect-ratio:794/1157;max-width:calc(100% - 24px)}
+.viewer iframe{flex:1;width:100%;border:0;background:#E9ECF2}
+.row .chev{margin-left:8px;font-size:12px;color:#5A6690;transition:transform .2s}
+.row[aria-expanded="true"] .chev{transform:rotate(180deg)}
 @media (max-width:700px){.g-head,.g-main,.g-foot{padding-left:16px;padding-right:16px}.glyph{width:36px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
@@ -115,6 +150,18 @@ button{font:inherit;cursor:pointer;color:inherit}
 </div>
 </section>
 </div>
+<button type="button" class="noti" id="noti" hidden><img src="assets/bluefairy-icon.png" alt=""><span style="flex:1;min-width:0"><span class="top"><b>BLUE FAIRY</b><span>지금</span></span><span class="tt" style="display:block">완료되지 않은 세션이 있습니다</span><span class="bd" style="display:block">저장되지 않은 작업물 1개 · 눌러서 열기</span></span></button>
+<section class="fwin files" id="files" hidden aria-label="저장되지 않은 작업물">
+<div class="win-bar"><button type="button" class="d r" data-close="files" aria-label="닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">저장되지 않은 작업물</span></div>
+<div class="body">
+<div class="warn"><i aria-hidden="true">!</i><div><b>이전 세션이 정상적으로 종료되지 않았습니다.</b><br>복구된 파일을 열 수 있습니다.</div></div>
+<button type="button" class="file" id="openPoster"><span class="th" aria-hidden="true"></span><span><b>untitled_1128.png</b><span>794 × 1123 · 마지막 수정 ????.11.27 23:59</span></span></button>
+</div>
+</section>
+<section class="fwin viewer" id="viewer" hidden aria-label="untitled_1128.png">
+<div class="win-bar"><button type="button" class="d r" data-close="viewer" aria-label="닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">untitled_1128.png</span></div>
+<iframe id="posterFrame" title="생일카페 포스터" loading="lazy"></iframe>
+</section>
 </div>
 <script src="desk.js"></script>
 <script src="mapwall.js?v=7"></script>
@@ -157,6 +204,53 @@ function select(i) {
 }
 document.getElementById('next').addEventListener('click', e => e.preventDefault());
 select(0);
+// 캐릭터 설명 (내 캐릭터 줄을 누르면 펼치고 접기)
+const details = {
+  '무음': { quote: '할 말 끝났으면 뜹시다, 일찍 가야해요.', desc: '0.01초 단위의 프레임으로 적의 공격을 쳐내는 정밀한 맞받기 실력을 자랑하는 상위 랭커.\n군더더기 없이 기계처럼 정교하게 전투를 수행하며 레이드나 일일 숙제가 끝나면 칼같이 접속을 종료한다.',
+    info: [['닉네임','무음'],['클래스','검귀'],['레벨','Lv.277'],['캐릭터 성별','여캐'],['종족','도깨비'],['칭호','0.01초 카운터'],['직책','길드원']] },
+  '벡사': { quote: '깨면 그만이지.', desc: '재능에 가까울 정도의 프레임의 오차 없는 저격과 카이팅을 구사한다. 게임에 접속하는 일이 새벽 말고는 많지 않아 길드 내에서도 오리무중이다.',
+    info: [['닉네임','벡사'],['클래스','호렌'],['레벨','Lv.270'],['캐릭터 성별','남캐'],['종족','인간'],['칭호','새벽의 사냥꾼'],['직책','길드원']] }
+};
+const mark = '<svg class="mark" viewBox="0 0 26 20" aria-hidden="true"><path d="M0 8h6v12H0zM10 4h6v6h-6zM10 14h6v6h-6zM20 0h6v6h-6zM20 10h6v4h-6z" fill="currentColor"/></svg>';
+const detail = document.createElement('div');
+detail.className = 'detail';
+detail.setAttribute('role', 'region');
+let fired = false;
+const meRow = list.children[members.length - 1];
+meRow.querySelector('.mt').insertAdjacentHTML('beforeend', '<span class="chev" aria-hidden="true">▼</span>');
+meRow.setAttribute('aria-expanded', 'false');
+function toggleDetail() {
+  const d = details[me];
+  if (!d) return;
+  const open = meRow.getAttribute('aria-expanded') !== 'true';
+  meRow.setAttribute('aria-expanded', open);
+  if (!open) { detail.remove(); return; }
+  detail.setAttribute('aria-label', me + ' 소개');
+  detail.innerHTML = `<div>${mark}<p class="quote">${d.quote}</p><p class="desc" style="white-space:pre-line">${d.desc}</p></div>
+    <div><div class="sec">온라인</div>${d.info.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+  meRow.after(detail);
+  requestAnimationFrame(() => detail.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+  // 처음 펼쳤을 때만, 설명을 읽을 틈을 준 뒤 이벤트
+  if (fired) return;
+  fired = true;
+  setTimeout(() => { if (me === '무음') showNoti(); else showError(); }, 3200);
+}
+meRow.addEventListener('click', toggleDetail);
+// 무음: 오른쪽 위 알림 → 저장되지 않은 작업물 → 포스터
+const $ = id => document.getElementById(id);
+function showNoti() { $('noti').hidden = false; }
+$('noti').addEventListener('click', () => { $('noti').hidden = true; $('files').hidden = false; $('openPoster').focus(); });
+$('openPoster').addEventListener('click', () => {
+  $('files').hidden = true;
+  if (!$('posterFrame').getAttribute('src')) $('posterFrame').setAttribute('src', 'poster.html');
+  $('viewer').hidden = false;
+});
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { $(b.dataset.close).hidden = true; }));
+// 벡사: 경로를 찾을 수 없습니다 (??? 처리는 아래 기존 코드)
+function showError() {
+  const b = $('burst'); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+  setTimeout(() => { $('pastWrap').hidden = false; }, 250);
+}
 // ??? 누르면 글리치로 찢어지며 로스터로
 document.getElementById('qq').addEventListener('click', e => {
   e.preventDefault();
