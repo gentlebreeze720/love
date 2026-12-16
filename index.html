@@ -21,18 +21,20 @@ button{font:inherit;cursor:pointer;color:inherit}
 .lab{padding:2px 8px;border-radius:5px;font-size:12px;font-weight:500;background:rgba(255,255,255,.75)}
 .dock{position:absolute;z-index:2;left:50%;bottom:12px;transform:translateX(-50%);padding:8px 10px;display:flex;align-items:center;gap:8px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid #DCDCE2;box-shadow:0 8px 24px rgba(28,28,34,.10)}
 .dk{padding:0;border:none;background:transparent;display:block}
-.pop{position:absolute;z-index:3;left:50%;top:50%;width:min(var(--w,clamp(360px,52vw,900px)),calc(100% - 240px));transform:translate(-50%,-52%);border-radius:12px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 30px 70px rgba(28,28,34,.25);overflow:hidden;display:none}
+.pop{position:absolute;z-index:3;left:0;top:0;width:min(var(--w,clamp(360px,52vw,900px)),calc(100% - 240px));border-radius:12px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 30px 70px rgba(28,28,34,.25);overflow:hidden;display:none}
 .pop.on{display:block;animation:pop .35s cubic-bezier(.2,.9,.3,1.1) both}
-.pop .win-bar .x{padding:0;border:none}
-@keyframes pop{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-52%)}}
+.pop .win-bar .x,.pop .tabs-row .x{padding:0;border:none}
+.pop.front{z-index:5}
+.pop .win-bar,.pop .tabs-row{cursor:grab;user-select:none;-webkit-user-select:none}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes fill{from{width:0}to{width:100%}}
 @keyframes show{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .bar{height:8px;border-radius:4px;background:#ECECF0;overflow:hidden}
 .bar div{height:100%;width:0;background:#2F45D0}
 .pop.on .bar div{animation:fill 1.4s steps(14) .3s both}
-.go{margin-top:10px;min-height:52px;padding:0 12px 0 28px;display:inline-flex;align-items:center;gap:18px;border-radius:16px;background:#2F45D0;color:#FFFFFF!important;font-size:16px;font-weight:800;letter-spacing:.24em;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(47,69,208,.30);opacity:0;transition:transform .15s ease}
+.go{margin-top:8px;min-height:44px;padding:0 9px 0 22px;display:inline-flex;align-items:center;gap:14px;border-radius:13px;background:#2F45D0;color:#FFFFFF!important;font-size:14px;font-weight:800;letter-spacing:.22em;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px rgba(47,69,208,.28);opacity:0;transition:transform .15s ease}
 .go:hover{transform:translateY(-2px)}
-.chipx{width:28px;height:28px;border-radius:50%;background:#FFFFFF;color:#2F45D0;display:inline-flex;align-items:center;justify-content:center}
+.chipx{width:24px;height:24px;border-radius:50%;background:#FFFFFF;color:#2F45D0;display:inline-flex;align-items:center;justify-content:center}
 .pop.on .go{animation:show .4s ease 1.8s both}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cal span{height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px}
@@ -64,20 +66,20 @@ button{font:inherit;cursor:pointer;color:inherit}
 <a class="app" href="https://owoittk.tistory.com/" target="_blank" rel="noopener"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="5" y="9" width="22" height="16" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M5 14 h22 M12 19 h8" stroke="#1C1C22" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="lab">BACKUP</span></a>
 <a class="app" href="gallery.html"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="6" width="24" height="20" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><circle cx="12" cy="13" r="2.4" fill="#2F45D0"/><path d="M6 24 l7-7 5 5 4-4 6 6" fill="none" stroke="#1C1C22" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="lab">GALLERY</span></a>
 <button type="button" class="app" data-open="web"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#2F45D0" stroke-width="2.2"/><path d="M5 16 h22 M16 5 c-5 5 -5 17 0 22 M16 5 c5 5 5 17 0 22" fill="none" stroke="#2F45D0" stroke-width="2"/></svg></span><span class="lab">INTERNET</span></button>
-<button type="button" class="app" data-open="game"><span class="tile" style="width:60px;height:60px"><img src="assets/bluefairy-logo.png" alt="" style="width:82%;height:auto"></span><span class="lab">BLUE FAIRY</span></button>
+<button type="button" class="app" data-open="game"><span class="tile" style="width:60px;height:60px"><img src="assets/bluefairy-icon.png" alt="" style="width:88%;height:auto"></span><span class="lab">BLUE FAIRY</span></button>
 <button type="button" class="app" data-open="cal"><span class="tile" style="width:60px;height:60px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" id="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" id="calDay">16</span></span></span><span class="lab">CALENDAR</span></button>
 </nav>
 
 <section class="pop" id="game" aria-label="BLUE FAIRY 런처">
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY LAUNCHER</span></div>
 <div style="padding:32px 36px 30px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
-<img src="assets/bluefairy-logo.png" alt="BLUE FAIRY" style="width:320px;max-width:90%;height:auto">
+<img src="assets/bluefairy-app.png" alt="BLUE FAIRY" style="width:300px;max-width:80%;height:auto">
 <div class="pixel" style="font-size:11px;letter-spacing:.12em;color:#2F45D0">ANOTHER WORLD · ANOTHER STORY</div>
 <div style="width:100%;max-width:380px;margin-top:6px">
 <div style="display:flex;justify-content:space-between;font-size:12px;color:#6B6B76"><span>클라이언트 확인 중</span><span class="pixel">QUARTZ · CH.1128</span></div>
 <div class="bar" style="margin-top:6px"><div></div></div>
 </div>
-<a class="go" href="select.html">접속<span aria-hidden="true" class="chipx"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12 H18 M13 7 L18 12 L13 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="go" href="select.html">접속<span aria-hidden="true" class="chipx"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M5 12 H18 M13 7 L18 12 L13 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 </div>
 </section>
 
@@ -119,17 +121,42 @@ button{font:inherit;cursor:pointer;color:inherit}
 <a class="dk" href="https://owoittk.tistory.com/" target="_blank" rel="noopener" aria-label="BACKUP"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="5" y="9" width="22" height="16" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M5 14 h22 M12 19 h8" stroke="#1C1C22" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
 <a class="dk" href="gallery.html" aria-label="GALLERY"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="6" width="24" height="20" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><circle cx="12" cy="13" r="2.4" fill="#2F45D0"/><path d="M6 24 l7-7 5 5 4-4 6 6" fill="none" stroke="#1C1C22" stroke-width="2.2" stroke-linejoin="round"/></svg></span></a>
 <button type="button" class="dk" data-open="web" aria-label="INTERNET"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#2F45D0" stroke-width="2.2"/><path d="M5 16 h22 M16 5 c-5 5 -5 17 0 22 M16 5 c5 5 5 17 0 22" fill="none" stroke="#2F45D0" stroke-width="2"/></svg></span></button>
-<button type="button" class="dk" data-open="game" aria-label="BLUE FAIRY"><span class="tile" style="width:52px;height:52px"><img src="assets/bluefairy-logo.png" alt="" style="width:82%;height:auto"></span></button>
+<button type="button" class="dk" data-open="game" aria-label="BLUE FAIRY"><span class="tile" style="width:52px;height:52px"><img src="assets/bluefairy-icon.png" alt="" style="width:88%;height:auto"></span></button>
 <button type="button" class="dk" data-open="cal" aria-label="CALENDAR"><span class="tile" style="width:52px;height:52px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" id="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" id="calDay">16</span></span></span></button>
 </div>
 </div>
 <script>
 // 창 열고 닫기
+const deskEl = document.querySelector('.desk');
+function centerPop(p) {
+  p.style.left = Math.max(0, (deskEl.clientWidth - p.offsetWidth) / 2) + 'px';
+  p.style.top = Math.max(28, (deskEl.clientHeight - p.offsetHeight) / 2) + 'px';
+}
+function front(p) { document.querySelectorAll('.pop').forEach(q => q.classList.remove('front')); p.classList.add('front'); }
 document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.pop').forEach(p => p.classList.remove('on'));
   const p = document.getElementById(b.dataset.open);
-  void p.offsetWidth; p.classList.add('on');
+  if (p.classList.contains('on')) { front(p); return; }
+  p.classList.remove('on'); void p.offsetWidth; p.classList.add('on');
+  centerPop(p); front(p);
 }));
+// 창 제목줄을 끌어서 옮기기
+document.querySelectorAll('.pop').forEach(p => {
+  const bar = p.querySelector('.win-bar, .tabs-row');
+  let drag = false, sx, sy, ox, oy;
+  p.addEventListener('pointerdown', () => front(p));
+  bar.addEventListener('pointerdown', e => {
+    if (e.target.closest('a,button,input,.d')) return;
+    drag = true; sx = e.clientX; sy = e.clientY; ox = p.offsetLeft; oy = p.offsetTop;
+    bar.setPointerCapture(e.pointerId); bar.style.cursor = 'grabbing';
+  });
+  bar.addEventListener('pointermove', e => {
+    if (!drag) return;
+    p.style.left = Math.min(Math.max(ox + e.clientX - sx, -p.offsetWidth + 120), deskEl.clientWidth - 120) + 'px';
+    p.style.top = Math.min(Math.max(oy + e.clientY - sy, 28), deskEl.clientHeight - 40) + 'px';
+  });
+  bar.addEventListener('pointerup', () => { drag = false; bar.style.cursor = ''; });
+});
+window.addEventListener('resize', () => document.querySelectorAll('.pop.on').forEach(p => { if (p.offsetLeft + 120 > deskEl.clientWidth || p.offsetTop + 40 > deskEl.clientHeight) centerPop(p); }));
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('.pop').classList.remove('on')));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.pop').forEach(p => p.classList.remove('on')); });
 // 시계 · 달력 (오늘 날짜 기준)

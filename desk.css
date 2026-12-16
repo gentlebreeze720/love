@@ -5,10 +5,10 @@
 .desk .wall{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) saturate(1.2);transform:scale(1.05);opacity:0;transition:opacity .8s ease;pointer-events:none}
 .desk.mu .wall.mu{opacity:.55}
 .desk.ve .wall.ve{opacity:.6}
-.menubar{position:relative;z-index:4;height:28px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(28,28,34,.08);font-size:13px;color:#1C1C22}
-.menubar .left{display:flex;align-items:center;gap:18px}
+.menubar{position:relative;z-index:4;height:26px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(28,28,34,.08);font-size:11px;color:#1C1C22}
+.menubar .left{display:flex;align-items:center;gap:14px}
 .menubar .star{color:#2F45D0}
-.stage{position:relative;z-index:1;height:calc(100% - 28px);box-sizing:border-box}
+.stage{position:relative;z-index:1;height:calc(100% - 26px);box-sizing:border-box}
 .win{position:absolute;left:0;top:0;width:min(1280px,88%);height:86%;min-width:520px;min-height:380px;max-width:100%;max-height:100%;resize:both;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#FFFFFF;border:1px solid rgba(28,28,34,.15);box-shadow:0 30px 80px rgba(0,0,0,.35);animation:winOpen .45s cubic-bezier(.2,.9,.3,1.1) both}
 .win-bar{flex:none;height:34px;padding:0 14px;display:flex;align-items:center;gap:8px;background:#F6F6F8;border-bottom:1px solid #E4E4E8}
 .win-bar .d{width:13px;height:13px;border-radius:50%;display:inline-block;flex:none}
