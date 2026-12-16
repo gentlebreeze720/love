@@ -3,7 +3,7 @@
 body{margin:0;background:#FFFFFF;color:#111111;font-family:'IBM Plex Sans KR',sans-serif}
 a{color:#6B6B6B;text-decoration:none}a:hover{color:#111111}
 button{font:inherit;cursor:pointer}
-.page{min-height:100vh;display:flex;flex-direction:column}
+.page{min-height:100%;display:flex;flex-direction:column;background:#FFFFFF}
 .wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
 .mono{font-family:'JetBrains Mono',monospace}
 .display{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.02em}

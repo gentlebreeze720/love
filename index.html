@@ -6,177 +6,144 @@
 <title>석영.love</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Silkscreen:wght@400;700&family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="desk.css">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:#ECEFF6;color:#16205A;font-family:'Noto Sans KR',sans-serif}
-a{color:#16205A;text-decoration:none}a:hover{color:#2F45D0}
-button{font:inherit;cursor:pointer}
-.screen{position:relative;width:100%;height:100vh;height:100dvh;min-height:560px;overflow:hidden;background:#ECEFF6;display:flex;flex-direction:column}
-header{height:76px;flex:none;padding:0 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #D5DAE6;animation:fade .5s ease 3s both}
-.logo{width:200px;height:44px;border:1px dashed #A9B3CF;color:#5A6690;font-size:12px;display:flex;align-items:center;justify-content:center}
-.pixel{font-family:'Silkscreen',monospace}
-.exit{min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #D5DAE6;border-radius:10px;background:#F7F8FC;font-size:12px}
-.sub{flex:none;padding:18px 40px 10px;display:flex;align-items:center;justify-content:space-between;animation:fade .5s ease 3.1s both}
-.list{flex:1;min-height:0;overflow-y:auto;padding:0 40px}
-.row{width:100%;height:124px;margin-bottom:8px;display:flex;align-items:center;gap:24px;padding:8px 8px 8px 12px;color:inherit;text-align:left;border-radius:20px;border:3px solid transparent;background:transparent;opacity:0;animation:slide .5s ease both}
-.row.on{border-color:#2F45D0;background:#FFFFFF}
-.icon{width:64px;flex:none;display:flex;justify-content:center;color:#2F45D0}
-.txt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px}
-.name{font-size:22px;font-weight:900;color:#16205A;line-height:1.2}
-.meta{font-size:13px;font-weight:700;color:#3A4A86}
-.meta i{font-style:normal;color:#B5BDD3;font-weight:400}
-.banner{position:relative;width:42%;height:88px;flex:none;overflow:hidden;clip-path:polygon(7% 0,100% 0,100% 100%,0 100%);border-radius:0 18px 18px 0;background:#F7F8FC;opacity:.6}
-.banner.empty{background:repeating-linear-gradient(135deg,#E2E6F0 0 10px,#EAEDF5 10px 20px);opacity:.85}
-.row.on .banner{opacity:1}
-.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.banner .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7A86AA;font-size:13px}
-.banner .empty-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5A6690;font-size:14px;font-weight:700}
-.tag{position:absolute;right:14px;top:12px;padding:5px 10px;background:#2F45D0;color:#FFFFFF;font-size:12px;letter-spacing:.06em;display:none}
-.row.on.filled .tag{display:block}
-.info{width:100%;margin-bottom:12px;padding:18px 20px;display:block;text-align:left;color:inherit;border-radius:16px;border:2px solid #D5DAE6;background:#F7F8FC;opacity:0;animation:slide .5s ease 3.1s both}
-.info[aria-expanded="true"]{border-color:#16205A;background:#FFFFFF}
-.info-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.info-tag{padding:5px 10px;background:#16205A;color:#FFFFFF;font-size:13px;letter-spacing:.08em}
-.info-body{display:none;margin-top:14px;font-size:14px;line-height:1.8;color:#2A3D66;white-space:pre-line}
-.info[aria-expanded="true"] .info-body{display:block}
-.slotlabel{padding:4px 10px;border:1px solid #B5BDD3;color:#5A6690;font-size:12px;font-weight:700}
-footer{height:96px;flex:none;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid #D5DAE6;background:#F7F8FC;animation:up .5s ease 3.6s both}
-.btn-ghost{min-height:52px;padding:0 20px;border:1px solid #D5DAE6;border-radius:4px;background:#FFFFFF;color:#3A4A86;font-size:14px;font-weight:700}
-.start{min-height:56px;padding:0 40px;display:inline-flex;align-items:center;border:none;border-radius:4px;background:#2F45D0;box-shadow:0 5px 0 #1B2A8C;color:#FFFFFF!important;font-family:'Silkscreen',monospace;font-weight:700;font-size:20px;letter-spacing:.08em}
-.loader{position:absolute;inset:0;z-index:10;pointer-events:none;background:#ECEFF6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:out 3.2s ease forwards}
-.loader .bar{width:360px;max-width:80%;height:6px;background:#D5DAE6;overflow:hidden}
-.loader .bar div{height:100%;background:#2F45D0;animation:fill 2.4s steps(12) .3s both}
-.go{position:fixed;inset:0;z-index:20;background:#ECEFF6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
-.go.on{opacity:1;visibility:visible}
-.go .bar{width:300px;max-width:70%;height:6px;background:#D5DAE6;overflow:hidden}
-.go .bar div{height:100%;width:0;background:#2F45D0}
-.go.on .bar div{animation:fill 1.5s steps(10) .25s both}
-.go .who{font-size:15px;font-weight:900;color:#16205A}
-.go .dots{font-size:13px;letter-spacing:.12em;color:#3A4A86;animation:blink 1s ease-in-out infinite}
+html,body{margin:0}
+body{background:#D8D8DD;color:#1C1C22}
+a{color:#1C1C22;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+.apps{position:absolute;z-index:2;top:48px;right:26px;display:grid;grid-template-columns:repeat(2,92px);gap:20px 10px;justify-items:center}
+.app{width:92px;padding:0;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tile{border-radius:15px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 2px 6px rgba(28,28,34,.10);display:flex;align-items:center;justify-content:center;transition:transform .15s ease}
+.app:hover .tile,.dk:hover .tile{transform:translateY(-3px)}
+.lab{padding:2px 8px;border-radius:5px;font-size:12px;font-weight:500;background:rgba(255,255,255,.75)}
+.dock{position:absolute;z-index:2;left:50%;bottom:12px;transform:translateX(-50%);padding:8px 10px;display:flex;align-items:center;gap:8px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid #DCDCE2;box-shadow:0 8px 24px rgba(28,28,34,.10)}
+.dk{padding:0;border:none;background:transparent;display:block}
+.pop{position:absolute;z-index:3;left:50%;top:50%;width:min(var(--w,620px),calc(100% - 240px));transform:translate(-50%,-52%);border-radius:12px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 30px 70px rgba(28,28,34,.25);overflow:hidden;display:none}
+.pop.on{display:block;animation:pop .35s cubic-bezier(.2,.9,.3,1.1) both}
+.pop .win-bar .x{padding:0;border:none}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-52%)}}
 @keyframes fill{from{width:0}to{width:100%}}
-@keyframes out{0%,88%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes slide{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
-@media (max-width:760px){header,.sub,.list,footer{padding-left:16px;padding-right:16px}.row{gap:12px}.icon{display:none}.name{font-size:22px}.banner{width:45%}.sub span:last-child,.btn-ghost{display:none}footer{gap:12px}.start{padding:0 20px;font-size:16px}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+@keyframes show{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bar{height:8px;border-radius:4px;background:#ECECF0;overflow:hidden}
+.bar div{height:100%;width:0;background:#2F45D0}
+.pop.on .bar div{animation:fill 1.4s steps(14) .3s both}
+.go{margin-top:8px;min-height:50px;padding:0 48px;display:inline-flex;align-items:center;gap:10px;border-radius:10px;background:#2F45D0;color:#FFFFFF!important;font-size:17px;font-weight:900;letter-spacing:.1em;opacity:0}
+.pop.on .go{animation:show .4s ease 1.8s both}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal span{height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px}
+.cal .h{height:auto;font-size:12px;color:#8A8A95}
+.cal .sun{color:#D94A4A}.cal .sat{color:#2F45D0}
+.cal .today{background:#D94A4A;color:#FFFFFF;font-weight:700}
+.bms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.bm{padding:14px;border-radius:10px;border:1px solid #E4E4E8;background:#FFFFFF;display:flex;flex-direction:column;gap:4px}
+.bm b{font-size:14px}.bm span{font-size:12px;color:#6B6B76}
+.pixel{font-family:'Silkscreen',monospace}
+@media (max-width:760px){.apps{left:16px;right:16px;grid-template-columns:repeat(3,1fr)}.pop{width:calc(100% - 24px)}.dock{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important}}
 </style>
 </head>
 <body>
-<div class="screen">
-<header>
-<div style="display:flex;align-items:center;gap:20px">
-<img src="assets/bluefairy-logo.png" alt="BLUE FAIRY" style="height:44px;width:auto;display:block">
-<span class="pixel" style="font-size:14px;letter-spacing:.08em;color:#3A4A86">CHARACTER SELECT</span>
-</div>
-<div style="display:flex;align-items:center;gap:16px">
-<span style="font-size:13px;font-weight:700;color:#3A4A86"><span style="color:#1F9D5C">●</span> QUARTZ · CH.1128</span>
-<a class="exit pixel" href="roster.html" style="margin-top:14px">EXIT</a>
-</div>
+<div class="desk">
+<header class="menubar">
+<div class="left"><span class="star" aria-hidden="true">✦</span><span>파일</span><span>보기</span><span>창</span></div>
+<span id="clock"></span>
 </header>
 
-<div class="sub">
-<span style="font-size:18px;color:#3A4A86">캐릭터 <b>2</b></span>
-<span style="font-size:13px;color:#5A6690">캐릭터를 누르면 선택됩니다</span>
-</div>
+<nav class="apps" aria-label="데스크탑 앱">
+<a class="app" href="https://owoittk.carrd.co/" target="_blank" rel="noopener"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M16 14 V22" stroke="#1C1C22" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="10" r="1.6" fill="#1C1C22"/></svg></span><span class="lab">INFO</span></a>
+<a class="app" href="https://owoittk.tistory.com/" target="_blank" rel="noopener"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="5" y="9" width="22" height="16" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M5 14 h22 M12 19 h8" stroke="#1C1C22" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="lab">BACKUP</span></a>
+<a class="app" href="gallery.html"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="6" width="24" height="20" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><circle cx="12" cy="13" r="2.4" fill="#2F45D0"/><path d="M6 24 l7-7 5 5 4-4 6 6" fill="none" stroke="#1C1C22" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="lab">GALLERY</span></a>
+<button type="button" class="app" data-open="web"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#2F45D0" stroke-width="2.2"/><path d="M5 16 h22 M16 5 c-5 5 -5 17 0 22 M16 5 c5 5 5 17 0 22" fill="none" stroke="#2F45D0" stroke-width="2"/></svg></span><span class="lab">INTERNET</span></button>
+<button type="button" class="app" data-open="game"><span class="tile" style="width:60px;height:60px"><img src="assets/bluefairy-logo.png" alt="" style="width:82%;height:auto"></span><span class="lab">BLUE FAIRY</span></button>
+<button type="button" class="app" data-open="cal"><span class="tile" style="width:60px;height:60px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" id="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" id="calDay">16</span></span></span><span class="lab">CALENDAR</span></button>
+</nav>
 
-<div class="list" id="list">
-<button type="button" class="info" id="info" aria-expanded="false">
-<span class="info-head"><span style="display:flex;align-items:center;gap:14px"><span class="info-tag pixel">INFO</span><span style="font-size:16px;font-weight:900;color:#16205A">owo</span></span><span class="pixel" id="infoHint" style="font-size:12px;color:#5A6690">OPEN +</span></span>
-<span class="info-body">오웬 | 성인 | AI채팅 계정
-CBC ONLY | 블루페어리 석영</span>
-</button>
+<section class="pop" id="game" aria-label="BLUE FAIRY 런처">
+<div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY LAUNCHER</span></div>
+<div style="padding:32px 36px 30px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+<img src="assets/bluefairy-logo.png" alt="BLUE FAIRY" style="width:320px;max-width:90%;height:auto">
+<div class="pixel" style="font-size:11px;letter-spacing:.12em;color:#2F45D0">ANOTHER WORLD · ANOTHER STORY</div>
+<div style="width:100%;max-width:380px;margin-top:6px">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#6B6B76"><span>클라이언트 확인 중</span><span class="pixel">QUARTZ · CH.1128</span></div>
+<div class="bar" style="margin-top:6px"><div></div></div>
 </div>
+<a class="go" href="select.html">접속 <span aria-hidden="true">▶</span></a>
+</div>
+</section>
 
-<footer>
-<div style="min-width:0">
-<div class="pixel" style="font-size:12px;color:#5A6690">NOW SELECTED</div>
-<div style="margin-top:2px;font-size:18px;font-weight:900"><span id="selName"></span> <span id="selMeta" style="font-size:14px;font-weight:700;color:#3A4A86"></span></div>
+<section class="pop" id="cal" style="--w:440px" aria-label="캘린더">
+<div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">캘린더</span></div>
+<div style="padding:22px 26px 26px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span id="calTitle" style="font-size:22px;font-weight:900"></span><span id="calToday" style="font-size:13px;color:#6B6B76"></span></div>
+<div class="cal" style="margin-top:14px"><span class="h sun">일</span><span class="h">월</span><span class="h">화</span><span class="h">수</span><span class="h">목</span><span class="h">금</span><span class="h sat">토</span></div>
+<div class="cal" id="calGrid" style="margin-top:6px"></div>
+<div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:#F6F6F8;font-size:13px;color:#4A4A55">일정을 적는 자리입니다.</div>
 </div>
-<div style="display:flex;align-items:center;gap:12px">
-<button type="button" class="btn-ghost">캐릭터 삭제</button>
-<a id="start" class="start" href="#">GAME START</a>
-</div>
-</footer>
+</section>
 
-<div class="go" id="go" role="status" aria-live="polite">
-<img src="assets/bluefairy-logo.png" alt="" style="width:260px;max-width:60%;height:auto">
-<div class="who" id="goWho"></div>
-<div class="bar"><div></div></div>
-<div class="dots pixel">ENTERING LASPERA...</div>
+<section class="pop" id="web" style="--w:640px" aria-label="인터넷">
+<div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">인터넷</span></div>
+<div style="padding:12px 16px;border-bottom:1px solid #E4E4E8;display:flex;align-items:center;gap:10px">
+<span aria-hidden="true" style="color:#8A8A95">‹ ›</span>
+<form id="search" style="flex:1" role="search"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">검색</label><input id="q" type="search" placeholder="검색하거나 주소 입력" style="width:100%;height:32px;padding:0 14px;border-radius:8px;border:none;background:#F2F2F5;font:inherit;font-size:13px"></form>
 </div>
-<div class="loader" aria-hidden="true">
-<svg viewBox="0 0 40 40" style="width:44px;height:44px;color:#2F45D0;animation:spin 1.6s linear infinite"><path d="M20 3 L23.5 16.5 L37 20 L23.5 23.5 L20 37 L16.5 23.5 L3 20 L16.5 16.5 Z" fill="currentColor"/></svg>
-<img src="assets/bluefairy-logo.png" alt="BLUE FAIRY" style="width:420px;max-width:80%;height:auto;display:block;animation:fade .8s ease .2s both">
-<div class="bar"><div></div></div>
-<div class="pixel" style="font-size:13px;letter-spacing:.12em;color:#3A4A86;animation:blink 1.2s ease-in-out infinite">CONNECTING TO LASPERA...</div>
+<div style="padding:22px 24px 26px;background:#FAFAFB">
+<div style="font-size:13px;font-weight:700;color:#4A4A55">즐겨찾기</div>
+<div class="bms"><a class="bm" href="https://bluefairy.heubbi.com" target="_blank" rel="noopener"><b>BLUE FAIRY 공식</b><span>bluefairy.heubbi.com</span></a><a class="bm" href="https://owoittk.carrd.co/" target="_blank" rel="noopener"><b>INFO</b><span>owoittk.carrd.co</span></a><a class="bm" href="https://owoittk.tistory.com/" target="_blank" rel="noopener"><b>BACKUP</b><span>owoittk.tistory.com</span></a><a class="bm" href="https://bluefairy.heubbi.com/guild#obsidian" target="_blank" rel="noopener"><b>OBSIDIAN</b><span>bluefairy.heubbi.com/guild</span></a></div>
 </div>
-</div>
+</section>
 
+<div class="dock">
+<a class="dk" href="https://owoittk.carrd.co/" target="_blank" rel="noopener" aria-label="INFO"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M16 14 V22" stroke="#1C1C22" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="10" r="1.6" fill="#1C1C22"/></svg></span></a>
+<a class="dk" href="https://owoittk.tistory.com/" target="_blank" rel="noopener" aria-label="BACKUP"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="5" y="9" width="22" height="16" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M5 14 h22 M12 19 h8" stroke="#1C1C22" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+<a class="dk" href="gallery.html" aria-label="GALLERY"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="6" width="24" height="20" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><circle cx="12" cy="13" r="2.4" fill="#2F45D0"/><path d="M6 24 l7-7 5 5 4-4 6 6" fill="none" stroke="#1C1C22" stroke-width="2.2" stroke-linejoin="round"/></svg></span></a>
+<button type="button" class="dk" data-open="web" aria-label="INTERNET"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#2F45D0" stroke-width="2.2"/><path d="M5 16 h22 M16 5 c-5 5 -5 17 0 22 M16 5 c5 5 5 17 0 22" fill="none" stroke="#2F45D0" stroke-width="2"/></svg></span></button>
+<button type="button" class="dk" data-open="game" aria-label="BLUE FAIRY"><span class="tile" style="width:52px;height:52px"><img src="assets/bluefairy-logo.png" alt="" style="width:82%;height:auto"></span></button>
+<button type="button" class="dk" data-open="cal" aria-label="CALENDAR"><span class="tile" style="width:52px;height:52px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" id="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" id="calDay">16</span></span></span></button>
+</div>
+</div>
 <script>
-// 캐릭터 목록 — image에 배너 이미지 주소를 넣으면 배너에 표시됩니다.
-// link: GAME START를 눌렀을 때 이동할 주소 (비워 두면 이동하지 않음)
-const characters = [
-  { name: '무음', cls: '검귀', lv: 277, image: 'assets/mueum-banner.webp', focus: '30% 35%', link: 'guild.html' },
-  { name: '벡사', cls: '호렌', lv: 270, image: 'assets/vexa-banner.webp', focus: '45% 40%', link: 'roster.html' },
-];
-const star = '<svg viewBox="0 0 40 40" style="width:40px;height:40px"><path d="M20 3 L23.5 16.5 L37 20 L23.5 23.5 L20 37 L16.5 23.5 L3 20 L16.5 16.5 Z" fill="currentColor"/></svg>';
-const plus = '<svg viewBox="0 0 40 40" style="width:32px;height:32px"><path d="M20 8 V32 M8 20 H32" stroke="#A9B3CF" stroke-width="3" stroke-linecap="round"/></svg>';
-const list = document.getElementById('list');
-const infoBtn = document.getElementById('info');
-infoBtn.addEventListener('click', () => {
-  const open = infoBtn.getAttribute('aria-expanded') !== 'true';
-  infoBtn.setAttribute('aria-expanded', open);
-  document.getElementById('infoHint').textContent = open ? 'CLOSE −' : 'OPEN +';
-});
-const rows = [];
-let sel = 0;
-characters.forEach((c, i) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'row' + (c ? ' filled' : '');
-  b.style.animationDelay = (3.2 + i * 0.1).toFixed(1) + 's';
-  b.setAttribute('aria-label', (c ? c.name : '빈 슬롯 ' + (i + 1)) + ' 선택');
-  b.innerHTML = c
-    ? `<div class="icon" aria-hidden="true">${star}</div>
-       <div class="txt"><span class="name">${c.name}</span><span class="meta">${c.cls} <i>|</i> Lv.${c.lv}</span></div>
-       <div class="banner">${c.image ? `<img src="${c.image}" alt="" style="object-position:${c.focus || '50% 50%'}">` : '<span class="ph">캐릭터 배너 이미지</span>'}<span class="tag pixel">SELECTED</span></div>`
-    : `<div class="icon" aria-hidden="true">${plus}</div>
-       <div class="txt"><span class="slotlabel">SLOT 0${i + 1}</span><span style="font-size:18px;font-weight:700;color:#8A94B4">빈 슬롯</span></div>
-       <div class="banner empty"><span class="empty-label">+ 새 캐릭터 생성</span></div>`;
-  b.addEventListener('click', () => select(i));
-  list.appendChild(b);
-  rows.push(b);
-});
-function select(i) {
-  sel = i;
-  rows.forEach((el, j) => { el.classList.toggle('on', j === i); el.setAttribute('aria-pressed', j === i); });
-  const c = characters[i];
-  document.getElementById('selName').textContent = c ? c.name : '빈 슬롯 ' + (i + 1);
-  document.getElementById('selMeta').textContent = c ? c.cls + ' · Lv.' + c.lv : '새 캐릭터를 생성할 수 있습니다';
-  const start = document.getElementById('start');
-  start.textContent = c ? 'GAME START' : 'CREATE';
-  start.setAttribute('href', c && c.link ? c.link : '#');
-  // 길드 페이지 10번 슬롯에 쓸 캐릭터 저장
-  if (c) { try { localStorage.setItem('bf-character', c.name); } catch (e) {} }
+// 창 열고 닫기
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.pop').forEach(p => p.classList.remove('on'));
+  const p = document.getElementById(b.dataset.open);
+  void p.offsetWidth; p.classList.add('on');
+}));
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('.pop').classList.remove('on')));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.pop').forEach(p => p.classList.remove('on')); });
+// 시계 · 달력 (오늘 날짜 기준)
+const days = ['일', '월', '화', '수', '목', '금', '토'];
+function tick() {
+  const d = new Date();
+  let h = d.getHours(), ap = h < 12 ? '오전' : '오후'; h = h % 12 || 12;
+  document.getElementById('clock').textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 (${days[d.getDay()]}) ${ap} ${h}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
-document.getElementById('start').addEventListener('click', (e) => {
-  const href = e.currentTarget.getAttribute('href');
+tick(); setInterval(tick, 20000);
+(function () {
+  const d = new Date(), y = d.getFullYear(), m = d.getMonth(), t = d.getDate();
+  document.getElementById('calMon').textContent = d.toLocaleString('en', { month: 'short' }).toUpperCase();
+  document.getElementById('calDay').textContent = t;
+  document.getElementById('calTitle').textContent = `${y}년 ${m + 1}월`;
+  document.getElementById('calToday').textContent = `오늘 · ${t}일 ${days[d.getDay()]}요일`;
+  const first = new Date(y, m, 1).getDay(), last = new Date(y, m + 1, 0).getDate();
+  let html = '<span></span>'.repeat(first);
+  for (let i = 1; i <= last; i++) {
+    const wd = (first + i - 1) % 7;
+    html += `<span class="${i === t ? 'today' : wd === 0 ? 'sun' : wd === 6 ? 'sat' : ''}">${i}</span>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+})();
+// 인터넷 검색창
+document.getElementById('search').addEventListener('submit', e => {
   e.preventDefault();
-  if (href === '#') return;
-  // 다음 화면으로 넘어가기 전 잠깐 로딩 화면을 보여 줍니다.
-  const c = characters[sel];
-  document.getElementById('goWho').textContent = c.name + ' · ' + c.cls + ' Lv.' + c.lv;
-  document.getElementById('go').classList.add('on');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(() => { location.href = href; }, reduce ? 200 : 1900);
+  const v = document.getElementById('q').value.trim();
+  if (!v) return;
+  const url = /^https?:\/\//.test(v) ? v : (/^[^\s]+\.[a-z]{2,}/i.test(v) ? 'https://' + v : 'https://www.google.com/search?q=' + encodeURIComponent(v));
+  window.open(url, '_blank', 'noopener');
 });
-window.addEventListener('pageshow', () => document.getElementById('go').classList.remove('on'));
-select(0);
 </script>
 </body>
 </html>

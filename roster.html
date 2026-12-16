@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>
 .warp{position:fixed;inset:0;z-index:50;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}
 .warp.on{opacity:1;visibility:visible}
@@ -21,6 +23,14 @@
 </style>
 </head>
 <body>
+<div class="desk" data-theme="char">
+<img class="wall mu" src="assets/mueum-banner.webp" alt="" aria-hidden="true">
+<img class="wall ve" src="assets/vexa-banner.webp" alt="" aria-hidden="true">
+<header class="menubar"><div class="left"><span class="star" aria-hidden="true">✦</span><b>BLUE FAIRY</b><span>게임</span><span>창</span></div><span>QUARTZ</span></header>
+<div class="stage">
+<section class="win" aria-label="ROSTER">
+<div class="win-bar"><a class="d r" href="index.html" aria-label="창 닫기"></a><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY — ROSTER</span></div>
+<div class="win-body">
 <div class="page">
 <header class="top">
 <div class="wrap top-in">
@@ -58,6 +68,11 @@
 
 <footer class="foot"><div class="wrap foot-in mono"><span>© KARON ROSTER OFFICE</span><span>2016 – 2026</span></div></footer>
 </div>
+</div>
+</section>
+</div>
+</div>
+<script src="desk.js"></script>
 
 <div class="warp" id="warp" role="status" aria-live="polite">
 <div class="yr" id="warpYear">2020</div>

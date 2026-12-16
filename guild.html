@@ -1,153 +1,131 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<title>OBSIDIAN · 석영.love</title>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<title>OBSIDIAN · 석영.love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Silkscreen:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="desk.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#ECEDF1}
-a{color:#4E5263;text-decoration:none}a:hover{color:#0E0F14}
-button{font:inherit;cursor:pointer}
-
+html,body{margin:0}
+a{color:#16205A;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+.pixel{font-family:'Silkscreen',monospace}
+.g{height:100%;display:flex;flex-direction:column;background:#ECEFF6;color:#16205A}
+.g-head{flex:none;border-bottom:1px solid #D5DAE6;padding:14px 32px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.chip{padding:8px 14px;border-radius:999px;font-family:'Unbounded',sans-serif;font-size:11px}
+.g-main{flex:1;min-height:0;padding:20px 32px 0;display:flex;flex-direction:column}
+.list{flex:1;min-height:0;overflow-y:auto;border-top:1px solid #D5DAE6;scrollbar-width:thin;scrollbar-color:#A9B3CF transparent}
+.row{width:100%;min-height:84px;padding:12px 16px;display:flex;align-items:center;gap:16px;text-align:left;border:none;border-bottom:1px solid #D5DAE6;border-left:5px solid transparent;background:transparent;animation:gIn .4s ease both}
+.row[aria-selected="true"]{border-left-color:#2F45D0;background:#FFFFFF}
+.glyph{width:64px;flex:none;display:flex;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:22px}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.badge{padding:3px 9px;font-size:11px;font-weight:700;background:#2F45D0;color:#FFFFFF}
+.badge.sel{background:#FFFFFF;color:#16205A;border:2px solid #16205A;font-family:'Silkscreen',monospace;letter-spacing:.08em}
+.nm{font-size:22px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+.mt{font-size:13px;font-weight:700;color:#3A4A86}
+.mt i{font-style:normal;color:#B5BDD3;font-weight:400;margin:0 6px}
+.no{font-family:'Silkscreen',monospace;font-size:11px;color:#8A94B4}
+.g-foot{flex:none;border-top:1px solid #D5DAE6;background:#F7F8FC;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.next{min-height:48px;padding:0 22px;display:inline-flex;align-items:center;gap:10px;border-radius:999px;background:#2F45D0;color:#FFFFFF!important;font-size:15px;font-weight:700}
+.past{position:relative;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;border-radius:4px;background:#16205A;color:#FFFFFF!important;font-size:15px;font-weight:700;animation:glJit 2.2s steps(1) infinite}
+.past .gr,.past .gb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;mix-blend-mode:screen;opacity:0}
+.past .gr{color:#FF3B6B;animation:glR 1.8s steps(1) infinite}
+.past .gb{color:#3BE0FF;animation:glB 1.8s steps(1) infinite}
+.past span:last-child{position:relative}
+[hidden]{display:none!important}
+@keyframes gIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes glJit{0%,86%,100%{transform:none;clip-path:none}88%{transform:translate(-3px,1px);clip-path:inset(0 0 55% 0)}90%{transform:translate(4px,-1px);clip-path:inset(40% 0 0 0)}92%{transform:translate(-2px,0)}94%{transform:none;clip-path:inset(20% 0 30% 0)}}
+@keyframes glR{0%,70%,100%{transform:none;opacity:0}72%{transform:translate(-4px,1px);opacity:.9}76%{transform:translate(3px,-1px);opacity:.8}80%{opacity:0}}
+@keyframes glB{0%,70%,100%{transform:none;opacity:0}73%{transform:translate(4px,-1px);opacity:.9}77%{transform:translate(-3px,1px);opacity:.8}81%{opacity:0}}
+@media (max-width:700px){.g-head,.g-main,.g-foot{padding-left:16px;padding-right:16px}.glyph{width:36px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
-<div style="min-height: 100vh; background: #ECEDF1; color: #0E0F14; font-family: 'IBM Plex Sans KR', sans-serif">
-<header style="max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; justify-content: space-between"><a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-family: 'Unbounded', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: #4E5263"><span aria-hidden="true">←</span> HOME</a><nav style="display: flex; flex-wrap: wrap; gap: 6px 24px; font-family: 'Unbounded', sans-serif; font-size: 12px; letter-spacing: 0.06em"><a href="#" style="color: #0E0F14; font-weight: 700">MEMBERS</a><a href="#">RECORD</a><a href="#">LOG</a></nav></header>
-<section style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
-<img src="assets/obsidian-crest.png" alt="OBSIDIAN 길드 문장" style="height: 110px; width: auto; display: block">
-<h1 style="margin: 6px 0 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(48px, 8vw, 104px); line-height: 1; letter-spacing: -0.02em">OBSIDIAN</h1>
-<div style="font-family: 'Unbounded', sans-serif; font-size: 12px; letter-spacing: 0.24em; color: #4E5263">GUILD · BLUE FAIRY · LASPERA</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
-<span style="padding: 10px 18px; border-radius: 999px; background: #0E0F14; color: #FFFFFF; font-family: 'Unbounded', sans-serif; font-size: 12px">RANK #2</span>
-<span style="padding: 10px 18px; border-radius: 999px; background: #FFFFFF; font-family: 'Unbounded', sans-serif; font-size: 12px">RAID 8인</span>
+<div class="desk" data-theme="char">
+<img class="wall mu" src="assets/mueum-banner.webp" alt="" aria-hidden="true">
+<img class="wall ve" src="assets/vexa-banner.webp" alt="" aria-hidden="true">
+<header class="menubar"><div class="left"><span class="star" aria-hidden="true">✦</span><b>BLUE FAIRY</b><span>게임</span><span>창</span></div><span>QUARTZ</span></header>
+<div class="stage">
+<section class="win" aria-label="BLUE FAIRY 길드원">
+<div class="win-bar"><a class="d r" href="index.html" aria-label="게임 창 닫기"></a><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY — 길드원</span></div>
+<div class="win-body" style="overflow:hidden">
+<div class="g">
+<header class="g-head">
+<div style="display:flex;align-items:center;gap:16px">
+<img src="assets/obsidian-crest.png" alt="OBSIDIAN 길드 문장" style="width:52px;height:auto;display:block">
+<div><div class="pixel" style="font-size:11px;letter-spacing:.12em;color:#5A6690">GUILD · QUARTZ</div><h1 style="margin:2px 0 0;font-family:'Unbounded',sans-serif;font-weight:800;font-size:28px">OBSIDIAN</h1></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<span class="chip" style="background:#16205A;color:#FFFFFF">RANK #2</span>
+<span class="chip" style="background:#FFFFFF">RAID 8인</span>
+</div>
+</header>
+<main class="g-main">
+<div style="flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:12px">
+<span style="font-size:16px;color:#5A6690">길드원 10명</span>
+<span style="font-size:13px;color:#5A6690">길드원을 누르면 선택됩니다 · 스크롤해서 더 보기</span>
+</div>
+<div class="list" id="list" role="listbox" aria-label="길드원"></div>
+</main>
+<footer class="g-foot">
+<div style="min-width:0"><div class="pixel" style="font-size:11px;color:#5A6690">SELECTED</div><div style="margin-top:2px;font-size:17px;font-weight:900"><span id="selName"></span> <span id="selMeta" style="font-size:13px;font-weight:700;color:#3A4A86"></span></div></div>
+<a class="next" id="next" href="#">다음으로 <span aria-hidden="true">→</span></a>
+<a class="past" id="past" href="rewind.html" aria-label="과거로" hidden><span class="gr" aria-hidden="true">&lt; 과거로</span><span class="gb" aria-hidden="true">&lt; 과거로</span><span>&lt; 과거로</span></a>
+</footer>
+</div>
 </div>
 </section>
-<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 80px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px"><h2 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 22px">MEMBERS</h2><span style="font-family: 'Unbounded', sans-serif; font-size: 12px; color: #4E5263">09 + 01 SELECT</span></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px">
-<article style="position: relative; background: #0E0F14; color: #F2F3F7; border-radius: 16px; overflow: hidden; padding: 18px; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<svg aria-hidden="true" viewBox="0 0 200 240" style="position: absolute; right: -30px; top: -40px; width: 130px; height: auto; opacity: 0.8"><polygon points="100,0 170,60 140,150 60,140 30,50" fill="#1C1E29"></polygon><polygon points="100,0 170,60 120,80" fill="#2C3042"></polygon><polygon points="30,50 100,0 120,80 60,140" fill="#14161F"></polygon><polygon points="60,140 140,150 100,240" fill="#0F1017"></polygon><polyline points="100,0 120,80 140,150" fill="none" stroke="#5B6280" stroke-width="1.5"></polyline><polyline points="30,50 120,80 170,60" fill="none" stroke="#5B6280" stroke-width="1"></polyline></svg>
-<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 24px; line-height: 1">01</span>
-<span style="padding: 4px 10px; border-radius: 999px; background: #C8CEE6; color: #0E0F14; font-size: 11px; font-weight: 700; white-space: nowrap">길드마스터</span>
 </div>
-<div style="position: relative; min-width: 0">
-<div style="font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere">석영</div>
-<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Unbounded', sans-serif; font-size: 13px; color: #C8CEE6">Lv.280</span><span style="font-size: 12px; color: #A7ABBE">엔트로피</span></div>
 </div>
-</article>
-<article style="position: relative; background: #0E0F14; color: #F2F3F7; border-radius: 16px; overflow: hidden; padding: 18px; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<svg aria-hidden="true" viewBox="0 0 200 240" style="position: absolute; right: -30px; top: -40px; width: 130px; height: auto; opacity: 0.8"><polygon points="100,0 170,60 140,150 60,140 30,50" fill="#1C1E29"></polygon><polygon points="100,0 170,60 120,80" fill="#2C3042"></polygon><polygon points="30,50 100,0 120,80 60,140" fill="#14161F"></polygon><polygon points="60,140 140,150 100,240" fill="#0F1017"></polygon><polyline points="100,0 120,80 140,150" fill="none" stroke="#5B6280" stroke-width="1.5"></polyline><polyline points="30,50 120,80 170,60" fill="none" stroke="#5B6280" stroke-width="1"></polyline></svg>
-<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 24px; line-height: 1">02</span>
-<span style="padding: 4px 10px; border-radius: 999px; background: #C8CEE6; color: #0E0F14; font-size: 11px; font-weight: 700; white-space: nowrap">부길드마스터</span>
-</div>
-<div style="position: relative; min-width: 0">
-<div style="font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere">건전한닉네임28</div>
-<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Unbounded', sans-serif; font-size: 13px; color: #C8CEE6">Lv.276</span><span style="font-size: 12px; color: #A7ABBE">권귀</span></div>
-</div>
-</article>
-<article style="position: relative; background: #0E0F14; color: #F2F3F7; border-radius: 16px; overflow: hidden; padding: 18px; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<svg aria-hidden="true" viewBox="0 0 200 240" style="position: absolute; right: -30px; top: -40px; width: 130px; height: auto; opacity: 0.8"><polygon points="100,0 170,60 140,150 60,140 30,50" fill="#1C1E29"></polygon><polygon points="100,0 170,60 120,80" fill="#2C3042"></polygon><polygon points="30,50 100,0 120,80 60,140" fill="#14161F"></polygon><polygon points="60,140 140,150 100,240" fill="#0F1017"></polygon><polyline points="100,0 120,80 140,150" fill="none" stroke="#5B6280" stroke-width="1.5"></polyline><polyline points="30,50 120,80 170,60" fill="none" stroke="#5B6280" stroke-width="1"></polyline></svg>
-<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 24px; line-height: 1">03</span>
-
-</div>
-<div style="position: relative; min-width: 0">
-<div style="font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere">세슘</div>
-<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Unbounded', sans-serif; font-size: 13px; color: #C8CEE6">Lv.278</span><span style="font-size: 12px; color: #A7ABBE">에피지어</span></div>
-</div>
-</article>
-<article style="position: relative; background: #0E0F14; color: #F2F3F7; border-radius: 16px; overflow: hidden; padding: 18px; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<svg aria-hidden="true" viewBox="0 0 200 240" style="position: absolute; right: -30px; top: -40px; width: 130px; height: auto; opacity: 0.8"><polygon points="100,0 170,60 140,150 60,140 30,50" fill="#1C1E29"></polygon><polygon points="100,0 170,60 120,80" fill="#2C3042"></polygon><polygon points="30,50 100,0 120,80 60,140" fill="#14161F"></polygon><polygon points="60,140 140,150 100,240" fill="#0F1017"></polygon><polyline points="100,0 120,80 140,150" fill="none" stroke="#5B6280" stroke-width="1.5"></polyline><polyline points="30,50 120,80 170,60" fill="none" stroke="#5B6280" stroke-width="1"></polyline></svg>
-<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 24px; line-height: 1">04</span>
-
-</div>
-<div style="position: relative; min-width: 0">
-<div style="font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere">우정뭐</div>
-<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Unbounded', sans-serif; font-size: 13px; color: #C8CEE6">Lv.279</span><span style="font-size: 12px; color: #A7ABBE">팔라딘</span></div>
-</div>
-</article>
-<article style="position: relative; background: #0E0F14; color: #F2F3F7; border-radius: 16px; overflow: hidden; padding: 18px; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<svg aria-hidden="true" viewBox="0 0 200 240" style="position: absolute; right: -30px; top: -40px; width: 130px; height: auto; opacity: 0.8"><polygon points="100,0 170,60 140,150 60,140 30,50" fill="#1C1E29"></polygon><polygon points="100,0 170,60 120,80" fill="#2C3042"></polygon><polygon points="30,50 100,0 120,80 60,140" fill="#14161F"></polygon><polygon points="60,140 140,150 100,240" fill="#0F1017"></polygon><polyline points="100,0 120,80 140,150" fill="none" stroke="#5B6280" stroke-width="1.5"></polyline><polyline points="30,50 120,80 170,60" fill="none" stroke="#5B6280" stroke-width="1"></polyline></svg>
-<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 24px; line-height: 1">05</span>
-
-</div>
-<div style="position: relative; min-width: 0">
-<div style="font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere">가니메데</div>
-<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Unbounded', sans-serif; font-size: 13px; color: #C8CEE6">Lv.270</span><span style="font-size: 12px; color: #A7ABBE">베나토르</span></div>
-</div>
-</article>
-<article style="position: relative; background: #0E0F14; color: #F2F3F7; border-radius: 16px; overflow: hidden; padding: 18px; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<svg aria-hidden="true" viewBox="0 0 200 240" style="position: absolute; right: -30px; top: -40px; width: 130px; height: auto; opacity: 0.8"><polygon points="100,0 170,60 140,150 60,140 30,50" fill="#1C1E29"></polygon><polygon points="100,0 170,60 120,80" fill="#2C3042"></polygon><polygon points="30,50 100,0 120,80 60,140" fill="#14161F"></polygon><polygon points="60,140 140,150 100,240" fill="#0F1017"></polygon><polyline points="100,0 120,80 140,150" fill="none" stroke="#5B6280" stroke-width="1.5"></polyline><polyline points="30,50 120,80 170,60" fill="none" stroke="#5B6280" stroke-width="1"></polyline></svg>
-<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 24px; line-height: 1">06</span>
-
-</div>
-<div style="position: relative; min-width: 0">
-<div style="font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere">해킹당해서새계정팠</div>
-<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Unbounded', sans-serif; font-size: 13px; color: #C8CEE6">Lv.278</span><span style="font-size: 12px; color: #A7ABBE">어비스나이트</span></div>
-</div>
-</article>
-<article style="position: relative; background: #0E0F14; color: #F2F3F7; border-radius: 16px; overflow: hidden; padding: 18px; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<svg aria-hidden="true" viewBox="0 0 200 240" style="position: absolute; right: -30px; top: -40px; width: 130px; height: auto; opacity: 0.8"><polygon points="100,0 170,60 140,150 60,140 30,50" fill="#1C1E29"></polygon><polygon points="100,0 170,60 120,80" fill="#2C3042"></polygon><polygon points="30,50 100,0 120,80 60,140" fill="#14161F"></polygon><polygon points="60,140 140,150 100,240" fill="#0F1017"></polygon><polyline points="100,0 120,80 140,150" fill="none" stroke="#5B6280" stroke-width="1.5"></polyline><polyline points="30,50 120,80 170,60" fill="none" stroke="#5B6280" stroke-width="1"></polyline></svg>
-<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 24px; line-height: 1">07</span>
-
-</div>
-<div style="position: relative; min-width: 0">
-<div style="font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere">민트초코솔의눈</div>
-<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Unbounded', sans-serif; font-size: 13px; color: #C8CEE6">Lv.270</span><span style="font-size: 12px; color: #A7ABBE">세르카</span></div>
-</div>
-</article>
-<article style="position: relative; background: #0E0F14; color: #F2F3F7; border-radius: 16px; overflow: hidden; padding: 18px; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<svg aria-hidden="true" viewBox="0 0 200 240" style="position: absolute; right: -30px; top: -40px; width: 130px; height: auto; opacity: 0.8"><polygon points="100,0 170,60 140,150 60,140 30,50" fill="#1C1E29"></polygon><polygon points="100,0 170,60 120,80" fill="#2C3042"></polygon><polygon points="30,50 100,0 120,80 60,140" fill="#14161F"></polygon><polygon points="60,140 140,150 100,240" fill="#0F1017"></polygon><polyline points="100,0 120,80 140,150" fill="none" stroke="#5B6280" stroke-width="1.5"></polyline><polyline points="30,50 120,80 170,60" fill="none" stroke="#5B6280" stroke-width="1"></polyline></svg>
-<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 24px; line-height: 1">08</span>
-
-</div>
-<div style="position: relative; min-width: 0">
-<div style="font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere">IllIlIIlI</div>
-<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Unbounded', sans-serif; font-size: 13px; color: #C8CEE6">Lv.287</span><span style="font-size: 12px; color: #A7ABBE">검귀</span></div>
-</div>
-</article>
-<article style="position: relative; background: #0E0F14; color: #F2F3F7; border-radius: 16px; overflow: hidden; padding: 18px; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<svg aria-hidden="true" viewBox="0 0 200 240" style="position: absolute; right: -30px; top: -40px; width: 130px; height: auto; opacity: 0.8"><polygon points="100,0 170,60 140,150 60,140 30,50" fill="#1C1E29"></polygon><polygon points="100,0 170,60 120,80" fill="#2C3042"></polygon><polygon points="30,50 100,0 120,80 60,140" fill="#14161F"></polygon><polygon points="60,140 140,150 100,240" fill="#0F1017"></polygon><polyline points="100,0 120,80 140,150" fill="none" stroke="#5B6280" stroke-width="1.5"></polyline><polyline points="30,50 120,80 170,60" fill="none" stroke="#5B6280" stroke-width="1"></polyline></svg>
-<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 24px; line-height: 1">09</span>
-
-</div>
-<div style="position: relative; min-width: 0">
-<div style="font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere">유스티티아</div>
-<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Unbounded', sans-serif; font-size: 13px; color: #C8CEE6">Lv.277</span><span style="font-size: 12px; color: #A7ABBE">아르마투스</span></div>
-</div>
-</article>
-<article style="position: relative; background: #FFFFFF; color: #0E0F14; border: 2px solid #0E0F14; border-radius: 16px; overflow: hidden; padding: 18px; min-height: 168px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 24px; line-height: 1">10</span>
-<span style="padding: 4px 10px; border-radius: 999px; background: #0E0F14; color: #FFFFFF; font-family: 'Unbounded', sans-serif; font-size: 10px; letter-spacing: 0.08em">SELECT</span>
-</div>
-<div>
-<div id="me-name" style="font-size: 18px; font-weight: 700; line-height: 1.3">벡사</div>
-<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span id="me-lv" style="font-family: 'Unbounded', sans-serif; font-size: 13px">Lv.270</span><span id="me-cls" style="font-size: 12px; color: #4E5263">호렌</span></div>
-</div>
-</article>
-</div>
-</main>
-</div>
+<script src="desk.js"></script>
 <script>
-// 캐릭터 선택 화면에서 고른 캐릭터가 10번 슬롯에 표시됩니다.
-const chars = { '무음': { lv: 277, cls: '검귀' }, '벡사': { lv: 270, cls: '호렌' } };
+// 길드원 9명 + 10번은 캐릭터 선택 화면에서 고른 캐릭터
+const chars = { '무음': ['검귀', 277], '벡사': ['호렌', 270] };
 let me = '벡사';
-try { const saved = localStorage.getItem('bf-character'); if (chars[saved]) me = saved; } catch (e) {}
-document.getElementById('me-name').textContent = me;
-document.getElementById('me-lv').textContent = 'Lv.' + chars[me].lv;
-document.getElementById('me-cls').textContent = chars[me].cls;
+try { const v = localStorage.getItem('bf-character'); if (chars[v]) me = v; } catch (e) {}
+const members = [
+  ['석영', '엔트로피', 280, '길드마스터'],
+  ['건전한닉네임28', '권귀', 276, '부길드마스터'],
+  ['세슘', '에피지어', 278, ''],
+  ['우정뭐', '팔라딘', 279, ''],
+  ['가니메데', '베나토르', 270, ''],
+  ['해킹당해서새계정팠', '어비스나이트', 278, ''],
+  ['민트초코솔의눈', '세르카', 270, ''],
+  ['IllIlIIlI', '검귀', 287, ''],
+  ['유스티티아', '아르마투스', 277, ''],
+  [me, chars[me][0], chars[me][1], 'SELECT']
+];
+const glyphs = ['✦', '◆', '✧', '◇'];
+const list = document.getElementById('list');
+members.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'row';
+  b.setAttribute('role', 'option');
+  b.style.animationDelay = (i * 0.05) + 's';
+  b.innerHTML = `<span class="glyph" aria-hidden="true">${glyphs[i % 4]}</span>
+    <span class="txt">${m[3] ? `<span class="badge${m[3] === 'SELECT' ? ' sel' : ''}">${m[3]}</span>` : ''}<span class="nm">${m[0]}</span><span class="mt">${m[1]}<i>|</i>Lv.${m[2]}</span></span>
+    <span class="no">${String(i + 1).padStart(2, '0')}</span>`;
+  b.addEventListener('click', () => select(i));
+  list.appendChild(b);
+});
+function select(i) {
+  [...list.children].forEach((el, j) => el.setAttribute('aria-selected', j === i));
+  const m = members[i];
+  document.getElementById('selName').textContent = m[0];
+  document.getElementById('selMeta').textContent = m[1] + ' · Lv.' + m[2];
+  // 10번 벡사를 고르면 '과거로'가 글리치처럼 나타남
+  const past = i === 9 && me === '벡사';
+  document.getElementById('past').hidden = !past;
+  document.getElementById('next').hidden = past;
+}
+document.getElementById('next').addEventListener('click', e => e.preventDefault());
+select(0);
 </script>
 </body>
 </html>
