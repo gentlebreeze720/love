@@ -14,7 +14,7 @@
 .tabbtn{font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-right:-8px}
 .tabbtn:not(.on){background:transparent;border-color:transparent;color:#8A8A95}
 .tabbtn:not(.on):hover{color:#1C1C22}
-.page[hidden]{display:none!important}
+[data-panel][hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -25,8 +25,8 @@
 <div class="stage">
 <section class="win" aria-label="ROSTER">
 <div class="browser-bar">
-<div class="tabs-row"><div class="lights"><a class="d r" href="index.html" aria-label="창 닫기"></a><span class="d y"></span><span class="d g"></span></div><button type="button" class="btab tabbtn on" data-tab="roster" data-addr="석영.love/roster">KARON · ROSTER</button><button type="button" class="btab tabbtn" data-tab="season" data-addr="석영.love/2020">KARON · 2020 시즌</button><span class="plus" aria-hidden="true">＋</span></div>
-<div class="addr-row"><span class="nav" aria-hidden="true">‹ ›</span><div class="addr"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#8A8A95"/><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="#8A8A95" stroke-width="1.6"/></svg><span id="addr">석영.love/roster</span></div></div>
+<div class="tabs-row"><div class="lights"><a class="d r" href="index.html" aria-label="창 닫기"></a><span class="d y"></span><span class="d g"></span></div><button type="button" class="btab tabbtn on" data-tab="roster" data-addr="karon/roster">KARON · ROSTER</button><button type="button" class="btab tabbtn" data-tab="season" data-addr="karon.wiki/w/KARON/2020 시즌">KARON/2020 시즌 - 위키</button><span class="plus" aria-hidden="true">＋</span></div>
+<div class="addr-row"><span class="nav" aria-hidden="true">‹ ›</span><div class="addr"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#8A8A95"/><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="#8A8A95" stroke-width="1.6"/></svg><span id="addr">karon/roster</span></div></div>
 </div>
 <div class="win-body">
 <div class="page" data-panel="roster">
@@ -66,17 +66,52 @@
 
 <footer class="foot"><div class="wrap foot-in mono"><span>© KARON ROSTER OFFICE</span><span>2016 – 2026</span></div></footer>
 </div>
-<div class="page" data-panel="season" hidden>
-<header class="top">
-<div class="wrap top-in">
-<span class="brand"><span class="mark">K</span><span>KARON</span></span>
+<div data-panel="season" hidden style="min-height:100%">
+<div style="min-height: 100%; background: #F5F6F8; color: #1F2328; font-family: 'Noto Sans KR', 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column">
+<header style="background: #2B3440; color: #FFFFFF">
+<div style="max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em">KARON<span style="font-weight: 500; opacity: 0.7"> WIKI</span></span>
+<span style="font-size: 13px; opacity: 0.8">최근 변경</span><span style="font-size: 13px; opacity: 0.8">최근 토론</span><span style="font-size: 13px; opacity: 0.8">특수 기능</span>
+<div style="margin-left: auto; width: min(280px, 100%); height: 30px; border-radius: 6px; background: #FFFFFF; color: #8A8F98; font-size: 12px; display: flex; align-items: center; padding: 0 12px; box-sizing: border-box">여기에서 검색</div>
 </div>
 </header>
-<section class="wrap" style="padding-top:40px;padding-bottom:64px;flex:1">
-<div class="mono small muted">KARON / 2020 SEASON</div>
-<h1 class="display" style="margin:8px 0 0;font-size:52px;line-height:1">2020 시즌</h1>
-<div style="margin-top:32px;min-height:260px;border:1px dashed #D6D6D6;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#8A8A8A;font-size:14px">내용 준비 중</div>
-</section>
+<article style="max-width: 1120px; width: calc(100% - 40px); box-sizing: border-box; margin: 20px auto 48px; padding: 28px 32px 40px; background: #FFFFFF; border: 1px solid #DDE1E6; border-radius: 6px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; border-bottom: 1px solid #DDE1E6; padding-bottom: 12px">
+<h1 style="margin: 0; font-size: 30px; font-weight: 700"><span style="color: #8A8F98; font-weight: 500">KARON/</span>2020 시즌</h1>
+<div style="display: flex; gap: 6px; font-size: 12px"><span style="padding: 5px 10px; border: 1px solid #DDE1E6; border-radius: 4px">편집</span><span style="padding: 5px 10px; border: 1px solid #DDE1E6; border-radius: 4px">토론</span><span style="padding: 5px 10px; border: 1px solid #DDE1E6; border-radius: 4px">역사</span></div>
+</div>
+<div style="margin-top: 8px; text-align: right; font-size: 12px; color: #8A8F98">최근 수정 시각: 2020-12-31 23:59:59</div>
+<div style="margin-top: 14px; padding: 8px 12px; border: 1px solid #DDE1E6; border-radius: 4px; font-size: 13px; color: #4A5058">분류: <span style="color: #2F6FD0">KARON</span> | <span style="color: #2F6FD0">카론 프런티어 리그</span> | <span style="color: #2F6FD0">2020년 시즌</span></div>
+<div style="margin-top: 20px; display: flow-root">
+<table style="float: right; width: 300px; max-width: 100%; margin: 0 0 20px 24px; border-collapse: collapse; font-size: 13px; border: 2px solid #2B3440">
+<tr><th colspan="2" style="padding: 10px; background: #2B3440; color: #FFFFFF; font-size: 15px">KARON 2020 시즌</th></tr>
+<tr><td colspan="2" style="height: 120px; text-align: center; color: #8A8F98; border-bottom: 1px solid #DDE1E6">이미지</td></tr>
+<tr><th style="padding: 8px 10px; width: 90px; background: #F1F3F5; text-align: left; border-bottom: 1px solid #DDE1E6">팀</th><td style="padding: 8px 10px; border-bottom: 1px solid #DDE1E6">KARON</td></tr>
+<tr><th style="padding: 8px 10px; background: #F1F3F5; text-align: left; border-bottom: 1px solid #DDE1E6">시즌</th><td style="padding: 8px 10px; border-bottom: 1px solid #DDE1E6">2020</td></tr>
+<tr><th style="padding: 8px 10px; background: #F1F3F5; text-align: left; border-bottom: 1px solid #DDE1E6">리그</th><td style="padding: 8px 10px; border-bottom: 1px solid #DDE1E6">카론 프런티어 리그</td></tr>
+<tr><th style="padding: 8px 10px; background: #F1F3F5; text-align: left">최종 성적</th><td style="padding: 8px 10px">준우승</td></tr>
+</table>
+<div>
+<div style="display: inline-block; padding: 12px 18px 14px; border: 1px solid #DDE1E6; border-radius: 4px; font-size: 13px; line-height: 2">
+<b style="font-size: 14px">목차</b><br>
+<span style="color: #2F6FD0">1.</span> 개요<br>
+<span style="color: #2F6FD0">2.</span> 로스터<br>
+<span style="color: #2F6FD0">3.</span> 시즌 기록<br>
+<span style="color: #2F6FD0">4.</span> 여담
+</div>
+<h2 style="overflow: hidden; margin: 28px 0 0; padding-bottom: 6px; border-bottom: 1px solid #DDE1E6; font-size: 22px"><span style="color: #2F6FD0">1.</span> 개요</h2>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.9">KARON의 2020 시즌 문서. 내용 준비 중.</p>
+<h2 style="overflow: hidden; margin: 28px 0 0; padding-bottom: 6px; border-bottom: 1px solid #DDE1E6; font-size: 22px"><span style="color: #2F6FD0">2.</span> 로스터</h2>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.9">내용 준비 중.</p>
+<h2 style="overflow: hidden; margin: 28px 0 0; padding-bottom: 6px; border-bottom: 1px solid #DDE1E6; font-size: 22px"><span style="color: #2F6FD0">3.</span> 시즌 기록</h2>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.9">내용 준비 중.</p>
+<h2 style="overflow: hidden; margin: 28px 0 0; padding-bottom: 6px; border-bottom: 1px solid #DDE1E6; font-size: 22px"><span style="color: #2F6FD0">4.</span> 여담</h2>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.9">내용 준비 중.</p>
+</div>
+
+</div>
+</article>
+</div>
 </div>
 </div>
 </section>

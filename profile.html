@@ -59,7 +59,7 @@ table.c tbody tr:last-child td{border-bottom:none}
 <section class="win" aria-label="PLAYER">
 <div class="browser-bar">
 <div class="tabs-row"><div class="lights"><a class="d r" href="index.html" aria-label="창 닫기"></a><span class="d y"></span><span class="d g"></span></div><span class="btab">KARON · PLAYER</span><span class="plus" aria-hidden="true">＋</span></div>
-<div class="addr-row"><span class="nav" aria-hidden="true">‹ ›</span><div class="addr"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#8A8A95"/><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="#8A8A95" stroke-width="1.6"/></svg><span id="addr">석영.love/profile</span></div></div>
+<div class="addr-row"><span class="nav" aria-hidden="true">‹ ›</span><div class="addr"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#8A8A95"/><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="#8A8A95" stroke-width="1.6"/></svg><span id="addr">karon/profile</span></div></div>
 </div>
 <div class="win-body">
 <div class="page">
@@ -133,7 +133,7 @@ let tab = 'profile';
 function render() {
   const p = players[player];
   document.title = (p.redact ? '비공개 선수' : p.ign) + ' · KARON';
-  const ad = document.getElementById('addr'); if (ad) ad.textContent = '석영.love/profile?player=' + player;
+  const ad = document.getElementById('addr'); if (ad) ad.textContent = 'karon/profile?player=' + player;
   document.getElementById('photo').innerHTML = p.image ? `<img src="${p.image}" alt="">` : '선수 사진';
   document.getElementById('pos').textContent = p.pos;
   const ignEl = document.getElementById('ign');
