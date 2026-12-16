@@ -6,6 +6,7 @@
 .desk.mu .wall.mu{opacity:.55}
 .desk.ve .wall.ve{opacity:.6}
 .desk.map,.desk.map.mu,.desk.map.ve{background:#060D1F}
+.desk.map.light,.desk.map.light.mu,.desk.map.light.ve{background:#EDF2FA}
 .desk.map .wall{display:none}
 .mapwall{position:absolute;inset:0;z-index:0;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
 .mapwall.grab{cursor:grabbing}
