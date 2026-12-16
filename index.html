@@ -25,6 +25,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pop.on{display:block;animation:pop .35s cubic-bezier(.2,.9,.3,1.1) both}
 .pop .win-bar .x,.pop .tabs-row .x{padding:0;border:none}
 .pop.front{z-index:5}
+.pop.rs{resize:both;min-width:340px;min-height:260px;max-width:100%;max-height:calc(100% - 28px)}
+.pop.rs.on{display:flex;flex-direction:column}
+.pop.rs>.body{flex:1;min-height:0;overflow:auto}
+.pop.rs.max{left:0!important;top:28px!important;width:100%!important;height:calc(100% - 28px)!important;border-radius:0;resize:none}
+.pop.rs .d.g{cursor:pointer}
 .pop .win-bar,.pop .tabs-row{cursor:grab;user-select:none;-webkit-user-select:none}
 @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes fill{from{width:0}to{width:100%}}
@@ -83,9 +88,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 </div>
 </section>
 
-<section class="pop" id="notes" style="--w:clamp(380px,46vw,760px)" aria-label="INFO 메모">
+<section class="pop rs" id="notes" style="--w:clamp(380px,46vw,760px)" aria-label="INFO 메모">
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">메모 — INFO</span></div>
-<div style="display:flex;min-height:340px">
+<div class="body" style="display:flex;min-height:340px">
 <aside style="width:170px;flex:none;padding:12px 8px;background:#F6F6F8;border-right:1px solid #E4E4E8;font-size:12px">
 <div style="padding:8px 10px;border-radius:8px;background:#FFF3C4"><b style="display:block;font-size:13px">INFO</b><span style="color:#6B6B76">내용 준비 중</span></div>
 </aside>
@@ -106,10 +111,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 </div>
 </section>
 
-<section class="pop" id="web" style="--w:clamp(420px,62vw,1080px)" aria-label="인터넷">
+<section class="pop rs" id="web" style="--w:clamp(420px,62vw,1080px)" aria-label="인터넷">
 <div class="tabs-row" style="background:#F6F6F8"><div class="lights"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span></div><span class="btab" style="min-width:200px">새 탭</span><span class="plus" aria-hidden="true">＋</span></div>
 <div class="addr-row" style="border-bottom:1px solid #E4E4E8"><span class="nav" aria-hidden="true">‹ ›</span><form id="search" style="flex:1" role="search"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">검색</label><input id="q" type="search" placeholder="검색하거나 주소 입력" style="width:100%;height:32px;padding:0 14px;border-radius:8px;border:none;background:#F2F2F5;font:inherit;font-size:13px"></form></div>
-<div style="padding:36px 28px 34px;background:#FAFAFB;display:flex;flex-direction:column;align-items:center;gap:28px">
+<div class="body" style="padding:36px 28px 34px;background:#FAFAFB;display:flex;flex-direction:column;align-items:center;gap:28px">
 <div style="font-size:24px;font-weight:900">즐겨찾기</div>
 <div class="favs"><a class="fav" href="https://bluefairy.heubbi.com" target="_blank" rel="noopener"><span class="fi" style="color:#2F45D0">B</span><b>BLUE FAIRY 공식</b><span>bluefairy.heubbi.com</span></a><a class="fav" href="https://owoittk.carrd.co/" target="_blank" rel="noopener"><span class="fi" style="color:#1C1C22">i</span><b>INFO</b><span>owoittk.carrd.co</span></a><a class="fav" href="https://owoittk.tistory.com/" target="_blank" rel="noopener"><span class="fi" style="color:#EE6A5F">T</span><b>BACKUP</b><span>owoittk.tistory.com</span></a><a class="fav" href="https://teapotchat.com/series/1tRnjOgSncNAXUnoTECp" target="_blank" rel="noopener"><span class="fi" style="color:#62A554">t</span><b>TEAPOT</b><span>teapotchat.com</span></a></div>
 <div style="width:min(520px,100%);padding:14px 16px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E4E8;font-size:13px;color:#6B6B76">최근 방문 · 자주 가는 곳을 여기에 모아 둘 수 있어요.</div>
@@ -155,6 +160,12 @@ document.querySelectorAll('.pop').forEach(p => {
     p.style.top = Math.min(Math.max(oy + e.clientY - sy, 28), deskEl.clientHeight - 40) + 'px';
   });
   bar.addEventListener('pointerup', () => { drag = false; bar.style.cursor = ''; });
+});
+// 메모·인터넷: 오른쪽 아래 모서리로 크기 조절, 초록 버튼·제목줄 두 번 클릭으로 최대화
+document.querySelectorAll('.pop.rs').forEach(p => {
+  const tog = () => p.classList.toggle('max');
+  p.querySelector('.d.g').addEventListener('click', tog);
+  p.querySelector('.win-bar, .tabs-row').addEventListener('dblclick', e => { if (!e.target.closest('a,button,input')) tog(); });
 });
 window.addEventListener('resize', () => document.querySelectorAll('.pop.on').forEach(p => { if (p.offsetLeft + 120 > deskEl.clientWidth || p.offsetTop + 40 > deskEl.clientHeight) centerPop(p); }));
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('.pop').classList.remove('on')));
