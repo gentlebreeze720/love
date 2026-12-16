@@ -21,7 +21,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .lab{padding:2px 8px;border-radius:5px;font-size:12px;font-weight:500;background:rgba(255,255,255,.75)}
 .dock{position:absolute;z-index:2;left:50%;bottom:12px;transform:translateX(-50%);padding:8px 10px;display:flex;align-items:center;gap:8px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid #DCDCE2;box-shadow:0 8px 24px rgba(28,28,34,.10)}
 .dk{padding:0;border:none;background:transparent;display:block}
-.pop{position:absolute;z-index:3;left:0;top:0;width:min(var(--w,clamp(360px,52vw,900px)),calc(100% - 240px));border-radius:12px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 30px 70px rgba(28,28,34,.25);overflow:hidden;display:none}
+.pop{position:absolute;z-index:3;left:0;top:0;width:min(var(--w,clamp(360px,52vw,900px)),calc(100% - 120px));border-radius:12px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 30px 70px rgba(28,28,34,.25);overflow:hidden;display:none}
 .pop.on{display:block;animation:pop .35s cubic-bezier(.2,.9,.3,1.1) both}
 .pop .win-bar .x,.pop .tabs-row .x{padding:0;border:none}
 .pop.front{z-index:5}
@@ -188,7 +188,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <div class="bgrid"><div class="bslot">배너 자리</div><div class="bslot">배너 자리</div><div class="bslot">배너 자리</div><div class="bslot">배너 자리</div><div class="bslot">배너 자리</div><div class="bslot">배너 자리</div></div>
 </div>
 </section>
-<section class="pop rs" id="gal" style="--w:clamp(520px,72vw,1180px)" aria-label="갤러리">
+<section class="pop rs" id="gal" style="--w:clamp(520px,72vw,1600px);height:min(64vh,900px)" aria-label="갤러리">
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">GALLERY · 개인 아카이브</span></div>
 <div class="body gwrap">
 <aside class="gside" aria-label="폴더"><div style="padding:0 10px 6px;font-family:'Silkscreen',monospace;font-size:9px;color:#6B6B76">FOLDERS</div><div id="gFolders" style="display:flex;flex-direction:column;gap:4px"></div></aside>
@@ -215,7 +215,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </div>
 </section>
 
-<section class="pop rs" id="web" style="--w:clamp(420px,62vw,1080px)" aria-label="인터넷">
+<section class="pop rs" id="web" style="--w:clamp(420px,68vw,1500px);height:min(74vh,1000px)" aria-label="인터넷">
 <div class="tabs-row" style="background:#F6F6F8"><div class="lights"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span></div><span class="btab" style="min-width:200px">새 탭</span><span class="plus" aria-hidden="true">＋</span></div>
 <div class="addr-row" style="border-bottom:1px solid #E4E4E8"><span class="nav" aria-hidden="true">‹ ›</span><form id="search" style="flex:1" role="search"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">검색</label><input id="q" type="search" placeholder="검색하거나 주소 입력" style="width:100%;height:32px;padding:0 14px;border-radius:8px;border:none;background:#F2F2F5;font:inherit;font-size:13px"></form></div>
 <div class="body" style="padding:36px 28px 34px;background:#FAFAFB;display:flex;flex-direction:column;align-items:center;gap:28px">
