@@ -14,7 +14,7 @@ html,body{margin:0}
 a{color:#16205A;text-decoration:none}
 button{font:inherit;cursor:pointer;color:inherit}
 .pixel{font-family:'Silkscreen',monospace}
-.g{height:100%;display:flex;flex-direction:column;background:#ECEFF6;color:#16205A}
+.g{position:relative;height:100%;display:flex;flex-direction:column;background:#ECEFF6;color:#16205A}
 .g-head{flex:none;border-bottom:1px solid #D5DAE6;padding:14px 32px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .chip{padding:8px 14px;border-radius:999px;font-family:'Unbounded',sans-serif;font-size:11px}
 .g-main{flex:1;min-height:0;padding:20px 32px 0;display:flex;flex-direction:column}
@@ -37,6 +37,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .past .gb{color:#3BE0FF;animation:glB 1.8s steps(1) infinite}
 .past span:last-child{position:relative}
 [hidden]{display:none!important}
+.macro{margin-left:6px;min-height:36px;padding:0 6px 0 12px;display:inline-flex;align-items:center;gap:8px;border-radius:8px;border:1px solid #C9CEDD;background:#FFFFFF;font-size:12px;font-weight:700}
+.macro:hover{border-color:#16205A}
+.macro kbd{padding:3px 6px;border-radius:5px;background:#ECEFF6;font-family:'Silkscreen',monospace;font-size:10px;color:#5A6690}
+.burst{position:absolute;inset:0;z-index:9;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,59,107,.18) 0 3px,rgba(59,224,255,.14) 3px 6px,transparent 6px 14px);mix-blend-mode:multiply;opacity:0}
+.burst.on{animation:glBurst .7s steps(1) both}
+@keyframes glBurst{0%{opacity:1;transform:translateX(-6px)}15%{opacity:.2;transform:translateX(5px)}30%{opacity:1;transform:translateX(-3px) skewX(4deg)}45%{opacity:0}60%{opacity:.8;transform:translateX(4px)}80%{opacity:.3}100%{opacity:0}}
 @keyframes gIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes glJit{0%,86%,100%{transform:none;clip-path:none}88%{transform:translate(-3px,1px);clip-path:inset(0 0 55% 0)}90%{transform:translate(4px,-1px);clip-path:inset(40% 0 0 0)}92%{transform:translate(-2px,0)}94%{transform:none;clip-path:inset(20% 0 30% 0)}}
 @keyframes glR{0%,70%,100%{transform:none;opacity:0}72%{transform:translate(-4px,1px);opacity:.9}76%{transform:translate(3px,-1px);opacity:.8}80%{opacity:0}}
@@ -52,9 +58,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 <header class="menubar"><div class="left"><span class="star" aria-hidden="true">✦</span><b>BLUE FAIRY</b><span>게임</span><span>창</span></div><span>QUARTZ</span></header>
 <div class="stage">
 <section class="win" aria-label="BLUE FAIRY 길드원">
-<div class="win-bar"><a class="d r" href="index.html" aria-label="게임 창 닫기"></a><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY — 길드원</span></div>
+<div class="win-bar"><a class="d r" href="index.html" aria-label="게임 창 닫기"></a><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY</span></div>
 <div class="win-body" style="overflow:hidden">
 <div class="g">
+<div class="burst" id="burst" aria-hidden="true"></div>
 <header class="g-head">
 <div style="display:flex;align-items:center;gap:16px">
 <img src="assets/obsidian-crest.png" alt="OBSIDIAN 길드 문장" style="width:52px;height:auto;display:block">
@@ -63,6 +70,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
 <span class="chip" style="background:#16205A;color:#FFFFFF">RANK #2</span>
 <span class="chip" style="background:#FFFFFF">RAID 8인</span>
+<a class="macro" href="select.html" aria-label="캐릭터 선택으로 돌아가기 (ESC)"><span aria-hidden="true">↩</span>돌아가기<kbd>ESC</kbd></a>
 </div>
 </header>
 <main class="g-main">
@@ -74,7 +82,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </main>
 <footer class="g-foot">
 <div style="min-width:0"><div class="pixel" style="font-size:11px;color:#5A6690">SELECTED</div><div style="margin-top:2px;font-size:17px;font-weight:900"><span id="selName"></span> <span id="selMeta" style="font-size:13px;font-weight:700;color:#3A4A86"></span></div></div>
-<a class="next" id="next" href="#">다음으로 <span aria-hidden="true">→</span></a>
+<a class="next" id="next" href="#">광장으로 <span aria-hidden="true">→</span></a>
 <a class="past" id="past" href="rewind.html" aria-label="과거로" hidden><span class="gr" aria-hidden="true">&lt; 과거로</span><span class="gb" aria-hidden="true">&lt; 과거로</span><span>&lt; 과거로</span></a>
 </footer>
 </div>
@@ -119,13 +127,21 @@ function select(i) {
   const m = members[i];
   document.getElementById('selName').textContent = m[0];
   document.getElementById('selMeta').textContent = m[1] + ' · Lv.' + m[2];
-  // 10번 벡사를 고르면 '과거로'가 글리치처럼 나타남
-  const past = i === 9 && me === '벡사';
-  document.getElementById('past').hidden = !past;
-  document.getElementById('next').hidden = past;
 }
 document.getElementById('next').addEventListener('click', e => e.preventDefault());
 select(0);
+// 벡사로 접속했으면 잠시 구경하다 보면 '광장으로'가 버그 난 것처럼 '과거로'로 바뀜
+if (me === '벡사') {
+  setTimeout(() => {
+    document.getElementById('burst').classList.add('on');
+    setTimeout(() => {
+      document.getElementById('next').hidden = true;
+      document.getElementById('past').hidden = false;
+    }, 250);
+  }, 6000 + Math.random() * 3000);
+}
+// 돌아가기 매크로: ESC
+document.addEventListener('keydown', e => { if (e.key === 'Escape') location.href = 'select.html'; });
 </script>
 </body>
 </html>

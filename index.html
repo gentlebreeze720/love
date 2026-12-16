@@ -21,7 +21,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .lab{padding:2px 8px;border-radius:5px;font-size:12px;font-weight:500;background:rgba(255,255,255,.75)}
 .dock{position:absolute;z-index:2;left:50%;bottom:12px;transform:translateX(-50%);padding:8px 10px;display:flex;align-items:center;gap:8px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid #DCDCE2;box-shadow:0 8px 24px rgba(28,28,34,.10)}
 .dk{padding:0;border:none;background:transparent;display:block}
-.pop{position:absolute;z-index:3;left:50%;top:50%;width:min(var(--w,620px),calc(100% - 240px));transform:translate(-50%,-52%);border-radius:12px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 30px 70px rgba(28,28,34,.25);overflow:hidden;display:none}
+.pop{position:absolute;z-index:3;left:50%;top:50%;width:min(var(--w,clamp(360px,52vw,900px)),calc(100% - 240px));transform:translate(-50%,-52%);border-radius:12px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 30px 70px rgba(28,28,34,.25);overflow:hidden;display:none}
 .pop.on{display:block;animation:pop .35s cubic-bezier(.2,.9,.3,1.1) both}
 .pop .win-bar .x{padding:0;border:none}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-52%)}}
@@ -30,7 +30,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bar{height:8px;border-radius:4px;background:#ECECF0;overflow:hidden}
 .bar div{height:100%;width:0;background:#2F45D0}
 .pop.on .bar div{animation:fill 1.4s steps(14) .3s both}
-.go{margin-top:8px;min-height:50px;padding:0 48px;display:inline-flex;align-items:center;gap:10px;border-radius:10px;background:#2F45D0;color:#FFFFFF!important;font-size:17px;font-weight:900;letter-spacing:.1em;opacity:0}
+.go{margin-top:10px;min-height:56px;padding:0 10px 0 30px;display:inline-flex;align-items:center;gap:22px;border-radius:16px;background:#2F45D0;color:#FFFFFF!important;font-size:17px;font-weight:800;letter-spacing:.24em;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(47,69,208,.30);opacity:0;transition:transform .15s ease}
+.go:hover{transform:translateY(-2px)}
+.chipx{width:36px;height:36px;border-radius:50%;background:#FFFFFF;color:#2F45D0;display:inline-flex;align-items:center;justify-content:center}
 .pop.on .go{animation:show .4s ease 1.8s both}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cal span{height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px}
@@ -70,11 +72,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 <div style="display:flex;justify-content:space-between;font-size:12px;color:#6B6B76"><span>클라이언트 확인 중</span><span class="pixel">QUARTZ · CH.1128</span></div>
 <div class="bar" style="margin-top:6px"><div></div></div>
 </div>
-<a class="go" href="select.html">접속 <span aria-hidden="true">▶</span></a>
+<a class="go" href="select.html">접속<span aria-hidden="true" class="chipx"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12 H18 M13 7 L18 12 L13 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 </div>
 </section>
 
-<section class="pop" id="cal" style="--w:440px" aria-label="캘린더">
+<section class="pop" id="cal" style="--w:clamp(340px,34vw,620px)" aria-label="캘린더">
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">캘린더</span></div>
 <div style="padding:22px 26px 26px">
 <div style="display:flex;justify-content:space-between;align-items:baseline"><span id="calTitle" style="font-size:22px;font-weight:900"></span><span id="calToday" style="font-size:13px;color:#6B6B76"></span></div>
@@ -84,7 +86,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </div>
 </section>
 
-<section class="pop" id="web" style="--w:640px" aria-label="인터넷">
+<section class="pop" id="web" style="--w:clamp(380px,56vw,980px)" aria-label="인터넷">
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">인터넷</span></div>
 <div style="padding:12px 16px;border-bottom:1px solid #E4E4E8;display:flex;align-items:center;gap:10px">
 <span aria-hidden="true" style="color:#8A8A95">‹ ›</span>
@@ -92,7 +94,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </div>
 <div style="padding:22px 24px 26px;background:#FAFAFB">
 <div style="font-size:13px;font-weight:700;color:#4A4A55">즐겨찾기</div>
-<div class="bms"><a class="bm" href="https://bluefairy.heubbi.com" target="_blank" rel="noopener"><b>BLUE FAIRY 공식</b><span>bluefairy.heubbi.com</span></a><a class="bm" href="https://owoittk.carrd.co/" target="_blank" rel="noopener"><b>INFO</b><span>owoittk.carrd.co</span></a><a class="bm" href="https://owoittk.tistory.com/" target="_blank" rel="noopener"><b>BACKUP</b><span>owoittk.tistory.com</span></a><a class="bm" href="https://bluefairy.heubbi.com/guild#obsidian" target="_blank" rel="noopener"><b>OBSIDIAN</b><span>bluefairy.heubbi.com/guild</span></a></div>
+<div class="bms"><a class="bm" href="https://bluefairy.heubbi.com" target="_blank" rel="noopener"><b>BLUE FAIRY 공식</b><span>bluefairy.heubbi.com</span></a><a class="bm" href="https://owoittk.carrd.co/" target="_blank" rel="noopener"><b>INFO</b><span>owoittk.carrd.co</span></a><a class="bm" href="https://owoittk.tistory.com/" target="_blank" rel="noopener"><b>BACKUP</b><span>owoittk.tistory.com</span></a><a class="bm" href="https://teapotchat.com/series/1tRnjOgSncNAXUnoTECp" target="_blank" rel="noopener"><b>TEAPOT</b><span>teapotchat.com</span></a></div>
 </div>
 </section>
 
