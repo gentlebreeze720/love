@@ -130,13 +130,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 #musPlay span{display:inline-flex}
 .mus .mvol{margin-top:6px;display:flex;align-items:center;gap:8px;color:#4A4A55}
 .mus .mvol input{flex:1;accent-color:#1C1C22}
-.llist{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-.lsw{width:100%;min-height:38px;padding:0 12px;border:1px solid #E4E4E8;border-radius:10px;background:#FFFFFF;font:inherit;font-size:13px;font-weight:700;color:#1C1C22;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
-.lsw:hover{border-color:#B9C3F0}.lsw[aria-expanded="true"]{background:#EEF0FB;border-color:#B9C3F0}
-.lsw .lc{font-family:'Silkscreen',monospace;font-size:10px;color:#8A8A95}
-.lchars{padding:8px 4px 4px;display:flex;flex-wrap:wrap;gap:6px}
+.lgrid{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.lsw{min-height:34px;padding:0 14px;border:1px solid #E4E4E8;border-radius:999px;background:#FFFFFF;font:inherit;font-size:13px;font-weight:700;color:#1C1C22;cursor:pointer}
+.lsw:hover{border-color:#B9C3F0}.lsw[aria-expanded="true"]{background:#2F45D0;border-color:#2F45D0;color:#FFFFFF}
+.lchars{margin-top:14px;padding:14px;border-radius:12px;background:#F6F7FB;display:flex;flex-wrap:wrap;gap:6px;animation:chIn .25s ease both}
 .lchars[hidden]{display:none}
-.lchars span{padding:4px 10px;border-radius:999px;background:#F2F3F8;font-size:12.5px;color:#4A4A55;animation:chIn .25s ease both}
+.lchars .lt{width:100%;margin-bottom:2px;font-size:11px;font-weight:700;color:#6B6B76}
+.lchars span{padding:4px 10px;border-radius:999px;background:#FFFFFF;border:1px solid #E4E4E8;font-size:12.5px;color:#4A4A55;animation:chIn .25s ease both}
 .lchars span b{color:#1C1C22}
 @keyframes chIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -222,8 +222,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">LIST</span></div>
 <div class="body" style="padding:22px 26px 26px">
 <div style="font-size:15px;font-weight:900">배려리스트</div>
-<p style="margin:4px 0 0;font-size:11px;color:#8A8A95">작품을 누르면 캐릭터가 펼쳐져요.</p>
-<ul class="llist"><li><button type="button" class="lsw" aria-expanded="false">멈머버스<span class="lc">3</span></button><div class="lchars" hidden><span><b>파놉테스</b></span><span><b>에단</b></span><span>하카미아</span></div></li><li><button type="button" class="lsw" aria-expanded="false">블루페어리<span class="lc">2</span></button><div class="lchars" hidden><span>내잘못아님</span><span><b>습박힐던져</b></span></div></li><li><button type="button" class="lsw" aria-expanded="false">세라픽스<span class="lc">5</span></button><div class="lchars" hidden><span>오비탈</span><span>미노스</span><span>어비스</span><span>세가</span><span>테오</span></div></li><li><button type="button" class="lsw" aria-expanded="false">@hearts<span class="lc">2</span></button><div class="lchars" hidden><span>나인</span><span>데몬</span></div></li><li><button type="button" class="lsw" aria-expanded="false">ARCH<span class="lc">3</span></button><div class="lchars" hidden><span>에덴</span><span>휴고</span><span>코드</span></div></li><li><button type="button" class="lsw" aria-expanded="false">Fearless<span class="lc">2</span></button><div class="lchars" hidden><span>다이브</span><span>러브</span></div></li><li><button type="button" class="lsw" aria-expanded="false">Aftermess<span class="lc">3</span></button><div class="lchars" hidden><span>4</span><span>5</span><span>요조</span></div></li><li><button type="button" class="lsw" aria-expanded="false">PRIZM<span class="lc">1</span></button><div class="lchars" hidden><span>퍼프</span></div></li><li><button type="button" class="lsw" aria-expanded="false">ATLAS<span class="lc">1</span></button><div class="lchars" hidden><span>오피온</span></div></li><li><button type="button" class="lsw" aria-expanded="false">@seita<span class="lc">2</span></button><div class="lchars" hidden><span>현서</span><span>싱클레어</span></div></li><li><button type="button" class="lsw" aria-expanded="false">신세계<span class="lc">1</span></button><div class="lchars" hidden><span>진</span></div></li></ul>
+<div class="lgrid" role="group" aria-label="작품"><button type="button" class="lsw" aria-expanded="false" data-i="0">멈머버스</button><button type="button" class="lsw" aria-expanded="false" data-i="1">블루페어리</button><button type="button" class="lsw" aria-expanded="false" data-i="2">세라픽스</button><button type="button" class="lsw" aria-expanded="false" data-i="3">@hearts</button><button type="button" class="lsw" aria-expanded="false" data-i="4">ARCH</button><button type="button" class="lsw" aria-expanded="false" data-i="5">Fearless</button><button type="button" class="lsw" aria-expanded="false" data-i="6">Aftermess</button><button type="button" class="lsw" aria-expanded="false" data-i="7">PRIZM</button><button type="button" class="lsw" aria-expanded="false" data-i="8">ATLAS</button><button type="button" class="lsw" aria-expanded="false" data-i="9">@seita</button><button type="button" class="lsw" aria-expanded="false" data-i="10">신세계</button></div>
+<div class="lchars" id="lchars" aria-live="polite" hidden></div><template id="lc0"><span><b>파놉테스</b></span><span><b>에단</b></span><span>하카미아</span></template><template id="lc1"><span>내잘못아님</span><span><b>습박힐던져</b></span></template><template id="lc2"><span>오비탈</span><span>미노스</span><span>어비스</span><span>세가</span><span>테오</span></template><template id="lc3"><span>나인</span><span>데몬</span></template><template id="lc4"><span>에덴</span><span>휴고</span><span>코드</span></template><template id="lc5"><span>다이브</span><span>러브</span></template><template id="lc6"><span>4</span><span>5</span><span>요조</span></template><template id="lc7"><span>퍼프</span></template><template id="lc8"><span>오피온</span></template><template id="lc9"><span>현서</span><span>싱클레어</span></template><template id="lc10"><span>진</span></template>
 </div>
 </section>
 <section class="pop rs" id="banner" style="--w:clamp(380px,46vw,760px)" aria-label="배너 교환">
@@ -463,10 +463,15 @@ document.getElementById('gFile').addEventListener('change', async (e) => {
 });
 document.getElementById('gView').addEventListener('click', () => document.getElementById('gView').classList.remove('on'));
 gRender();
-// LIST: 작품을 누르면 캐릭터 펼치기
+// LIST: 작품 칸을 누르면 아래에 캐릭터
+const lbox = document.getElementById('lchars');
 document.querySelectorAll('.lsw').forEach(b => b.addEventListener('click', () => {
   const open = b.getAttribute('aria-expanded') !== 'true';
-  b.setAttribute('aria-expanded', open); b.nextElementSibling.hidden = !open;
+  document.querySelectorAll('.lsw').forEach(o => o.setAttribute('aria-expanded', 'false'));
+  if (!open) { lbox.hidden = true; return; }
+  b.setAttribute('aria-expanded', 'true');
+  lbox.innerHTML = '<div class="lt">' + b.textContent + '</div>' + document.getElementById('lc' + b.dataset.i).innerHTML;
+  lbox.hidden = false; lbox.style.animation = 'none'; void lbox.offsetWidth; lbox.style.animation = '';
 }));
 // 메뉴 막대: 라이트 / 다크 모드
 document.getElementById('themeBtn').addEventListener('click', () => { if (window.setMapTheme) window.setMapTheme(window.getMapTheme() === 'light' ? 'dark' : 'light'); });
