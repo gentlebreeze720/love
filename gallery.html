@@ -15,26 +15,26 @@ a{color:#1C1C22;text-decoration:none}
 button,select{font:inherit;cursor:pointer;color:inherit}
 .pixel{font-family:'Silkscreen',monospace}
 .wrap{display:flex;flex-wrap:wrap;min-height:100%;background:#FFFFFF;color:#1C1C22}
-.side{flex:1 1 200px;max-width:240px;padding:18px 14px;border-right:1px solid #E4E4E8;display:flex;flex-direction:column;gap:4px;font-size:14px}
-.side button{display:flex;justify-content:space-between;padding:9px 12px;border-radius:8px;border:none;background:transparent;text-align:left}
+.side{flex:1 1 180px;max-width:220px;padding:16px 12px;border-right:1px solid #E4E4E8;display:flex;flex-direction:column;gap:2px;font-size:12px}
+.side button{display:flex;justify-content:space-between;padding:7px 10px;font-size:12px;border-radius:8px;border:none;background:transparent;text-align:left}
 .side button[aria-pressed="true"]{background:#EEF0FB;font-weight:700}
 .side .n{font-family:'Silkscreen',monospace;font-size:11px;color:#6B6B76}
 .main{flex:999 1 560px;min-width:0;padding:20px 24px 28px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.add{min-height:36px;padding:0 14px;display:inline-flex;align-items:center;border-radius:8px;background:#2F45D0;color:#FFFFFF;font-size:13px;font-weight:700;cursor:pointer}
+.add{min-height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;background:#2F45D0;color:#FFFFFF;font-size:11px;font-weight:700;cursor:pointer}
 .add input{position:absolute;width:1px;height:1px;opacity:0}
-.tools select{min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #D6D6DD;background:#FFFFFF;font-size:13px}
-.grid{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.tools select{min-height:32px;padding:0 8px;border-radius:8px;border:1px solid #D6D6DD;background:#FFFFFF;font-size:11px}
+.grid{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .ph{margin:0;display:flex;flex-direction:column;gap:6px;position:relative}
 .ph img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:1px solid #E4E4E8;display:block;cursor:zoom-in}
-.ph figcaption{font-size:12px;color:#6B6B76;display:flex;justify-content:space-between;gap:6px}
+.ph figcaption{font-size:10px;color:#6B6B76;display:flex;justify-content:space-between;gap:6px}
 .ph .del{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(28,28,34,.65);color:#FFFFFF;font-size:14px;opacity:0;transition:opacity .15s}
 .ph:hover .del,.ph .del:focus{opacity:1}
-.empty{margin-top:16px;padding:40px 20px;border:2px dashed #D6D6DD;border-radius:12px;text-align:center;color:#6B6B76;font-size:14px}
+.empty{margin-top:14px;padding:36px 20px;border:2px dashed #D6D6DD;border-radius:12px;text-align:center;color:#6B6B76;font-size:12px}
 .view{position:fixed;inset:0;z-index:20;background:rgba(10,10,14,.85);display:none;align-items:center;justify-content:center;padding:24px}
 .view.on{display:flex}
 .view img{max-width:100%;max-height:100%;border-radius:8px}
-.note{margin-top:20px;font-size:12px;color:#6B6B76}
+.note{margin-top:18px;font-size:10px;color:#6B6B76}
 </style>
 </head>
 <body>
@@ -46,15 +46,15 @@ button,select{font:inherit;cursor:pointer;color:inherit}
 <div class="win-body">
 <div class="wrap">
 <aside class="side" aria-label="폴더">
-<div class="pixel" style="padding:0 12px 8px;font-size:11px;color:#6B6B76">FOLDERS</div>
+<div class="pixel" style="padding:0 10px 6px;font-size:9px;color:#6B6B76">FOLDERS</div>
 <div id="folders" style="display:flex;flex-direction:column;gap:4px"></div>
 </aside>
 <main class="main">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
-<h1 id="title" style="margin:0;font-size:20px;font-weight:900">전체 사진</h1>
+<h1 id="title" style="margin:0;font-size:16px;font-weight:900">전체 사진</h1>
 <div class="tools">
-<label for="folderPick" style="font-size:13px;color:#6B6B76">넣을 폴더</label>
-<select id="folderPick"><option>무음</option><option>벡사</option><option>스크린샷</option><option>기타</option></select>
+<label for="folderPick" style="font-size:11px;color:#6B6B76">넣을 폴더</label>
+<select id="folderPick"><option>류빛가람</option><option>ETC</option></select>
 <label class="add">+ 사진 추가<input id="file" type="file" accept="image/*" multiple></label>
 </div>
 </div>
@@ -67,13 +67,15 @@ button,select{font:inherit;cursor:pointer;color:inherit}
 </section>
 </div>
 </div>
+<script src="desk.js"></script>
 <div class="view" id="view" role="dialog" aria-label="사진 크게 보기"><img id="viewImg" alt=""></div>
 <script>
 // 사진은 브라우저 저장소(localStorage)에 줄인 크기로 보관합니다.
 const KEY = 'owo-gallery';
-const FOLDERS = ['무음', '벡사', '스크린샷', '기타'];
+const FOLDERS = ['류빛가람', 'ETC'];
 let photos = [];
 try { photos = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { photos = []; }
+photos.forEach(p => { if (!['류빛가람', 'ETC'].includes(p.folder)) p.folder = 'ETC'; });
 let current = '전체';
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(photos)); return true; }

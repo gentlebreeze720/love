@@ -30,14 +30,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 .mt i{font-style:normal;color:#B5BDD3;font-weight:400;margin:0 6px}
 .no{font-family:'Silkscreen',monospace;font-size:11px;color:#8A94B4}
 .g-foot{flex:none;border-top:1px solid #D5DAE6;background:#F7F8FC;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.next{min-height:48px;padding:0 22px;display:inline-flex;align-items:center;gap:10px;border-radius:999px;background:#2F45D0;color:#FFFFFF!important;font-size:15px;font-weight:700}
+.next{min-height:38px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#2F45D0;color:#FFFFFF!important;font-size:13px;font-weight:700}
 .past{position:relative;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;border-radius:4px;background:#16205A;color:#FFFFFF!important;font-size:15px;font-weight:700;animation:glJit 2.2s steps(1) infinite}
 .past .gr,.past .gb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;mix-blend-mode:screen;opacity:0}
 .past .gr{color:#FF3B6B;animation:glR 1.8s steps(1) infinite}
 .past .gb{color:#3BE0FF;animation:glB 1.8s steps(1) infinite}
 .past span:last-child{position:relative}
 [hidden]{display:none!important}
-.errbox{width:260px;padding:12px 14px;border-radius:10px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 12px 30px rgba(28,28,34,.18);display:flex;gap:10px;align-items:flex-start;animation:gbPop .35s cubic-bezier(.2,.9,.3,1.2) both}
+.errwrap{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(236,239,246,.35)}
+.errbox{width:300px;padding:12px 14px;border-radius:10px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 12px 30px rgba(28,28,34,.18);display:flex;gap:10px;align-items:flex-start;animation:gbPop .35s cubic-bezier(.2,.9,.3,1.2) both,glJit 2.4s steps(1) .6s infinite}
 .errbox .ico{width:22px;height:22px;flex:none;border-radius:50%;background:#F5BF4F;color:#1C1C22;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
 .qq{padding:4px 14px;border-radius:6px;background:#2F45D0;color:#FFFFFF!important;font-size:12px;font-weight:700}
 .qq:hover{background:#1B2A8C}
@@ -67,6 +68,16 @@ button{font:inherit;cursor:pointer;color:inherit}
 <div class="win-body" style="overflow:hidden">
 <div class="g">
 <div class="burst" id="burst" aria-hidden="true"></div>
+<div class="errwrap" id="pastWrap" hidden>
+<div class="errbox" id="past" role="alertdialog" aria-label="경로를 찾을 수 없습니다">
+<span class="ico" aria-hidden="true">!</span>
+<div style="flex:1;min-width:0">
+<div style="font-size:12px;font-weight:700;color:#1C1C22">경로를 찾을 수 없습니다</div>
+<div class="pixel" style="margin-top:2px;font-size:10px;color:#8A8A95">ERR · 2020.??.??</div>
+<div style="margin-top:8px;display:flex;justify-content:flex-end"><a class="qq" href="rewind.html">???</a></div>
+</div>
+</div>
+</div>
 <header class="g-head">
 <div style="display:flex;align-items:center;gap:16px">
 <img src="assets/obsidian-crest.png" alt="OBSIDIAN 길드 문장" style="width:52px;height:auto;display:block">
@@ -88,14 +99,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 <footer class="g-foot">
 <div style="min-width:0"><div class="pixel" style="font-size:11px;color:#5A6690">SELECTED</div><div style="margin-top:2px;font-size:17px;font-weight:900"><span id="selName"></span> <span id="selMeta" style="font-size:13px;font-weight:700;color:#3A4A86"></span></div></div>
 <a class="next" id="next" href="#">광장으로 <span aria-hidden="true">→</span></a>
-<div class="errbox" id="past" role="alertdialog" aria-label="경로를 찾을 수 없습니다" hidden>
-<span class="ico" aria-hidden="true">!</span>
-<div style="flex:1;min-width:0">
-<div style="font-size:12px;font-weight:700;color:#1C1C22">경로를 찾을 수 없습니다</div>
-<div class="pixel" style="margin-top:2px;font-size:10px;color:#8A8A95">ERR · 2020.??.??</div>
-<div style="margin-top:8px;display:flex;justify-content:flex-end"><a class="qq" href="rewind.html">???</a></div>
-</div>
-</div>
 </footer>
 </div>
 </div>
@@ -148,7 +151,7 @@ if (me === '벡사') {
     document.getElementById('burst').classList.add('on');
     setTimeout(() => {
       document.getElementById('next').hidden = true;
-      document.getElementById('past').hidden = false;
+      document.getElementById('pastWrap').hidden = false;
     }, 250);
   }, 6000 + Math.random() * 3000);
 }
