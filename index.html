@@ -432,11 +432,11 @@ document.getElementById('calNow').addEventListener('click', calToNow);
 { const d = new Date(); document.querySelectorAll('.calMon').forEach(e => e.textContent = d.toLocaleString('en', { month: 'short' }).toUpperCase()); document.querySelectorAll('.calDay').forEach(e => e.textContent = d.getDate()); }
 calToNow();
 // PROMPT 터미널: 부팅 → 비밀번호(생일) → 1 / 3 선택
-// 각 프롬프트: 고르면 노션 링크가 새 탭으로 열리고, 터미널에도 링크가 남습니다.
+// 각 프롬프트: text에 내용을 넣으면 터미널에 복사 가능한 블록으로 쌓입니다. (url은 원본 노션 주소 메모)
 const PROMPTS = {
-  '1': { name: '석영 1번방', url: 'https://owoittk.notion.site/1-627afb16dad583cebf0c81bb3ba18837' },
-  '3': { name: '석영 3번방', url: 'https://owoittk.notion.site/3-048afb16dad5825db44681ffc4516f84' },
-  'etc': { name: 'SUB', url: 'https://owoittk.notion.site/42bafb16dad5805fa24df6870749f878?v=37cafb16dad5825ca2db8815448d208e' }
+  '1': { name: '석영 1번방', text: '', url: 'https://owoittk.notion.site/1-627afb16dad583cebf0c81bb3ba18837' },
+  '3': { name: '석영 3번방', text: '', url: 'https://owoittk.notion.site/3-048afb16dad5825db44681ffc4516f84' },
+  'etc': { name: 'SUB', text: '', url: 'https://owoittk.notion.site/42bafb16dad5805fa24df6870749f878?v=37cafb16dad5825ca2db8815448d208e' }
 };
 const tout = document.getElementById('tout'), tform = document.getElementById('tform'), tin = document.getElementById('tin'), tlab = document.getElementById('tlab');
 let tstage = 'boot', ttimers = [], tseen = new Set();
@@ -455,13 +455,17 @@ function pick(k) {
   if (tseen.has(k) || tstage !== 'menu') return true;
   tstage = 'loading';
   tout.querySelectorAll('.hl .pbtn').forEach(b => b.disabled = true);
-  window.open(P.url, '_blank', 'noopener');
   tline('> ' + k, 'dim'); tline('loading ' + (k === 'etc' ? 'prompt_etc' : 'prompt_0' + k) + '...', 'dim');
   ttimers.push(setTimeout(() => {
-    // 링크 블록으로 쌓기
+    // 복사할 수 있는 블록으로 쌓기 (text를 채우면 그대로 보임)
     const blk = document.createElement('div'); blk.className = 'pblock';
-    blk.innerHTML = '<div class="ph"><span></span><a class="pbtn" target="_blank" rel="noopener">open ↗</a></div>';
-    blk.querySelector('span').textContent = P.name; blk.querySelector('a').href = P.url;
+    blk.innerHTML = '<div class="ph"><span></span><button type="button" class="pbtn">copy</button></div><pre></pre>';
+    blk.querySelector('span').textContent = P.name; blk.querySelector('pre').textContent = P.text || '내용 준비 중';
+    const cb = blk.querySelector('button');
+    cb.addEventListener('click', () => {
+      const done = () => { cb.textContent = 'copied'; setTimeout(() => cb.textContent = 'copy', 1200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(P.text || '').then(done, () => {});
+    });
     tout.appendChild(blk); tseen.add(k);
     document.getElementById('term').scrollTop = 1e6;
     // 셋 다 보면 더 띄우지 않음
