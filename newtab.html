@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새 탭</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+html,body{margin:0;min-height:100%;background:#FAFAFB;color:#1C1C22;font-family:'Noto Sans KR',sans-serif}
+a{color:inherit;text-decoration:none}
+.body{padding:36px 28px 34px;display:flex;flex-direction:column;align-items:center;gap:28px}
+.favs{display:grid;grid-template-columns:repeat(4,minmax(90px,140px));gap:24px 18px;justify-content:center}
+.fav{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.fav .fi{width:68px;height:68px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E4E8;box-shadow:0 4px 12px rgba(28,28,34,.08);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;transition:transform .15s}
+.fav:hover .fi{transform:translateY(-3px)}
+.fav b{font-size:13px}.fav span:last-child{margin-top:-4px;font-size:11px;color:#6B6B76}
+.hist{width:min(560px,100%);border-radius:12px;background:#FFFFFF;border:1px solid #E4E4E8;overflow:hidden}
+.hist .hh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px 8px;font-size:13px}.hist .hh span{font-size:11px;color:#8A8A95}
+.hrow{display:flex;align-items:center;gap:12px;padding:9px 16px;border-top:1px solid #F0F0F3}
+.hrow:hover{background:#F4F6FC}
+.hrow .hi{width:24px;height:24px;flex:none;border-radius:6px;color:#FFFFFF;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.hrow .ht{flex:1;min-width:0;display:flex;flex-direction:column}
+.hrow .ht b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .ht span{font-size:11px;color:#8A8A95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .hm{flex:none;font-size:11px;color:#8A8A95}
+@media (max-width:640px){.favs{grid-template-columns:repeat(2,minmax(90px,140px))}}
+</style>
+</head>
+<body>
+<div class="body">
+<div style="font-size:24px;font-weight:900">즐겨찾기</div>
+<div class="favs"><a class="fav" href="https://bluefairy.heubbi.com" target="_blank" rel="noopener"><span class="fi" style="color:#2F45D0">B</span><b>BLUE FAIRY 공식</b><span>bluefairy.heubbi.com</span></a><a class="fav" href="https://teapotchat.com/series/1tRnjOgSncNAXUnoTECp" target="_blank" rel="noopener"><span class="fi" style="color:#62A554">t</span><b>TEAPOT</b><span>teapotchat.com</span></a><a class="fav" href="https://owoittk.tistory.com/" target="_blank" rel="noopener"><span class="fi" style="color:#EE6A5F">T</span><b>BACKUP</b><span>owoittk.tistory.com</span></a><a class="fav" href="https://x.com/owoittk" target="_blank" rel="noopener"><span class="fi" style="color:#1C1C22">X</span><b>X</b><span>x.com/owoittk</span></a></div>
+<div class="hist"><div class="hh"><b>방문 기록</b><span>오늘</span></div><a class="hrow" href="web.html?s=kalp"><span class="hi" style="background:#3B4890">G</span><span class="ht"><b>카론 프로게임단 갤러리</b><span>gall.karon.net/board/kalp</span></span><span class="hm">오전 2:14</span></a><a class="hrow" href="web.html?s=comm"><span class="hi" style="background:#16205A">B</span><span class="ht"><b>블루페어리 커뮤니티</b><span>community.bluefairy.gg</span></span><span class="hm">오전 1:52</span></a><a class="hrow" href="roster.html?p=season"><span class="hi" style="background:#2F6FD0">W</span><span class="ht"><b>KARON/2020 시즌 - 위키</b><span>karon.wiki/w/KARON/2020 시즌</span></span><span class="hm">오전 1:30</span></a><a class="hrow" href="roster.html"><span class="hi" style="background:#1C1C22">K</span><span class="ht"><b>KARON · ROSTER</b><span>karon/roster</span></span><span class="hm">오전 1:27</span></a><a class="hrow" href="web.html?s=x"><span class="hi" style="background:#0F1419">X</span><span class="ht"><b>光 (@dearlight) / X</b><span>x.com/dearlight</span></span><span class="hm">오전 1:05</span></a></div>
+</div>
+</body>
+</html>

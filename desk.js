@@ -34,7 +34,7 @@
   if (bar) bar.addEventListener('dblclick', function (e) { if (e.target === bar || e.target.classList.contains('t')) { win.classList.toggle('max'); if (!win.classList.contains('max')) center(); } });
   var sx, sy, ox, oy, drag = false;
   if (bar) bar.addEventListener('pointerdown', function (e) {
-    if (e.target.closest('a,button,input,.d') || win.classList.contains('max')) return;
+    if (e.target.closest('a,button,input,.d,.ttab') || win.classList.contains('max')) return;
     drag = true; win.classList.add('dragging'); document.body.style.userSelect = 'none';
     sx = e.clientX; sy = e.clientY; ox = win.offsetLeft; oy = win.offsetTop;
     bar.setPointerCapture(e.pointerId);

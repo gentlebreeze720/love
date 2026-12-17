@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="desk.css?v=7">
+<link rel="stylesheet" href="desk.css?v=8">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -55,7 +55,7 @@ button,select{font:inherit;cursor:pointer;color:inherit}
 <h1 id="title" style="margin:0;font-size:16px;font-weight:900">전체 사진</h1>
 <div class="tools">
 <label for="folderPick" style="font-size:11px;color:#6B6B76">넣을 폴더</label>
-<select id="folderPick"><option>류빛가람</option><option>ETC</option></select>
+<select id="folderPick"><option>류빛가람</option><option>해류</option><option>사석</option><option>ETC</option></select>
 <label class="add">+ 사진 추가<input id="file" type="file" accept="image/*" multiple></label>
 </div>
 </div>
@@ -68,16 +68,16 @@ button,select{font:inherit;cursor:pointer;color:inherit}
 </section>
 </div>
 </div>
-<script src="desk.js?v=2"></script>
-<script src="mapwall.js?v=8"></script>
+<script src="desk.js?v=3"></script>
+<script src="mapwall.js?v=9"></script>
 <div class="view" id="view" role="dialog" aria-label="사진 크게 보기"><img id="viewImg" alt=""></div>
 <script>
 // 사진은 브라우저 저장소(localStorage)에 줄인 크기로 보관합니다.
 const KEY = 'owo-gallery';
-const FOLDERS = ['류빛가람', 'ETC'];
+const FOLDERS = ['류빛가람', '해류', '사석', 'ETC'];
 let photos = [];
 try { photos = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { photos = []; }
-photos.forEach(p => { if (!['류빛가람', 'ETC'].includes(p.folder)) p.folder = 'ETC'; });
+photos.forEach(p => { if (!['류빛가람', '해류', '사석', 'ETC'].includes(p.folder)) p.folder = 'ETC'; });
 let current = '전체';
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(photos)); return true; }

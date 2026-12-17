@@ -58,3 +58,24 @@
 @keyframes crtBlack{0%,56%{background:#000}60%,100%{background:transparent}}
 @keyframes crtBar{0%{transform:scale(0,.004);opacity:1}28%{transform:scale(1,.004);opacity:1}58%{transform:scale(1,1);opacity:1}100%{transform:scale(1,1);opacity:0}}
 @keyframes crtScan{0%,55%{opacity:0}62%{opacity:.35}100%{opacity:0}}
+
+/* 탭 브라우저 안(iframe)에서 열릴 때: 창 틀 없이 내용만 */
+html.embed .menubar,html.embed .browser-bar,html.embed .wall,html.embed .mapwall{display:none!important}
+html.embed .desk{height:auto;min-height:0;background:#FFFFFF}
+html.embed .stage{height:auto}
+html.embed .win{position:static;width:100%;height:100vh;height:100dvh;min-width:0;min-height:0;border:0;border-radius:0;box-shadow:none;resize:none}
+/* 탭 브라우저 */
+.tstrip{display:flex;align-items:flex-end;gap:2px;min-width:0;flex:0 1 auto;overflow:hidden}
+.ttab{position:relative;flex:0 1 200px;min-width:70px;display:flex;align-items:center;gap:6px;padding:7px 8px 7px 14px;cursor:pointer;background:transparent;border-color:transparent;color:#8A8A95}
+.ttab.on{background:#FFFFFF;border-color:#E4E4E8;color:#1C1C22}
+.ttab:not(.on):hover{background:rgba(28,28,34,.05)}
+.ttab .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttab .tx{width:18px;height:18px;flex:none;padding:0;border:none;border-radius:4px;background:transparent;color:#8A8A95;font-size:14px;line-height:1;cursor:pointer}
+.ttab .tx:hover{background:rgba(28,28,34,.1);color:#1C1C22}
+.tplus{align-self:center;width:26px;height:26px;flex:none;padding:0;border:none;border-radius:6px;background:transparent;color:#6B6B76;font-size:16px;cursor:pointer}
+.tplus:hover{background:rgba(28,28,34,.07)}
+.baddr{width:100%;height:30px;padding:0 14px;border-radius:8px;border:none;background:#F2F2F5;font:inherit;font-size:12px;color:#1C1C22;box-sizing:border-box}
+.baddr:focus{outline:2px solid #2F45D0;outline-offset:-2px;background:#FFFFFF}
+.bbody{position:relative;flex:1;min-height:0;background:#FFFFFF}
+.bframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bframe[hidden]{display:none}
