@@ -7,7 +7,11 @@
   const NS = 'http://www.w3.org/2000/svg';
   const NAMES = ['INFO', 'PROMPT', 'BANNER', 'LIST'];
   const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', '-700 -470 1400 900'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  // 휴대폰에서는 맵을 위쪽에 모아 점 4개가 다 보이게
+  const mq = window.matchMedia('(max-width:760px)');
+  const fitView = () => svg.setAttribute('viewBox', mq.matches ? '-520 -400 1040 860' : '-700 -470 1400 900');
+  fitView(); if (mq.addEventListener) mq.addEventListener('change', fitView);
   svg.setAttribute('aria-hidden', 'true'); svg.classList.add('mapwall');
   // 라이트 / 다크 테마: 다크 색을 라이트 색으로 바꿔 그림
   const LIGHT = {"#0A1734": "#F7FAFF", "#060D1F": "#EDF2FA", "#03060F": "#DFE7F4", "#7CCBFF": "#3A78D8", "#4FDCFF": "#1A93BF", "#8FA2FF": "#5C66CC", "#E2F4FF": "#7A8FB8", "#5CB8FF": "#2F6FD0", "#1F4E8C": "#9DB3DA", "#0E3866": "#D6E4F6", "#6FD3FF": "#5A93D6", "#155294": "#BBD4F4", "#5A1E45": "#F6D3E3", "#FF6FB5": "#D9568F", "#2E2163": "#DED5F7", "#B79BFF": "#7B61D9", "#9AD8FF": "#2F6FD0", "#040A1A": "#F8FBFF", "#EAF5FF": "#16205A"};

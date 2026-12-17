@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="desk.css?v=8">
+<link rel="stylesheet" href="desk.css?v=9">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -54,7 +54,27 @@ button{font:inherit;cursor:pointer;color:inherit}
 .fav:hover .fi{transform:translateY(-3px)}
 .fav b{font-size:13px}.fav span:last-child{margin-top:-4px;font-size:11px;color:#6B6B76}
 .pixel{font-family:'Silkscreen',monospace}
-@media (max-width:760px){.apps{left:16px;right:16px;grid-template-columns:repeat(3,1fr)}.pop{width:calc(100% - 24px)}.dock{display:none}}
+/* ── 휴대폰: 홈 화면처럼 (위: 맵 · 아래: 앱 격자 · 창은 전체 화면 시트) ── */
+@media (max-width:760px){
+.menubar .left span{display:none}
+.desk .mapwall{top:26px;bottom:auto;height:50%}
+.apps{top:auto;right:16px;bottom:calc(26px + env(safe-area-inset-bottom));left:16px;grid-template-columns:repeat(4,1fr);gap:16px 4px}
+.app{width:auto;grid-column:auto!important}
+.app .tile{width:58px!important;height:58px!important;border-radius:14px}
+.app .lab{padding:1px 6px;font-size:11px}
+.dock{display:none}
+.pop,.pop.rs{left:0!important;top:26px!important;width:100%!important;height:calc(100% - 26px)!important;min-width:0!important;min-height:0!important;max-width:none;max-height:none;border-radius:16px 16px 0 0;border:none;resize:none;box-shadow:0 -10px 40px rgba(28,28,34,.18)}
+.pop.on{display:flex!important;flex-direction:column;animation:sheetUp .32s cubic-bezier(.2,.9,.3,1) both}
+.pop>.body,.pop>div:last-child{flex:1;min-height:0;overflow:auto}
+.pop .win-bar,.pop .tabs-row{cursor:default}
+.pop .lights .y,.pop .lights .g,.pop .win-bar .d.y,.pop .win-bar .d.g{display:none}
+.tstrip{overflow-x:auto;scrollbar-width:none}.tstrip::-webkit-scrollbar{display:none}
+.ttab{flex:0 0 132px}
+.pop .win-bar .x,.pop .tabs-row .x{width:32px;height:32px;margin-left:-6px;border-radius:8px;background:transparent;display:flex;align-items:center;justify-content:center}
+.pop .win-bar .x::before,.pop .tabs-row .x::before{content:"";width:11px;height:11px;border-left:2.4px solid #1C1C22;border-bottom:2.4px solid #1C1C22;transform:rotate(45deg);margin-left:4px}
+.favs{grid-template-columns:repeat(2,minmax(90px,140px))}
+}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important}}
 .bgrid{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .bslot{aspect-ratio:2/1;border-radius:6px;border:1px dashed #C9C9D2;background:#FAFAFB;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9A9AA5}
@@ -290,7 +310,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </div>
 </div>
 <script>window.MAP_INTRO = true;</script>
-<script src="mapwall.js?v=9"></script>
+<script src="mapwall.js?v=10"></script>
 <script src="browser.js?v=3"></script>
 <script>
 // 브라우저 창의 뒤로 · 앞으로 · 새로고침

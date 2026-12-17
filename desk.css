@@ -43,6 +43,7 @@
 .win-bar,.tabs-row{cursor:grab;user-select:none;-webkit-user-select:none}
 .win.dragging .win-bar,.win.dragging .tabs-row{cursor:grabbing}
 .win-bar .g,.tabs-row .g{cursor:pointer;border:none;padding:0}
+@media (max-width:760px){.tstrip{overflow-x:auto;scrollbar-width:none}.tstrip::-webkit-scrollbar{display:none}.ttab{flex:0 0 132px}.tabs-row .y,.tabs-row .g{display:none}}
 @media (max-width:700px){.win{left:0!important;top:0!important;width:100%!important;height:100%!important;min-width:0;min-height:0;resize:none}}
 
 /* 시작 인트로 */
