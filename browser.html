@@ -26,10 +26,10 @@
 </div>
 <script src="desk.js?v=3"></script>
 <script src="mapwall.js?v=9"></script>
-<script src="browser.js"></script>
+<script src="browser.js?v=2"></script>
 <script>
 // browser.html?open=roster,season — 쉼표로 여러 탭을 한 번에 열 수 있음
-const MAP = { roster: 'roster.html', season: 'roster.html?p=season', kalp: 'web.html?s=kalp', comm: 'web.html?s=comm', x: 'web.html?s=x', new: 'newtab.html' };
+const MAP = { roster: 'roster.html', season: 'wiki.html?w=season', kalp: 'web.html?s=kalp', comm: 'web.html?s=comm', x: 'web.html?s=x', new: 'newtab.html' };
 const q = new URLSearchParams(location.search);
 // ?url= 로 들어오면 그 페이지를 탭으로 (로스터 · 프로필 등을 바로 열었을 때)
 const open = q.get('url') && /^[\w-]+\.html/.test(q.get('url')) ? [q.get('url')] : (q.get('open') || 'new').split(',').map(k => MAP[k] || 'newtab.html');

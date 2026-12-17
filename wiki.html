@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KARON 위키 · 석영.love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="desk.css?v=8">
+<style>
+body{margin:0}
+.wk .toc a{text-decoration:none}
+.wk{min-height:100%;background:#F5F6F8;color:#1F2328;font-family:'Noto Sans KR',sans-serif}
+.wk header{background:#2B3440;color:#FFFFFF}
+.wk header .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wk .logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;letter-spacing:.06em}.wk .logo span{font-weight:500;opacity:.7}
+.wk header .m{font-size:13px;opacity:.8}
+.wk .sch{margin-left:auto;width:min(280px,100%);height:30px;border-radius:6px;background:#FFFFFF;color:#8A8F98;font-size:12px;display:flex;align-items:center;padding:0 12px;box-sizing:border-box}
+.wk article{max-width:1120px;width:calc(100% - 40px);box-sizing:border-box;margin:20px auto 48px;padding:28px 32px 40px;background:#FFFFFF;border:1px solid #DDE1E6;border-radius:6px}
+.wk .th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:1px solid #DDE1E6;padding-bottom:12px}
+.wk h1{margin:0;font-size:30px;font-weight:700}.wk h1 span{color:#8A8F98;font-weight:500}
+.wk .acts{display:flex;gap:6px;font-size:12px}.wk .acts span{padding:5px 10px;border:1px solid #DDE1E6;border-radius:4px}
+.wk .when{margin-top:8px;text-align:right;font-size:12px;color:#8A8F98}
+.wk .cat{margin-top:14px;padding:8px 12px;border:1px solid #DDE1E6;border-radius:4px;font-size:13px;color:#4A5058}.wk .cat a{color:#2F6FD0}
+.wk .doc{margin-top:20px;display:flow-root}
+.wk .info{float:right;width:300px;max-width:100%;margin:0 0 20px 24px;border-collapse:collapse;font-size:13px;border:2px solid #2B3440}
+.wk .info th,.wk .info td{padding:8px 10px;border-bottom:1px solid #DDE1E6;text-align:left}
+.wk .info th{width:90px;background:#F1F3F5}
+.wk .info .hd{background:#2B3440;color:#FFFFFF;font-size:15px;text-align:center}
+.wk .info .img{height:120px;text-align:center;color:#8A8F98}
+.wk .toc{display:inline-block;padding:12px 18px 14px;border:1px solid #DDE1E6;border-radius:4px;font-size:13px;line-height:2}
+.wk .toc b{font-size:14px}.wk .toc a,.wk h2 .n,.wk h3 .n{color:#2F6FD0}
+.wk h2{overflow:hidden;margin:28px 0 0;padding-bottom:6px;border-bottom:1px solid #DDE1E6;font-size:22px}
+.wk h3{margin:20px 0 0;font-size:18px}
+.wk p{margin:12px 0 0;font-size:15px;line-height:1.9}
+/* [링크] 파란 밑줄 · 취소선은 회색 */
+.wk a.wl{color:#2F6FD0;text-decoration:underline;text-underline-offset:3px}
+.wk a.wl:hover{color:#1B4FA0}
+.wk del{color:#9AA0A8}
+.wk .lock{margin-top:24px;padding:28px;border:1px solid #DDE1E6;border-radius:6px;background:#F7F8FA;text-align:center;color:#4A5058;line-height:1.8}
+.wk .lock b{display:block;font-size:17px;color:#1F2328}
+</style>
+<script>if (self !== top) document.documentElement.classList.add('embed'); else location.replace('browser.html?url=' + encodeURIComponent(location.pathname.split('/').pop() + location.search));</script>
+</head>
+<body>
+<div class="desk" data-theme="char">
+<header class="menubar"><div class="left"><span class="star" aria-hidden="true">✦</span><b>인터넷</b></div><span>QUARTZ</span></header>
+<div class="stage">
+<section class="win" aria-label="KARON 위키">
+<div class="browser-bar"><div class="tabs-row"><span class="btab" id="tabName"></span></div><div class="addr-row"><div class="addr"><span id="addr"></span></div></div></div>
+<div class="win-body">
+<div class="wk">
+<header><div class="in"><span class="logo">KARON<span> WIKI</span></span><span class="m">최근 변경</span><span class="m">최근 토론</span><span class="m">특수 기능</span><div class="sch">여기에서 검색</div></div></header>
+<article id="doc"></article>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+// wiki.html?w=season | vexa | censored
+// 본문 안 [[문서|글자]] 는 파란 밑줄 링크, ~~글자~~ 는 회색 취소선
+const DOCS = {
+  season: {
+    title: '<span>KARON/</span>2020 시즌', name: 'KARON/2020 시즌', when: '2020-12-31 23:59:59',
+    cat: ['KARON', '카론 프런티어 리그', '2020년 시즌'],
+    info: [['팀', 'KARON'], ['시즌', '2020'], ['리그', '카론 프런티어 리그'], ['최종 성적', '준우승']], infoTitle: 'KARON 2020 시즌',
+    body: [
+      ['개요', '[[team|KARON]]의 2020 시즌에 대해 서술한 문서.'],
+      ['프리 시즌', '11월 16일, [[vexa|벡사]]의 잔류 소식이 들려온다.\n팀원 중 두 명의 변경이 있었으나 작년 시즌의 중심이 된 패스파인더 [[censored|■■■]]와 [[vexa|벡사]]의 잔류로 꽤 강력한 로스터가 탄생했다. 감독과 코치의 로스터의 변동은 없으며, 작년 [[censored|■■■]]의 콜업으로 폭발적인 화력과 고점을 보여준만큼 우승을 노려볼만하다는 여론이 대다수.'],
+      ['시즌 기록', '', [
+        ['정규 리그', '[[censored|■■■]]의 압도적인 설계력과 동선, 모든 변수를 염두에 둔 콜과 그걸 귀신같이 받아먹는 [[vexa|벡사]]의 연계로 정규 시즌을 상위권으로 마무리했다.'],
+        ['플레이오프', '정규 시즌에 보여준 폼을 유지하며 결승전까지 올랐으나, 마지막 세트에서 콜이 엉켜 맵이 통째로 날아갔다. 그대로 팀이 쓸려나갔고 준우승에서 마무리.']]],
+      ['여담', '플레이오프 이후 팀 분위기는 초상집에 가까웠다고 한다. 한 사람에게 마녀사냥을 하는 등 과도한 비난이 몰렸으니 그랬을만도…\n준우승임에도 불구하고 카론의 전성기라고 불릴 법한 마지막 시즌. 2020 시즌 이후로 4년간 팀에 몸담았던 [[vexa|벡사]]는 이적했고, [[censored|■■■]]는 은퇴 공지도 없이 조용히 계약이 만료됐다.']
+    ]
+  },
+  vexa: {
+    title: '벡사', name: '벡사', when: '2020-12-31 23:59:59', cat: ['KARON', '프로게이머'],
+    info: [['소속', 'KARON'], ['활동', '2017 – 2020']], infoTitle: '벡사',
+    body: [['개요', '내용 준비 중.']]
+  },
+  censored: {
+    title: '(검열)', name: '(검열)', when: '????-??-?? ??:??:??', cat: [], lock: true
+  }
+};
+const key = new URLSearchParams(location.search).get('w') || 'season';
+const D = DOCS[key] || DOCS.season;
+const LINK = { vexa: 'wiki.html?w=vexa', censored: 'wiki.html?w=censored', team: 'roster.html' };
+const fmt = s => s.split('\n').map(l => '<p>' + l
+  .replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m, k, t) => `<a class="wl" href="${LINK[k] || '#'}">${t}</a>`)
+  .replace(/~~(.+?)~~/g, '<del>$1</del>') + '</p>').join('');
+let h = `<div class="th"><h1>${D.title}</h1><div class="acts"><span>편집</span><span>토론</span><span>역사</span></div></div>
+<div class="when">최근 수정 시각: ${D.when}</div>`;
+if (D.cat.length) h += `<div class="cat">분류: ${D.cat.map(c => `<a>${c}</a>`).join(' | ')}</div>`;
+if (D.lock) {
+  h += '<div class="lock"><b>이 문서는 열람할 수 없습니다.</b>권리자의 요청에 따라 문서의 열람이 제한되었습니다.</div>';
+} else {
+  h += '<div class="doc">';
+  if (D.info) h += `<table class="info"><tr><th colspan="2" class="hd">${D.infoTitle}</th></tr><tr><td colspan="2" class="img">이미지</td></tr>${D.info.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
+  h += `<div class="toc"><b>목차</b><br>${D.body.map((s, i) => `<a href="#s${i + 1}">${i + 1}.</a> ${s[0]}` + (s[2] ? s[2].map((t, j) => `<br>&nbsp;&nbsp;<a href="#s${i + 1}-${j + 1}">${i + 1}.${j + 1}.</a> ${t[0]}`).join('') : '')).join('<br>')}</div>`;
+  D.body.forEach((s, i) => {
+    h += `<h2 id="s${i + 1}"><span class="n">${i + 1}.</span> ${s[0]}</h2>` + (s[1] ? fmt(s[1]) : '');
+    (s[2] || []).forEach((t, j) => { h += `<h3 id="s${i + 1}-${j + 1}"><span class="n">${i + 1}.${j + 1}.</span> ${t[0]}</h3>` + fmt(t[1]); });
+  });
+  h += '</div>';
+}
+document.getElementById('doc').innerHTML = h;
+document.getElementById('tabName').textContent = D.name + ' - 위키';
+document.getElementById('addr').textContent = 'karon.wiki/w/' + D.name;
+document.title = D.name + ' - 위키';
+</script>
+</body>
+</html>
