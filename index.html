@@ -99,6 +99,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pblock{margin:6px 0 14px;border:1px solid #2E4C7A;border-radius:6px;overflow:hidden}
 .pblock .ph{display:flex;align-items:center;justify-content:space-between;padding:4px 10px;background:#13234A;color:#7CCBFF;font-size:12px}
 .pblock .ph .pbtn{margin:0}
+.pperson{border-top:1px solid #1E3560}
+.pname{padding:8px 12px 2px;color:#FFFFFF;font-size:13px;font-weight:700}
+.ppart .pl{display:flex;align-items:center;justify-content:space-between;padding:4px 12px 0;color:#7CCBFF;font-size:11px}
+.ppart .pl .pbtn{margin:0}
+.ppart pre{padding-top:4px!important}
 .pblock pre{margin:0;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:12px;line-height:1.7;color:#CFE6FF;user-select:text;-webkit-user-select:text}
 .pbtn:hover{background:#13234A}
 .pbtn:disabled{opacity:.4;cursor:default;background:transparent}
@@ -433,6 +438,22 @@ document.getElementById('calNow').addEventListener('click', calToNow);
 calToNow();
 // PROMPT 터미널: 부팅 → 비밀번호(생일) → 1 / 3 선택
 // 각 프롬프트: text에 내용을 넣으면 터미널에 복사 가능한 블록으로 쌓입니다. (url은 원본 노션 주소 메모)
+// "* 이름" 줄로 사람을 나누고, "외관" / "의상"으로 시작하는 줄에서 부분을 나눔
+function splitPrompt(t) {
+  const people = []; let cur = null, part = null;
+  t.split('\n').forEach(line => {
+    const m = line.match(/^\*\s*(.+)$/);
+    if (m) { cur = { name: m[1].trim(), parts: [] }; people.push(cur); part = null; return; }
+    if (!cur) { cur = { name: '', parts: [] }; people.push(cur); }
+    const l = line.match(/^(외관|의상)\s*(.*)$/);
+    if (l) { part = { label: l[1], lines: l[2] ? [l[2]] : [] }; cur.parts.push(part); return; }
+    if (!part) { part = { label: '', lines: [] }; cur.parts.push(part); }
+    part.lines.push(line);
+  });
+  people.forEach(p => p.parts.forEach(x => { x.text = x.lines.join('\n').trim(); }));
+  people.forEach(p => { p.parts = p.parts.filter(x => x.text); });
+  return people.filter(p => p.parts.length);
+}
 const PROMPTS = {
   '1': { name: '석영 1번방', text: "* 류빛가람 (석영 현실 VER)\n외관\nboy, 1.0::adult man::, 0.5::aged up::, handsome young man, orange eyes, tsurime, 0.5::jitome, narrowed eyes::, sharp eyes, short hair, platinum blonde hair, 1.5::roots (hair)::, 0.7::messy hair::, short layered hair, 2::half-up hairstyle, loose half ponytail::, 1.2::wolf cut::, long wispy bangs, 0.6::hair over eyes::, messy hair, -2::long hair, long sidelocks::, slightly annoyed expression,\n의상\nbaggy beige t-shirt, a oversized black sweater cardigan, open cardigan, oversized black suit shorts,\n\n* 석영 (류빛가람 인게임 VER)\nelf, black eyes, 0.8::tsurime::, jitome, sharp eyes, short hair, black hair, long bangs, 3::fluffy hair::, hair between eyes, 0.5::long bangs::,\nall black suit, black suit, black jacket, black necktie, black shirt, all black suit, black jacket, black necktie, black shirt,\n\n* 도해원 (무음 현실 VER)\n외관\ngirl, adult woman, long ash gray hair, long straight hair, wispy bangs, hair between eyes, face-framing strands, 2::brown eyes::, 0.5::round eyes::, 0.5::slightly downturned eyes::, 0.4::soft smile::, closed mouth, -1.0::jewelry::, eyehighlights, pale skin,\n의상\nwhite shirt, open plaid shirt, layered clothes, sneakers,\n\n* 무음 (도해원 인게임 VER)\ngirl, adult woman, long black hair, white underhair, straight bangs, sidelocks, ahoge, flowing hair, loose strands, round red eyes, pale skin, expressionless, closed mouth, medium breasts,\nmodified hanbok, black jeogori, red trim, one bare shoulder, wide sleeves, red waist sash, dark burgundy pleated skirt, long red braided cords, decorative knots, small gold bells,", url: 'https://owoittk.notion.site/1-627afb16dad583cebf0c81bb3ba18837' },
   '3': { name: '석영 3번방', text: "* 류빛가람 (석영 현실 VER)\n외관 boy, 185cm, 1.0::adult man::, 0.5::aged up::, handsome young man, orange eyes, tsurime, 0.5::jitome, narrowed eyes::, sharp eyes, short hair, platinum blonde hair, 1.5::roots (hair)::, 0.7::messy hair::, short layered hair, 2::half-up hairstyle, loose half ponytail::, 1.2::wolf cut::, long wispy bangs, 0.6::hair over eyes::, messy hair, -2::long hair, long sidelocks::, slightly annoyed expression,\n의상 baggy beige t-shirt, a oversized black sweater cardigan, open cardigan, oversized black suit shorts,\n\n* 석영 (류빛가람 인게임 VER)\nelf, black eyes, 0.8::tsurime::, jitome, sharp eyes, short hair, black hair, long bangs, 3::fluffy hair::, hair between eyes, 0.5::long bangs::,\nall black suit, black suit, black jacket, black necktie, black shirt, all black suit, black jacket, black necktie, black shirt,\n\n* 임열해 (벡사 현실 VER)\n외관 boy, 186cm, 2::adult man, aged up::, handsome young man, dark brown hair, bangs over eyes, hair over eyes, short hair, 1.1::messy hair::, tareme, purple eyes, half-closed eyes, -2.0::jewelry::, expressionless, superior face, 0.7::tall::, stoic\n의상 black oversized hoodie, oversized black pants, -2.0::jewelry::,\n\n* 벡사 (임열해 인게임 VER)\nboy, 1.0::adult man::, grey hair, silver hair, bangs over eyes, hair over eyes, long bangs, messy hair, tareme, droopy eyes, light blue eyes, pale blue eyes, half-closed eyes, oversized clothes, hooded cloak, hood down, long sleeves, black gloves, -2.0::jewelry::, expressionless, boots,\n\n* 뇨타\ngirl, dark brown hair, long hair, bangs over eyes, 1.1::messy hair::, tareme, 2::purple eyes::, half-closed eyes, -2.0::jewelry::, expressionless, stoic, pale skin, hooide, 2::half-up hairstyle, loose half ponytail::,", url: 'https://owoittk.notion.site/3-048afb16dad5825db44681ffc4516f84' },
@@ -457,14 +478,27 @@ function pick(k) {
   tout.querySelectorAll('.hl .pbtn').forEach(b => b.disabled = true);
   tline('> ' + k, 'dim'); tline('loading ' + (k === 'etc' ? 'prompt_etc' : 'prompt_0' + k) + '...', 'dim');
   ttimers.push(setTimeout(() => {
-    // 복사할 수 있는 블록으로 쌓기 (text를 채우면 그대로 보임)
+    // 사람마다 · 외관/의상마다 따로 복사할 수 있는 블록 (분류가 없으면 한 덩어리)
     const blk = document.createElement('div'); blk.className = 'pblock';
-    blk.innerHTML = '<div class="ph"><span></span><button type="button" class="pbtn">copy</button></div><pre></pre>';
-    blk.querySelector('span').textContent = P.name; blk.querySelector('pre').textContent = P.text || '내용 준비 중';
-    const cb = blk.querySelector('button');
-    cb.addEventListener('click', () => {
-      const done = () => { cb.textContent = 'copied'; setTimeout(() => cb.textContent = 'copy', 1200); };
-      if (navigator.clipboard) navigator.clipboard.writeText(P.text || '').then(done, () => {});
+    blk.innerHTML = '<div class="ph"><span></span></div>';
+    blk.querySelector('span').textContent = P.name;
+    if (!P.text) { const pre = document.createElement('pre'); pre.textContent = '내용 준비 중'; blk.appendChild(pre); }
+    splitPrompt(P.text || '').forEach(person => {
+      const box = document.createElement('div'); box.className = 'pperson';
+      if (person.name) { const h = document.createElement('div'); h.className = 'pname'; h.textContent = person.name; box.appendChild(h); }
+      person.parts.forEach(part => {
+        const row = document.createElement('div'); row.className = 'ppart';
+        row.innerHTML = '<div class="pl"><span></span><button type="button" class="pbtn">copy</button></div><pre></pre>';
+        row.querySelector('span').textContent = part.label || (person.name ? '전체' : '');
+        row.querySelector('pre').textContent = part.text;
+        const cb = row.querySelector('button');
+        cb.addEventListener('click', () => {
+          const done = () => { cb.textContent = 'copied'; setTimeout(() => cb.textContent = 'copy', 1200); };
+          if (navigator.clipboard) navigator.clipboard.writeText(part.text).then(done, () => {});
+        });
+        box.appendChild(row);
+      });
+      blk.appendChild(box);
     });
     tout.appendChild(blk); tseen.add(k);
     document.getElementById('term').scrollTop = 1e6;
