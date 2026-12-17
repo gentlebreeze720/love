@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인터넷 · 석영.love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="desk.css?v=6">
+<style>
+.tabbtn{font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-right:-8px}
+.tabbtn:not(.on){background:transparent;border-color:transparent;color:#8A8A95}
+.tabbtn:not(.on):hover{color:#1C1C22}
+[data-panel][hidden]{display:none!important}
+.site{min-height:100%;font-family:'Noto Sans KR',sans-serif;color:#1C1C22}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+/* 게시판 공통 */
+.board{width:100%;border-collapse:collapse;font-size:13px}
+.board th{padding:9px 8px;border-top:2px solid var(--c);border-bottom:1px solid #D9DCE3;font-weight:700;color:#4A4A55;background:#F7F8FA}
+.board td{padding:9px 8px;border-bottom:1px solid #ECEEF2;text-align:center;color:#6B6B76}
+.board td.t{text-align:left;color:#1C1C22}
+.board td.t a:hover{text-decoration:underline}
+.board tr.notice td{background:#F4F6FB}
+.board tr.notice td.t{font-weight:700}
+.cm{margin-left:4px;color:var(--c);font-size:11px;font-weight:700}
+.tagn{display:inline-block;padding:1px 6px;margin-right:6px;border-radius:3px;background:var(--c);color:#FFFFFF;font-size:11px;font-weight:700}
+/* 칼프갤러리 */
+.kalp{--c:#3B4890;background:#FFFFFF}
+.kalp .gh{padding:22px 0 16px;border-bottom:3px solid #3B4890}
+.kalp .gh b{font-size:24px;font-weight:900;color:#3B4890}
+.kalp .gh span{margin-left:8px;font-size:12px;color:#8A8A95}
+.kalp .gtabs{display:flex;gap:4px;margin:14px 0 10px}
+.kalp .gtabs span{padding:6px 12px;border:1px solid #D9DCE3;font-size:12px;font-weight:700;color:#4A4A55}
+.kalp .gtabs span.on{background:#3B4890;border-color:#3B4890;color:#FFFFFF}
+/* 블루페어리 인벤 */
+.inven{--c:#D23B3B;background:#F2F3F5}
+.inven .ih{background:#1E2026;color:#FFFFFF}
+.inven .ih .wrap{display:flex;align-items:center;gap:18px;height:54px}
+.inven .ih b{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.inven .ih b i{font-style:normal;color:#D23B3B}
+.inven .ih nav{display:flex;gap:16px;font-size:13px;color:#C9CBD2}
+.inven .card{margin:18px 0;padding:16px 18px;background:#FFFFFF;border:1px solid #E1E3E8}
+.inven .card h3{margin:0 0 10px;font-size:15px;font-weight:900}
+/* X */
+.xs{background:#FFFFFF;color:#0F1419}
+.xs .col{max-width:600px;margin:0 auto;min-height:100%;border-left:1px solid #EFF3F4;border-right:1px solid #EFF3F4}
+.xs .xban{aspect-ratio:3/1;background:linear-gradient(160deg,#E9D9B8,#C9B48E 55%,#8E9BB2)}
+.xs .xpro{position:relative;display:flow-root;padding:0 18px 14px}
+.xs .xav{width:min(26%,134px);aspect-ratio:1;margin-top:max(-13%,-67px);border-radius:50%;border:4px solid #FFFFFF;background:#8FA2C2}
+.xs .xfol{position:absolute;right:16px;top:14px;padding:9px 20px;border-radius:999px;border:1px solid #CFD9DE;background:#FFFFFF;color:#0F1419;font-size:15px;font-weight:700}
+.xs .xname{margin-top:12px;display:flex;align-items:center;gap:6px;font-size:22px;font-weight:900}
+.xs .xid{margin-top:2px;font-size:15px;color:#536471}
+.xs .xbio{margin:12px 0 0;font-size:15px;line-height:1.6}
+.xs .xstat{margin-top:12px;display:flex;gap:16px;font-size:14px;color:#536471}.xs .xstat b{color:#0F1419}
+.xs .xtabs{display:flex;border-bottom:1px solid #EFF3F4}.xs .xtabs span{flex:1;padding:14px 0;text-align:center;font-size:14px;font-weight:700;color:#536471}.xs .xtabs span.on{color:#0F1419;box-shadow:inset 0 -4px 0 #1D9BF0}
+.xs .xempty{padding:48px 32px;text-align:center}.xs .xempty b{display:block;font-size:22px;font-weight:900}.xs .xempty span{display:block;margin-top:8px;font-size:14px;color:#536471}
+</style>
+</head>
+<body>
+<div class="desk">
+<header class="menubar"><div class="left"><span class="star" aria-hidden="true">✦</span><b>인터넷</b><span>파일</span><span>보기</span><span>방문 기록</span></div><span>QUARTZ</span></header>
+<div class="stage">
+<section class="win" aria-label="인터넷">
+<div class="browser-bar">
+<div class="tabs-row"><div class="lights"><a class="d r" href="index.html#desk" aria-label="창 닫기"></a><span class="d y"></span><span class="d g"></span></div><button type="button" class="btab tabbtn on" id="tabName"></button><span class="plus" aria-hidden="true">＋</span></div>
+<div class="addr-row"><a class="nav" href="index.html#desk" aria-label="뒤로">‹ ›</a><div class="addr"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#8A8A95"/><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="#8A8A95" stroke-width="1.6"/></svg><span id="addr"></span></div></div>
+</div>
+<div class="win-body">
+
+<!-- 칼프갤러리 -->
+<div class="site kalp" data-panel="kalp" data-title="카론 프로게임단 갤러리" data-addr="gall.karon.net/board/kalp" hidden>
+<div class="wrap">
+<div class="gh"><b>카론 프로게임단 갤러리</b><span>칼프갤 · 마이너 갤러리</span></div>
+<div class="gtabs"><span class="on">전체글</span><span>개념글</span><span>공지</span></div>
+<table class="board">
+<thead><tr><th style="width:64px">번호</th><th>제목</th><th style="width:110px">글쓴이</th><th style="width:70px">작성일</th><th style="width:56px">조회</th></tr></thead>
+<tbody>
+<tr class="notice"><td>공지</td><td class="t"><span class="tagn">공지</span>칼프갤 이용 안내 (필독)</td><td>운영</td><td>20.01.02</td><td>-</td></tr>
+<tr><td>4128</td><td class="t">2020 시즌 다시 보는 중인데 이때 진짜 미쳤네<span class="cm">[12]</span></td><td>ㅇㅇ</td><td>11.28</td><td>342</td></tr>
+<tr><td>4127</td><td class="t">빛가람 생카 11.28 정보 정리<span class="cm">[8]</span></td><td>ㅇㅇ</td><td>11.27</td><td>511</td></tr>
+<tr><td>4126</td><td class="t">VEXA 근황 아는 사람?<span class="cm">[21]</span></td><td>ㅇㅇ</td><td>11.26</td><td>890</td></tr>
+<tr><td>4125</td><td class="t">1군 로스터 정리본 (2019~2022)</td><td>ㅇㅇ</td><td>11.25</td><td>276</td></tr>
+<tr><td>4124</td><td class="t">[내용 준비 중]</td><td>ㅇㅇ</td><td>11.24</td><td>-</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- 블루페어리 인벤 -->
+<div class="site inven" data-panel="inven" data-title="블루페어리 인벤" data-addr="bluefairy.inven.co.kr" hidden>
+<div class="ih"><div class="wrap"><b>BLUE FAIRY <i>인벤</i></b><nav><span>뉴스</span><span>공략</span><span>자유게시판</span><span>길드 모집</span></nav></div></div>
+<div class="wrap">
+<div class="card">
+<h3>자유게시판</h3>
+<table class="board">
+<thead><tr><th style="width:64px">번호</th><th>제목</th><th style="width:110px">글쓴이</th><th style="width:70px">날짜</th><th style="width:56px">추천</th></tr></thead>
+<tbody>
+<tr class="notice"><td>공지</td><td class="t"><span class="tagn">공지</span>겨울 업데이트 패치 노트 정리</td><td>인벤</td><td>12.16</td><td>-</td></tr>
+<tr><td>90312</td><td class="t">검귀 맞받기 0.01초 컷 이거 사람 맞음?<span class="cm">[34]</span></td><td>무음팬</td><td>12.17</td><td>58</td></tr>
+<tr><td>90311</td><td class="t">새벽에만 뜨는 호렌 랭커 누군지 아는 사람<span class="cm">[17]</span></td><td>올빼미</td><td>12.17</td><td>21</td></tr>
+<tr><td>90310</td><td class="t">길드 OBSIDIAN 레이드 컷 몇이에요?<span class="cm">[6]</span></td><td>쿼츠서버</td><td>12.16</td><td>4</td></tr>
+<tr><td>90309</td><td class="t">[내용 준비 중]</td><td>-</td><td>12.16</td><td>-</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- X -->
+<div class="site xs" data-panel="x" data-title="光 (@dearlight) / X" data-addr="x.com/dearlight" hidden>
+<div class="col">
+<div class="xban"></div>
+<div class="xpro"><div class="xav" aria-hidden="true"></div><button type="button" class="xfol">팔로우</button>
+<div class="xname">光<svg viewBox="0 0 22 22" width="20" height="20" aria-label="인증됨"><rect width="22" height="22" rx="4" fill="#1D9BF0"/><path d="M6 11.5l3.2 3.2L16.5 7.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 20 20" width="18" height="18" aria-label="비공개 계정"><rect x="3.5" y="8.5" width="13" height="10" rx="2.5" fill="#0F1419"/><path d="M6.5 8.5V6.5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="#0F1419" stroke-width="2.2"/></svg></div>
+<div class="xid">@dearlight</div>
+<p class="xbio"><span style="color:#1D9BF0">#KARON_WIN</span></p>
+<div class="xstat"><span><b>0</b> 팔로우 중</span><span><b>0</b> 팔로워</span></div></div>
+<div class="xtabs"><span class="on">게시물</span><span>답글</span><span>미디어</span></div>
+<div class="xempty"><b>아직 게시물이 없습니다</b><span>올라오면 여기에 표시됩니다.</span></div>
+</div>
+</div>
+
+</div>
+</section>
+</div>
+</div>
+<script src="desk.js"></script>
+<script src="mapwall.js?v=8"></script>
+<script>
+// web.html?s=kalp | inven | x — 방문 기록에서 고른 사이트를 띄웁니다.
+const key = new URLSearchParams(location.search).get('s') || 'kalp';
+const panel = document.querySelector(`[data-panel="${key}"]`) || document.querySelector('[data-panel]');
+panel.hidden = false;
+document.getElementById('tabName').textContent = panel.dataset.title;
+document.getElementById('addr').textContent = panel.dataset.addr;
+document.title = panel.dataset.title + ' · 석영.love';
+</script>
+</body>
+</html>
