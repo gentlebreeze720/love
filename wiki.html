@@ -89,6 +89,7 @@ body{margin:0}
 // 본문 안 [[문서|글자]] 는 파란 밑줄 링크, ~~글자~~ 는 회색 취소선
 const DOCS = {
   season: {
+    glitchTo: 'wiki.html?w=obsidian',
     title: '<span>KARON/</span>2020 시즌', name: 'KARON/2020 시즌', when: '2020-12-31 23:59:59',
     cat: ['KARON', '카론 프런티어 리그', '2020년 시즌'],
     info: [['팀', 'KARON'], ['시즌', '2020'], ['리그', '카론 프런티어 리그'], ['최종 성적', '준우승']], infoTitle: 'KARON 2020 시즌',
@@ -115,7 +116,7 @@ const DOCS = {
     title: '흑요석<span>/블루페어리</span>', name: '흑요석/블루페어리', when: 'NOW', cat: ['BLUE FAIRY', '길드', 'QUARTZ'],
     from: '#C에서 넘어옴',
     info: [['게임', 'BLUE FAIRY'], ['서버', 'QUARTZ'], ['랭크', '#2'], ['길드원', '10명']], infoTitle: 'OBSIDIAN · 흑요석',
-    body: [['개요', 'BLUE FAIRY 쿼츠 서버의 길드. 레이드 컷이 높기로 유명하다.'], ['주요 길드원', '[[vexa|벡사]] · 호렌\n무음 · 검귀\n내용 준비 중.']]
+    body: [['개요', 'BLUE FAIRY 쿼츠 서버의 길드. 레이드 컷이 높기로 유명하다.']]
   }
 };
 const key = new URLSearchParams(location.search).get('w') || 'season';
@@ -146,20 +147,20 @@ document.getElementById('doc').innerHTML = h;
 document.getElementById('tabName').textContent = D.name + ' - 위키';
 document.getElementById('addr').textContent = 'karon.wiki/w/' + D.name;
 document.title = D.name + ' - 위키';
-// (검열) 문서: 맨 아래까지 내려가면 글리치와 함께 다른 문서로 넘어감
+// 글리치와 함께 다른 문서로 넘어감: 검은 막대 링크를 누르거나, 문서 맨 아래에 닿으면 (2020 시즌 · (검열) 문서)
+let glDone = false;
+function glitchGo(url) {
+  if (glDone) return; glDone = true;
+  const ov = document.createElement('div'); ov.className = 'glov';
+  ov.innerHTML = '<i style="top:18%;height:7%"></i><i style="top:46%;height:4%"></i><i style="top:71%;height:9%"></i>';
+  document.body.appendChild(ov); document.querySelector('.wk').classList.add('glitching');
+  setTimeout(() => location.replace(url), 850);
+}
 if (D.glitchTo) {
+  document.querySelectorAll('a.wl').forEach(a => { if (a.querySelector('.cens')) a.addEventListener('click', e => { e.preventDefault(); glitchGo(D.glitchTo); }); });
   const end = document.createElement('div'); end.style.height = '1px'; document.getElementById('doc').appendChild(end);
-  let t = null, done = false;
-  new IntersectionObserver(([e]) => {
-    clearTimeout(t);
-    if (e.isIntersecting && !done) t = setTimeout(() => {
-      done = true;
-      const ov = document.createElement('div'); ov.className = 'glov';
-      ov.innerHTML = '<i style="top:18%;height:7%"></i><i style="top:46%;height:4%"></i><i style="top:71%;height:9%"></i>';
-      document.body.appendChild(ov); document.querySelector('.wk').classList.add('glitching');
-      setTimeout(() => location.replace(D.glitchTo), 850);
-    }, 1800);
-  }, { threshold: 1 }).observe(end);
+  let t = null;
+  new IntersectionObserver(([e]) => { clearTimeout(t); if (e.isIntersecting) t = setTimeout(() => glitchGo(D.glitchTo), 1800); }, { threshold: 1 }).observe(end);
 }
 </script>
 </body>
