@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KARON 위키 · 석영.love</title>
+<title>위키 · 석영.love</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="desk.css?v=8">
 <style>
 body{margin:0}
+.win-body{background:#F5F6F8}
 .wk .toc a{text-decoration:none}
 .wk{min-height:100%;background:#F5F6F8;color:#1F2328;font-family:'Noto Sans KR',sans-serif}
 .wk header{background:#2B3440;color:#FFFFFF}
@@ -29,6 +30,13 @@ body{margin:0}
 .wk .info th{width:90px;background:#F1F3F5}
 .wk .info .hd{background:#2B3440;color:#FFFFFF;font-size:15px;text-align:center}
 .wk .info .img{height:120px;text-align:center;color:#8A8F98}
+.wk .pinfo{float:right;width:340px;max-width:100%;margin:0 0 20px 24px;border-collapse:collapse;font-size:14px;border:2px solid #2B3440}
+.wk .pinfo .hd{padding:12px 10px;background:#2B3440;color:#FFFFFF;text-align:center}
+.wk .pinfo .hd small{display:block;font-size:12px;font-weight:500;opacity:.75}
+.wk .pinfo .hd b{display:block;margin-top:2px;font-size:18px}
+.wk .pinfo .img{height:200px;text-align:center;color:#8A8F98;background:#FFFFFF;border-bottom:1px solid #DDE1E6}
+.wk .pinfo th{width:96px;padding:12px 10px;background:#2B3440;color:#FFFFFF;font-weight:700;text-align:center;border-bottom:1px solid #46505E}
+.wk .pinfo td{padding:12px 12px;border-bottom:1px solid #DDE1E6;background:#FFFFFF}
 .wk .toc{display:inline-block;padding:12px 18px 14px;border:1px solid #DDE1E6;border-radius:4px;font-size:13px;line-height:2}
 .wk .toc b{font-size:14px}.wk .toc a,.wk h2 .n,.wk h3 .n{color:#2F6FD0}
 .wk h2{overflow:hidden;margin:28px 0 0;padding-bottom:6px;border-bottom:1px solid #DDE1E6;font-size:22px}
@@ -38,6 +46,9 @@ body{margin:0}
 .wk a.wl{color:#2F6FD0;text-decoration:underline;text-underline-offset:3px}
 .wk a.wl:hover{color:#1B4FA0}
 .wk del{color:#9AA0A8}
+.wk .cens{display:inline-block;width:3.2em;height:1.05em;margin:0 2px;background:#111111;vertical-align:-.15em}
+.wk a.wl .cens{text-decoration:none}
+.wk a.wl:has(.cens){text-decoration:none}
 .wk .lock{margin-top:24px;padding:28px;border:1px solid #DDE1E6;border-radius:6px;background:#F7F8FA;text-align:center;color:#4A5058;line-height:1.8}
 .wk .lock b{display:block;font-size:17px;color:#1F2328}
 </style>
@@ -47,11 +58,11 @@ body{margin:0}
 <div class="desk" data-theme="char">
 <header class="menubar"><div class="left"><span class="star" aria-hidden="true">✦</span><b>인터넷</b></div><span>QUARTZ</span></header>
 <div class="stage">
-<section class="win" aria-label="KARON 위키">
+<section class="win" aria-label="위키">
 <div class="browser-bar"><div class="tabs-row"><span class="btab" id="tabName"></span></div><div class="addr-row"><div class="addr"><span id="addr"></span></div></div></div>
 <div class="win-body">
 <div class="wk">
-<header><div class="in"><span class="logo">KARON<span> WIKI</span></span><span class="m">최근 변경</span><span class="m">최근 토론</span><span class="m">특수 기능</span><div class="sch">여기에서 검색</div></div></header>
+<header><div class="in"><span class="logo">위키</span><span class="m">최근 변경</span><span class="m">최근 토론</span><span class="m">특수 기능</span><div class="sch">여기에서 검색</div></div></header>
 <article id="doc"></article>
 </div>
 </div>
@@ -68,21 +79,21 @@ const DOCS = {
     info: [['팀', 'KARON'], ['시즌', '2020'], ['리그', '카론 프런티어 리그'], ['최종 성적', '준우승']], infoTitle: 'KARON 2020 시즌',
     body: [
       ['개요', '[[team|KARON]]의 2020 시즌에 대해 서술한 문서.'],
-      ['프리 시즌', '11월 16일, [[vexa|벡사]]의 잔류 소식이 들려온다.\n팀원 중 두 명의 변경이 있었으나 작년 시즌의 중심이 된 패스파인더 [[censored|■■■]]와 [[vexa|벡사]]의 잔류로 꽤 강력한 로스터가 탄생했다. 감독과 코치의 로스터의 변동은 없으며, 작년 [[censored|■■■]]의 콜업으로 폭발적인 화력과 고점을 보여준만큼 우승을 노려볼만하다는 여론이 대다수.'],
+      ['프리 시즌', '11월 16일, [[vexa|벡사]]의 잔류 소식이 들려온다.\n팀원 중 두 명의 변경이 있었으나 작년 시즌의 중심이 된 패스파인더 [[censored|#C]]와 [[vexa|벡사]]의 잔류로 꽤 강력한 로스터가 탄생했다. 감독과 코치의 로스터의 변동은 없으며, 작년 [[censored|#C]]의 콜업으로 폭발적인 화력과 고점을 보여준만큼 우승을 노려볼만하다는 여론이 대다수.'],
       ['시즌 기록', '', [
-        ['정규 리그', '[[censored|■■■]]의 압도적인 설계력과 동선, 모든 변수를 염두에 둔 콜과 그걸 귀신같이 받아먹는 [[vexa|벡사]]의 연계로 정규 시즌을 상위권으로 마무리했다.'],
+        ['정규 리그', '[[censored|#C]]의 압도적인 설계력과 동선, 모든 변수를 염두에 둔 콜과 그걸 귀신같이 받아먹는 [[vexa|벡사]]의 연계로 정규 시즌을 상위권으로 마무리했다.'],
         ['플레이오프', '정규 시즌에 보여준 폼을 유지하며 결승전까지 올랐으나, 마지막 세트에서 콜이 엉켜 맵이 통째로 날아갔다. 그대로 팀이 쓸려나갔고 준우승에서 마무리.']]],
-      ['여담', '플레이오프 이후 팀 분위기는 초상집에 가까웠다고 한다. ~~한 사람에게 마녀사냥을 하는 등 과도한 비난이 몰렸으니 그랬을만도…~~\n준우승임에도 불구하고 카론의 전성기라고 불릴 법한 마지막 시즌. 2020 시즌 이후로 4년간 팀에 몸담았던 [[vexa|벡사]]는 이적했고, [[censored|■■■]]는 은퇴 공지도 없이 조용히 계약이 만료됐다.']
+      ['여담', '플레이오프 이후 팀 분위기는 초상집에 가까웠다고 한다. ~~한 사람에게 마녀사냥을 하는 등 과도한 비난이 몰렸으니 그랬을만도…~~\n준우승임에도 불구하고 카론의 전성기라고 불릴 법한 마지막 시즌. 2020 시즌 이후로 4년간 팀에 몸담았던 [[vexa|벡사]]는 이적했고, [[censored|#C]]는 은퇴 공지도 없이 조용히 계약이 만료됐다.']
     ]
   },
   vexa: {
     title: '벡사', name: '벡사', when: '2020-12-31 23:59:59', cat: ['KARON', '프로게이머'],
-    info: [['소속', 'KARON'], ['활동', '2017 – 2020']], infoTitle: '벡사',
+    person: { sub: '前 카론프런티어 프로게이머', name: '벡사', rows: [['출생', ''], ['국적', ''], ['신체', ''], ['가족', ''], ['학력', ''], ['병역', ''], ['MBTI', ''], ['포지션', '']] },
     body: [['개요', '내용 준비 중.']]
   },
   censored: {
     title: '(검열)', name: '(검열)', when: '2022-12-31 23:59:59', cat: ['KARON', '프로게이머'],
-    info: [['이름', '■■■'], ['소속', 'KARON'], ['포지션', '패스파인더'], ['활동', '2019 – 2022']], infoTitle: '■■■',
+    person: { sub: '前 카론프런티어 프로게이머', name: '류빛가람', rows: [['출생', ''], ['국적', ''], ['신체', ''], ['가족', ''], ['학력', ''], ['병역', ''], ['MBTI', ''], ['포지션', '']] },
     body: [['개요', '내용 준비 중.']]
   }
 };
@@ -91,7 +102,7 @@ const D = DOCS[key] || DOCS.season;
 const LINK = { vexa: 'wiki.html?w=vexa', censored: 'wiki.html?w=censored', team: 'roster.html' };
 const fmt = s => s.split('\n').map(l => '<p>' + l
   .replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m, k, t) => `<a class="wl" href="${LINK[k] || '#'}">${t}</a>`)
-  .replace(/~~(.+?)~~/g, '<del>$1</del>') + '</p>').join('');
+  .replace(/~~(.+?)~~/g, '<del>$1</del>').replace(/#C/g, '<span class="cens" aria-label="검열됨"></span>') + '</p>').join('');
 let h = `<div class="th"><h1>${D.title}</h1><div class="acts"><span>편집</span><span>토론</span><span>역사</span></div></div>
 <div class="when">최근 수정 시각: ${D.when}</div>`;
 if (D.cat.length) h += `<div class="cat">분류: ${D.cat.map(c => `<a>${c}</a>`).join(' | ')}</div>`;
@@ -99,6 +110,7 @@ if (D.lock) {
   h += '<div class="lock"><b>이 문서는 열람할 수 없습니다.</b>권리자의 요청에 따라 문서의 열람이 제한되었습니다.</div>';
 } else {
   h += '<div class="doc">';
+  if (D.person) h += `<table class="pinfo"><tr><td colspan="2" class="hd"><small>${D.person.sub}</small><b>${D.person.name}</b></td></tr><tr><td colspan="2" class="img">이미지</td></tr>${D.person.rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
   if (D.info) h += `<table class="info"><tr><th colspan="2" class="hd">${D.infoTitle}</th></tr><tr><td colspan="2" class="img">이미지</td></tr>${D.info.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
   h += `<div class="toc"><b>목차</b><br>${D.body.map((s, i) => `<a href="#s${i + 1}">${i + 1}.</a> ${s[0]}` + (s[2] ? s[2].map((t, j) => `<br>&nbsp;&nbsp;<a href="#s${i + 1}-${j + 1}">${i + 1}.${j + 1}.</a> ${t[0]}`).join('') : '')).join('<br>')}</div>`;
   D.body.forEach((s, i) => {
