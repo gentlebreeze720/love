@@ -23,7 +23,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .dk{padding:0;border:none;background:transparent;display:block}
 .pop{position:absolute;z-index:3;left:0;top:0;width:min(var(--w,clamp(360px,52vw,900px)),calc(100% - 120px));border-radius:12px;background:#FFFFFF;border:1px solid #D6D6DD;box-shadow:0 30px 70px rgba(28,28,34,.25);overflow:hidden;display:none}
 #web.on{display:flex;flex-direction:column}
-.pop.on:not(#web){display:block}
+.pop.on:not(#web):not(.rs){display:block}
 .pop.on{animation:pop .35s cubic-bezier(.2,.9,.3,1.1) both}
 .pop .win-bar .x,.pop .tabs-row .x{padding:0;border:none}
 .pop.front{z-index:5}
@@ -74,6 +74,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pop .win-bar .x,.pop .tabs-row .x{width:32px;height:32px;margin-left:-6px;border-radius:8px;background:transparent;display:flex;align-items:center;justify-content:center}
 .pop .win-bar .x::before,.pop .tabs-row .x::before{content:"";width:11px;height:11px;border-left:2.4px solid #1C1C22;border-bottom:2.4px solid #1C1C22;transform:rotate(45deg);margin-left:4px}
 .favs{grid-template-columns:repeat(2,minmax(90px,140px))}
+#notes aside{width:96px!important;padding:10px 6px!important}
+#notes .mtab span{display:none}
 }
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important}}
