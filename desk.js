@@ -50,3 +50,14 @@
     if (win.offsetLeft + 120 > stage.clientWidth || win.offsetTop + 40 > stage.clientHeight) center();
   });
 })();
+
+// 브라우저 창의 뒤로 · 앞으로 · 새로고침
+(function () {
+  const nav = window.navigation;
+  document.querySelectorAll('[data-nav]').forEach(b => {
+    const k = b.dataset.nav;
+    if (k === 'back' && nav && 'canGoBack' in nav) b.disabled = !nav.canGoBack;
+    if (k === 'fwd') b.disabled = !(nav && nav.canGoForward);
+    b.addEventListener('click', () => { if (k === 'back') history.back(); else if (k === 'fwd') history.forward(); else location.reload(); });
+  });
+})();

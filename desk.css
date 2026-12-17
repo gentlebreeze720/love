@@ -34,7 +34,10 @@
 .btab{padding:7px 16px;border-radius:8px 8px 0 0;background:#FFFFFF;border:1px solid #E4E4E8;border-bottom:none;font-size:12px;font-weight:700;color:#1C1C22}
 .tabs-row .plus{align-self:center;font-size:14px;color:#8A8A95}
 .addr-row{padding:8px 14px;display:flex;align-items:center;gap:12px;background:#FFFFFF;border-top:1px solid #E4E4E8}
-.addr-row .nav{color:#A0A0AA;font-size:15px}
+.addr-row .nav{display:flex;gap:2px;flex:none}
+.addr-row .nav button{width:28px;height:28px;padding:0;border:none;border-radius:6px;background:transparent;color:#3A3F4A;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.addr-row .nav button:hover:not(:disabled){background:rgba(28,28,34,.07)}
+.addr-row .nav button:disabled{color:#B4B7BF;cursor:default}
 .addr{flex:1;height:30px;padding:0 14px;border-radius:8px;background:#F2F2F5;display:flex;align-items:center;gap:8px;font-size:12px;color:#4A4A55}
 .win.max{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0;resize:none}
 .win-bar,.tabs-row{cursor:grab;user-select:none;-webkit-user-select:none}

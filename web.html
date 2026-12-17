@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="desk.css?v=6">
+<link rel="stylesheet" href="desk.css?v=7">
 <style>
 .tabbtn{font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-right:-8px}
 .tabbtn:not(.on){background:transparent;border-color:transparent;color:#8A8A95}
@@ -33,15 +33,21 @@
 .kalp .gtabs{display:flex;gap:4px;margin:14px 0 10px}
 .kalp .gtabs span{padding:6px 12px;border:1px solid #D9DCE3;font-size:12px;font-weight:700;color:#4A4A55}
 .kalp .gtabs span.on{background:#3B4890;border-color:#3B4890;color:#FFFFFF}
-/* 블루페어리 인벤 */
-.inven{--c:#D23B3B;background:#F2F3F5}
-.inven .ih{background:#1E2026;color:#FFFFFF}
-.inven .ih .wrap{display:flex;align-items:center;gap:18px;height:54px}
-.inven .ih b{font-size:20px;font-weight:900;letter-spacing:-.02em}
-.inven .ih b i{font-style:normal;color:#D23B3B}
-.inven .ih nav{display:flex;gap:16px;font-size:13px;color:#C9CBD2}
-.inven .card{margin:18px 0;padding:16px 18px;background:#FFFFFF;border:1px solid #E1E3E8}
-.inven .card h3{margin:0 0 10px;font-size:15px;font-weight:900}
+/* 블루페어리 커뮤니티 */
+.comm{background:#EDEFF5;color:#16205A}
+.comm .ch{background:#16205A;color:#FFFFFF}
+.comm .ch .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.comm .ch b{font-size:18px;font-weight:900;letter-spacing:.02em}
+.comm .ch b i{font-style:normal;color:#7FA2FF}
+.comm .ch nav{display:flex;gap:18px;font-size:13px;color:#AEB8DA}.comm .ch nav .on{color:#FFFFFF;font-weight:700}
+.cboard{width:100%;margin:22px 0 40px;border-collapse:collapse;font-size:14px}
+.cboard th{padding:12px 8px;border-bottom:2px solid #16205A;text-align:left;font-size:12px;font-weight:500;color:#5A6690}
+.cboard td{padding:14px 8px;border-bottom:1px solid #D5DAE6;color:#3A4A6E;vertical-align:middle}
+.cboard td.no{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#5A6690}
+.cboard td.cat{white-space:nowrap;font-size:13px}.cboard td.cat i{display:inline-block;width:8px;height:8px;margin-right:9px;transform:rotate(45deg);vertical-align:1px}
+.cboard td.t{font-weight:700;color:#16205A;line-height:1.5}
+.cboard tr:hover td{background:#E3E7F1}
+.cc{display:inline-flex;align-items:center;gap:3px;margin-left:8px;color:#2F45D0;font-size:12px;font-weight:500;vertical-align:1px}
 /* X */
 .xs{background:#FFFFFF;color:#0F1419}
 .xs .col{max-width:600px;margin:0 auto;min-height:100%;border-left:1px solid #EFF3F4;border-right:1px solid #EFF3F4}
@@ -74,7 +80,7 @@
 <section class="win" aria-label="인터넷">
 <div class="browser-bar">
 <div class="tabs-row"><div class="lights"><a class="d r" href="index.html#desk" aria-label="창 닫기"></a><span class="d y"></span><span class="d g"></span></div><button type="button" class="btab tabbtn on" id="tabName"></button><span class="plus" aria-hidden="true">＋</span></div>
-<div class="addr-row"><a class="nav" href="index.html#desk" aria-label="뒤로">‹ ›</a><div class="addr"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#8A8A95"/><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="#8A8A95" stroke-width="1.6"/></svg><span id="addr"></span></div></div>
+<div class="addr-row"><span class="nav"><button type="button" data-nav="back" aria-label="뒤로"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-nav="fwd" aria-label="앞으로"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-nav="reload" aria-label="새로고침"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.6-3.9M15.5 4v3.5H12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span><div class="addr"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#8A8A95"/><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="#8A8A95" stroke-width="1.6"/></svg><span id="addr"></span></div></div>
 </div>
 <div class="win-body">
 
@@ -86,34 +92,30 @@
 <table class="board">
 <thead><tr><th style="width:64px">번호</th><th>제목</th><th style="width:110px">글쓴이</th><th style="width:70px">작성일</th><th style="width:56px">조회</th></tr></thead>
 <tbody>
-<tr class="notice"><td>공지</td><td class="t"><span class="tagn">공지</span>칼프갤 이용 안내 (필독)</td><td>운영</td><td>20.01.02</td><td>-</td></tr>
-<tr><td>4128</td><td class="t">2020 시즌 다시 보는 중인데 이때 진짜 미쳤네<span class="cm">[12]</span></td><td>ㅇㅇ</td><td>11.28</td><td>342</td></tr>
-<tr><td>4127</td><td class="t">빛가람 생카 11.28 정보 정리<span class="cm">[8]</span></td><td>ㅇㅇ</td><td>11.27</td><td>511</td></tr>
-<tr><td>4126</td><td class="t">VEXA 근황 아는 사람?<span class="cm">[21]</span></td><td>ㅇㅇ</td><td>11.26</td><td>890</td></tr>
-<tr><td>4125</td><td class="t">1군 로스터 정리본 (2019~2022)</td><td>ㅇㅇ</td><td>11.25</td><td>276</td></tr>
-<tr><td>4124</td><td class="t">[내용 준비 중]</td><td>ㅇㅇ</td><td>11.24</td><td>-</td></tr>
+<tr><td colspan="5" style="padding:60px 0;color:#8A8A95">등록된 게시글이 없습니다.</td></tr>
 </tbody>
 </table>
 </div>
 </div>
 
-<!-- 블루페어리 인벤 -->
-<div class="site inven" data-panel="inven" data-title="블루페어리 인벤" data-addr="bluefairy.inven.co.kr" hidden>
-<div class="ih"><div class="wrap"><b>BLUE FAIRY <i>인벤</i></b><nav><span>뉴스</span><span>공략</span><span>자유게시판</span><span>길드 모집</span></nav></div></div>
+<!-- 블루페어리 커뮤니티 -->
+<div class="site comm" data-panel="comm" data-title="블루페어리 커뮤니티" data-addr="community.bluefairy.gg/board/free" hidden>
+<div class="ch"><div class="wrap"><b>BLUE FAIRY <i>COMMUNITY</i></b><nav><span>공지</span><span class="on">자유게시판</span><span>공략</span><span>파티 · 길드 모집</span></nav></div></div>
 <div class="wrap">
-<div class="card">
-<h3>자유게시판</h3>
-<table class="board">
-<thead><tr><th style="width:64px">번호</th><th>제목</th><th style="width:110px">글쓴이</th><th style="width:70px">날짜</th><th style="width:56px">추천</th></tr></thead>
+<table class="cboard">
+<thead><tr><th style="width:80px">NO</th><th style="width:130px">분류</th><th>제목</th><th style="width:150px">작성자</th><th style="width:110px">작성일</th></tr></thead>
 <tbody>
-<tr class="notice"><td>공지</td><td class="t"><span class="tagn">공지</span>겨울 업데이트 패치 노트 정리</td><td>인벤</td><td>12.16</td><td>-</td></tr>
-<tr><td>90312</td><td class="t">검귀 맞받기 0.01초 컷 이거 사람 맞음?<span class="cm">[34]</span></td><td>무음팬</td><td>12.17</td><td>58</td></tr>
-<tr><td>90311</td><td class="t">새벽에만 뜨는 호렌 랭커 누군지 아는 사람<span class="cm">[17]</span></td><td>올빼미</td><td>12.17</td><td>21</td></tr>
-<tr><td>90310</td><td class="t">길드 OBSIDIAN 레이드 컷 몇이에요?<span class="cm">[6]</span></td><td>쿼츠서버</td><td>12.16</td><td>4</td></tr>
-<tr><td>90309</td><td class="t">[내용 준비 중]</td><td>-</td><td>12.16</td><td>-</td></tr>
+<tr><td class="no">1110</td><td class="cat"><i style="background:#2F45D0"></i>잡담</td><td class="t">킨텍스 별빛축제 티켓팅 빡셀려나<span class="cc"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H7l-3 2.5V11H3a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>8</span></td><td>고구마맛탕</td><td class="no">2026.11.30</td></tr>
+<tr><td class="no">1109</td><td class="cat"><i style="background:#4A5068"></i>해명</td><td class="t">어제 베스페라 주간 의뢰 잠수 박제글 본인입니다<span class="cc"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H7l-3 2.5V11H3a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>7</span></td><td>밤새는올빼미</td><td class="no">2026.11.30</td></tr>
+<tr><td class="no">1108</td><td class="cat"><i style="background:#3B87C4"></i>질문</td><td class="t">나중에 부서진 심장부 솔플 가능하려나?<span class="cc"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H7l-3 2.5V11H3a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>6</span></td><td>아기월창</td><td class="no">2026.11.30</td></tr>
+<tr><td class="no">1107</td><td class="cat"><i style="background:#3A9A6E"></i>파티 모집</td><td class="t">[구인] 오늘 밤 9시 270대 주간 의뢰 팟 (3/4)<span class="cc"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H7l-3 2.5V11H3a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>2</span></td><td>은빛화살</td><td class="no">2026.11.30</td></tr>
+<tr><td class="no">1106</td><td class="cat"><i style="background:#2F45D0"></i>잡담</td><td class="t">님들 3대3 투기장 쇼다운 어디가 우승할거같음?<span class="cc"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H7l-3 2.5V11H3a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>12</span></td><td>투기장망령</td><td class="no">2026.11.29</td></tr>
+<tr><td class="no">1105</td><td class="cat"><i style="background:#D9643A"></i>레이드</td><td class="t">부서진 심장부 필드보스 '균열의 파수꾼 아르케온' 공개된 패턴 정보 및 생존 대비<span class="cc"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H7l-3 2.5V11H3a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>6</span></td><td>심연관측병</td><td class="no">2026.11.29</td></tr>
+<tr><td class="no">1104</td><td class="cat"><i style="background:#D9643A"></i>박제</td><td class="t">베스페라 주간 의뢰 팟 잠수 날먹 '밤새는올빼미' 박제합니다<span class="cc"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H7l-3 2.5V11H3a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>5</span></td><td>칼바람</td><td class="no">2026.11.29</td></tr>
+<tr><td class="no">1103</td><td class="cat"><i style="background:#2F45D0"></i>잡담</td><td class="t">아 강화 17강 트라이 5연속 터졌네 ㅅㅂ<span class="cc"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H7l-3 2.5V11H3a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>6</span></td><td>강화석도둑</td><td class="no">2026.11.29</td></tr>
+<tr><td class="no">1102</td><td class="cat"><i style="background:#7A4FD9"></i>길드 모집</td><td class="t">[친목/레이드] '밤하늘의별' 길드에서 함께하실 모험가님 모집합니다!<span class="cc"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H7l-3 2.5V11H3a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>2</span></td><td>별빛수호자</td><td class="no">2026.11.29</td></tr>
 </tbody>
 </table>
-</div>
 </div>
 </div>
 
@@ -127,7 +129,7 @@
 <p class="xbio"><span style="color:#1D9BF0">#KARON_WIN</span></p>
 <div class="xstat"><span><b>112</b> 팔로우 중</span><span><b>1,128</b> 팔로워</span></div></div>
 <div class="xtabs"><span class="on">게시물</span><span>답글</span><span>미디어</span></div>
-<article class="tw"><div class="pin"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 1h6l-1 5 3 3H3l3-3z M8 9v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>고정됨</div><div class="twb"><div class="tav" aria-hidden="true"></div><div class="twc"><div class="twh"><b>光</b><svg viewBox="0 0 22 22" width="16" height="16" aria-label="인증됨"><rect width="22" height="22" rx="4" fill="#1D9BF0"/><path d="M6 11.5l3.2 3.2L16.5 7.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>@dearlight · 11.01</span></div><p>2021.11.28 빛가람 생일카페 🎂<br>입장 티켓 · 컵홀더 · 스티커 + 선착순 인형 키링<br><span class="hs">#빛가람의_1128</span> <span class="hs">#GARAM_DAY</span></p><img class="twimg" src="assets/poster-1128.jpg" alt="생일카페 포스터"><div class="twa"><span>💬 28</span><span>🔁 1,128</span><span>♡ 3,402</span></div></div></div></article><article class="tw"><div class="twb"><div class="tav" aria-hidden="true"></div><div class="twc"><div class="twh"><b>光</b><svg viewBox="0 0 22 22" width="16" height="16" aria-label="인증됨"><rect width="22" height="22" rx="4" fill="#1D9BF0"/><path d="M6 11.5l3.2 3.2L16.5 7.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>@dearlight · 11.20</span></div><p>선착순 특전 인형 키링 샘플 도착했어요. 생각보다 더 귀엽습니다…!</p><div class="twa"><span>💬 6</span><span>🔁 41</span><span>♡ 230</span></div></div></div></article><article class="tw"><div class="twb"><div class="tav" aria-hidden="true"></div><div class="twc"><div class="twh"><b>光</b><svg viewBox="0 0 22 22" width="16" height="16" aria-label="인증됨"><rect width="22" height="22" rx="4" fill="#1D9BF0"/><path d="M6 11.5l3.2 3.2L16.5 7.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>@dearlight · 11.12</span></div><p><span class="hs">#KARON_WIN</span></p><div class="twa"><span>💬 2</span><span>🔁 88</span><span>♡ 512</span></div></div></div></article><article class="tw"><div class="twb"><div class="tav" aria-hidden="true"></div><div class="twc"><div class="twh"><b>光</b><svg viewBox="0 0 22 22" width="16" height="16" aria-label="인증됨"><rect width="22" height="22" rx="4" fill="#1D9BF0"/><path d="M6 11.5l3.2 3.2L16.5 7.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>@dearlight · 11.05</span></div><p>[내용 준비 중]</p><div class="twa"><span>💬 0</span><span>🔁 0</span><span>♡ 0</span></div></div></div></article>
+<article class="tw"><div class="pin"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 1h6l-1 5 3 3H3l3-3z M8 9v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>고정됨</div><div class="twb"><div class="tav" aria-hidden="true"></div><div class="twc"><div class="twh"><b>光</b><svg viewBox="0 0 22 22" width="16" height="16" aria-label="인증됨"><rect width="22" height="22" rx="4" fill="#1D9BF0"/><path d="M6 11.5l3.2 3.2L16.5 7.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>@dearlight · 11.01</span></div><img class="twimg" src="assets/poster-1128.jpg" alt="생일카페 포스터"><div class="twa"><span>💬 28</span><span>🔁 1,128</span><span>♡ 3,402</span></div></div></div></article>
 </div>
 </div>
 
@@ -135,7 +137,7 @@
 </section>
 </div>
 </div>
-<script src="desk.js"></script>
+<script src="desk.js?v=2"></script>
 <script src="mapwall.js?v=8"></script>
 <script>
 // web.html?s=kalp | inven | x — 방문 기록에서 고른 사이트를 띄웁니다.
