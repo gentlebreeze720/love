@@ -51,6 +51,14 @@ body{margin:0}
 .wk a.wl:has(.cens){text-decoration:none}
 .wk .lock{margin-top:24px;padding:28px;border:1px solid #DDE1E6;border-radius:6px;background:#F7F8FA;text-align:center;color:#4A5058;line-height:1.8}
 .wk .lock b{display:block;font-size:17px;color:#1F2328}
+.wk .from{margin-top:10px;padding:8px 12px;border-left:4px solid #2F6FD0;background:#EEF3FC;font-size:12px}
+.wk.glitching{animation:wkGl .85s steps(1) both}
+.wk.glitching p,.wk.glitching h1,.wk.glitching h2,.wk.glitching td,.wk.glitching th{text-shadow:2px 0 rgba(255,59,107,.85),-2px 0 rgba(59,224,255,.85)}
+.glov{position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,59,107,.12) 0 2px,rgba(59,224,255,.1) 2px 4px,transparent 4px 9px);animation:glFl .85s steps(2) both}
+.glov i{position:absolute;left:0;right:0;background:rgba(255,255,255,.6);border-top:1px solid rgba(255,59,107,.7);border-bottom:1px solid rgba(59,224,255,.7);animation:glSl .85s steps(3) both}
+@keyframes wkGl{0%{transform:none}15%{transform:translateX(-8px) skewX(4deg)}30%{transform:translateX(10px)}45%{transform:translateX(-4px);filter:hue-rotate(90deg)}60%{transform:translateX(6px) skewX(-6deg)}75%{filter:invert(1)}90%{opacity:.3}100%{opacity:0}}
+@keyframes glFl{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes glSl{0%{transform:translateX(-20px)}50%{transform:translateX(26px)}100%{transform:translateX(-10px)}}
 @media (max-width:760px){
 .wk article{width:calc(100% - 24px);margin:12px auto 32px;padding:20px 16px 28px}
 .wk header .in{padding:10px 12px;gap:12px}.wk .sch{display:none}
@@ -101,7 +109,13 @@ const DOCS = {
   censored: {
     title: '<span class="cens" style="width:4em;height:.9em" aria-label="검열됨"></span>', name: '█████', when: '2022-12-31 23:59:59', cat: ['KARON', '프로게이머'],
     person: { sub: '前 카론프런티어 프로게이머', name: '<span style="display:inline-block;width:4.2em;height:.95em;background:#FFFFFF;vertical-align:-.1em" aria-label="검열됨"></span>', rows: [['이름', '류빛가람'], ['출생', ''], ['국적', ''], ['신체', ''], ['가족', ''], ['학력', ''], ['병역', ''], ['MBTI', ''], ['포지션', '']] },
-    body: [['개요', '내용 준비 중.']]
+    body: [['개요', '내용 준비 중.']], glitchTo: 'wiki.html?w=obsidian'
+  },
+  obsidian: {
+    title: '흑요석<span>/블루페어리</span>', name: '흑요석/블루페어리', when: 'NOW', cat: ['BLUE FAIRY', '길드', 'QUARTZ'],
+    from: '#C에서 넘어옴',
+    info: [['게임', 'BLUE FAIRY'], ['서버', 'QUARTZ'], ['랭크', '#2'], ['길드원', '10명']], infoTitle: 'OBSIDIAN · 흑요석',
+    body: [['개요', 'BLUE FAIRY 쿼츠 서버의 길드. 레이드 컷이 높기로 유명하다.'], ['주요 길드원', '[[vexa|벡사]] · 호렌\n무음 · 검귀\n내용 준비 중.']]
   }
 };
 const key = new URLSearchParams(location.search).get('w') || 'season';
@@ -110,8 +124,10 @@ const LINK = { vexa: 'wiki.html?w=vexa', censored: 'wiki.html?w=censored', team:
 const fmt = s => s.split('\n').map(l => '<p>' + l
   .replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m, k, t) => `<a class="wl" href="${LINK[k] || '#'}">${t}</a>`)
   .replace(/~~(.+?)~~/g, '<del>$1</del>').replace(/#C/g, '<span class="cens" aria-label="검열됨"></span>') + '</p>').join('');
+if (D.when === 'NOW') { const n = new Date(), z = v => String(v).padStart(2, '0'); D.when = `${n.getFullYear()}-${z(n.getMonth() + 1)}-${z(n.getDate())} ${z(n.getHours())}:${z(n.getMinutes())}:${z(n.getSeconds())}`; }
 let h = `<div class="th"><h1>${D.title}</h1><div class="acts"><span>편집</span><span>토론</span><span>역사</span></div></div>
 <div class="when">최근 수정 시각: ${D.when}</div>`;
+if (D.from) h += `<div class="from">${fmt(D.from).replace(/<\/?p>/g, '')}</div>`;
 if (D.cat.length) h += `<div class="cat">분류: ${D.cat.map(c => `<a>${c}</a>`).join(' | ')}</div>`;
 if (D.lock) {
   h += '<div class="lock"><b>이 문서는 열람할 수 없습니다.</b>권리자의 요청에 따라 문서의 열람이 제한되었습니다.</div>';
@@ -130,6 +146,21 @@ document.getElementById('doc').innerHTML = h;
 document.getElementById('tabName').textContent = D.name + ' - 위키';
 document.getElementById('addr').textContent = 'karon.wiki/w/' + D.name;
 document.title = D.name + ' - 위키';
+// (검열) 문서: 맨 아래까지 내려가면 글리치와 함께 다른 문서로 넘어감
+if (D.glitchTo) {
+  const end = document.createElement('div'); end.style.height = '1px'; document.getElementById('doc').appendChild(end);
+  let t = null, done = false;
+  new IntersectionObserver(([e]) => {
+    clearTimeout(t);
+    if (e.isIntersecting && !done) t = setTimeout(() => {
+      done = true;
+      const ov = document.createElement('div'); ov.className = 'glov';
+      ov.innerHTML = '<i style="top:18%;height:7%"></i><i style="top:46%;height:4%"></i><i style="top:71%;height:9%"></i>';
+      document.body.appendChild(ov); document.querySelector('.wk').classList.add('glitching');
+      setTimeout(() => location.replace(D.glitchTo), 850);
+    }, 1800);
+  }, { threshold: 1 }).observe(end);
+}
 </script>
 </body>
 </html>
