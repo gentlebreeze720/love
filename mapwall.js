@@ -10,7 +10,7 @@
   svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
   // 휴대폰에서는 맵을 위쪽에 모아 점 4개가 다 보이게
   const mq = window.matchMedia('(max-width:760px)');
-  const fitView = () => svg.setAttribute('viewBox', mq.matches ? '-520 -400 1040 860' : '-700 -470 1400 900');
+  const fitView = () => { svg.setAttribute('viewBox', mq.matches ? '-440 -300 880 640' : '-700 -470 1400 900'); svg.setAttribute('preserveAspectRatio', mq.matches ? 'xMidYMid meet' : 'xMidYMid slice'); };
   fitView(); if (mq.addEventListener) mq.addEventListener('change', fitView);
   svg.setAttribute('aria-hidden', 'true'); svg.classList.add('mapwall');
   // 라이트 / 다크 테마: 다크 색을 라이트 색으로 바꿔 그림
