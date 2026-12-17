@@ -357,10 +357,11 @@ const BANNERS = [
   { img: 'assets/banners/orbital.jpg', link: 'https://owoooo1024.tistory.com/', name: 'orbital' },
   { img: 'assets/banners/minos.jpg', link: 'https://owoooo1024.tistory.com/', name: 'minos' },
   { img: 'assets/banners/love.jpg', link: 'https://whenloveblooms.tistory.com', name: 'love' },
-  { img: 'assets/banners/v.jpg', link: 'https://pandemonium.tistory.com/', name: 'v' }
+  { img: 'assets/banners/v.jpg', link: 'https://pandemonium.tistory.com/', name: 'v' },
+  { img: 'https://club.purewith.me/banner/hongyejun.webp', link: 'https://eden.zip', name: 'DEAD CENTER', title: 'DEAD CENTER — 내 현실은 여기야. 네 옆엔 나고, 내 앞엔 너야.' }
 ];
 { const g = document.getElementById('bgrid'); for (let i = 0; i < Math.max(6, BANNERS.length); i++) { const b = BANNERS[i];
-  if (b) { const a = document.createElement('a'); a.className = 'bslot'; if (b.link) a.href = b.link; if (b.link) { a.target = '_blank'; a.rel = 'noopener'; } // 어떤 비율이든 4:1 칸을 꽉 채우도록 가운데 기준으로 조금 잘라서 넣음
+  if (b) { const a = document.createElement('a'); a.className = 'bslot'; if (b.link) a.href = b.link; if (b.title) a.title = b.title; if (b.link) { a.target = '_blank'; a.rel = 'noopener'; } // 어떤 비율이든 4:1 칸을 꽉 채우도록 가운데 기준으로 조금 잘라서 넣음
     const im = document.createElement('img'); im.src = b.img; im.alt = b.name || ''; im.loading = 'lazy'; a.appendChild(im); g.appendChild(a); }
   else { const d = document.createElement('div'); d.className = 'bslot'; d.textContent = '배너 자리'; g.appendChild(d); } } }
 function openPop(id) {
