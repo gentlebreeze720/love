@@ -80,6 +80,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important}}
 .bgrid{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.bslot img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+a.bslot{border-style:solid;border-color:#E4E4E8;overflow:hidden}
+a.bslot:hover{border-color:#2F45D0}
 .bslot{aspect-ratio:2/1;border-radius:6px;border:1px dashed #C9C9D2;background:#FAFAFB;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9A9AA5}
 .term{max-height:62vh;overflow:auto;box-sizing:border-box;padding:22px 26px 26px;background:#0B1328;color:#CFE6FF;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;line-height:1.9}
 #tout{margin-top:12px;white-space:pre-wrap}
@@ -271,7 +274,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">BANNER</span></div>
 <div class="body" style="padding:22px 26px 26px">
 <div style="font-size:12px;font-weight:700;color:#6B6B76">BANNER</div>
-<div class="bgrid"><div class="bslot">배너 자리</div><div class="bslot">배너 자리</div><div class="bslot">배너 자리</div><div class="bslot">배너 자리</div><div class="bslot">배너 자리</div><div class="bslot">배너 자리</div></div>
+<div class="bgrid" id="bgrid"></div>
 </div>
 </section>
 <section class="pop rs" id="gal" style="--w:clamp(520px,72vw,1600px);height:min(64vh,900px)" aria-label="갤러리">
@@ -342,6 +345,12 @@ function centerPop(p) {
 function front(p) { document.querySelectorAll('.pop').forEach(q => q.classList.remove('front')); p.classList.add('front'); }
 // 맵의 점에서 뜨는 창: 0 INFO · 1 PROMPT · 2 BANNER · 3 LIST
 const dotPop = ['notes', 'prompt', 'banner', 'list'];
+// 배너: assets/banners 폴더에 이미지(가로:세로 2:1)를 올리고 아래 목록에 추가하면 표시됩니다. 빈 칸은 '배너 자리'.
+// 예) { img: 'assets/banners/abc.png', link: 'https://x.com/abc', name: 'abc' }
+const BANNERS = [];
+{ const g = document.getElementById('bgrid'); for (let i = 0; i < Math.max(6, BANNERS.length); i++) { const b = BANNERS[i];
+  if (b) { const a = document.createElement('a'); a.className = 'bslot'; a.href = b.link || '#'; if (b.link) { a.target = '_blank'; a.rel = 'noopener'; } const im = document.createElement('img'); im.src = b.img; im.alt = b.name || ''; a.appendChild(im); g.appendChild(a); }
+  else { const d = document.createElement('div'); d.className = 'bslot'; d.textContent = '배너 자리'; g.appendChild(d); } } }
 function openPop(id) {
   const p = document.getElementById(id);
   if (p.classList.contains('on')) { front(p); return; }
