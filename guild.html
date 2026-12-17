@@ -40,12 +40,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .qq:hover{background:#1B2A8C}
 @keyframes w98In{to{opacity:1}}
 .w98.top{animation:w98In .01s steps(1) both,glJit 2.4s steps(1) 1.4s infinite}
-.g.out .stack{animation:outShake .9s steps(2) both}
-.g.out .w98{animation:outTear .9s steps(1) both}
+.g.out .stack{animation:outShake .6s steps(2) both}
+.g.out .w98{animation:outTear .6s steps(1) both}
 @keyframes outShake{0%{transform:none}20%{transform:translate(-8px,3px) skewX(6deg)}40%{transform:translate(10px,-4px)}60%{transform:translate(-5px,0) skewX(-8deg)}80%{transform:translate(4px,2px)}100%{transform:scale(1.04);opacity:0}}
 @keyframes outTear{0%{opacity:1;clip-path:none}25%{clip-path:inset(0 0 60% 0);filter:hue-rotate(90deg)}50%{clip-path:inset(35% 0 0 0);transform:translateX(12px)}75%{clip-path:inset(15% 0 40% 0);transform:translateX(-10px);filter:invert(1)}100%{opacity:0}}
 .flash{position:absolute;inset:0;z-index:12;pointer-events:none;background:#FFFFFF;opacity:0}
-.g.out .flash{animation:flash .9s steps(1) both}
+.g.out .flash{animation:flash .6s steps(1) both}
 @keyframes flash{0%,100%{opacity:0}55%{opacity:.0}60%{opacity:.85;background:#3BE0FF}70%{opacity:.6;background:#FF3B6B}80%{opacity:1;background:#060D1F}}
 .macro{margin-left:6px;min-height:36px;padding:0 6px 0 12px;display:inline-flex;align-items:center;gap:8px;border-radius:8px;border:1px solid #C9CEDD;background:#FFFFFF;font-size:12px;font-weight:700}
 .macro:hover{border-color:#16205A}
@@ -265,7 +265,7 @@ function toggleDetail() {
   // 처음 펼쳤을 때만, 설명을 읽을 틈을 준 뒤 이벤트
   if (fired) return;
   fired = true;
-  setTimeout(() => { if (me === '무음') showNoti(); else showError(); }, 3200);
+  setTimeout(() => { if (me === '무음') showNoti(); else showError(); }, 1800);
 }
 meRow.addEventListener('click', toggleDetail);
 // 5초 동안 누르지 않으면 저절로 펼쳐서 다음으로 넘어갑니다.
@@ -318,7 +318,7 @@ document.getElementById('qq').addEventListener('click', e => {
   try { localStorage.setItem('bf-seen-vexa', '1'); } catch (err) {}
   const g = document.querySelector('.g'); g.classList.add('out');
   const b = document.getElementById('burst'); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
-  setTimeout(() => { location.href = 'browser.html?open=roster,season'; }, 900);
+  setTimeout(() => { location.href = 'browser.html?open=roster,season'; }, 600);
 });
 // 돌아가기 매크로: ESC
 document.addEventListener('keydown', e => { if (e.key === 'Escape') location.href = 'select.html'; });

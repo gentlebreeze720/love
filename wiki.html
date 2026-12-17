@@ -160,7 +160,7 @@ if (D.glitchTo) {
   document.querySelectorAll('a.wl').forEach(a => { if (a.querySelector('.cens')) a.addEventListener('click', e => { e.preventDefault(); glitchGo(D.glitchTo); }); });
   const end = document.createElement('div'); end.style.height = '1px'; document.getElementById('doc').appendChild(end);
   let t = null;
-  new IntersectionObserver(([e]) => { clearTimeout(t); if (e.isIntersecting) t = setTimeout(() => glitchGo(D.glitchTo), 1800); }, { threshold: 1 }).observe(end);
+  new IntersectionObserver(([e]) => { clearTimeout(t); if (e.isIntersecting) t = setTimeout(() => glitchGo(D.glitchTo), 5000); }, { threshold: 1 }).observe(end);
 }
 </script>
 </body>
