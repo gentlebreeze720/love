@@ -265,7 +265,7 @@ function toggleDetail() {
   // 처음 펼쳤을 때만, 설명을 읽을 틈을 준 뒤 이벤트
   if (fired) return;
   fired = true;
-  setTimeout(() => { if (me === '무음') showNoti(); else showError(); }, 1800);
+  setTimeout(() => { if (me === '무음') showNoti(); else showError(); }, 2500);
 }
 meRow.addEventListener('click', toggleDetail);
 // 5초 동안 누르지 않으면 저절로 펼쳐서 다음으로 넘어갑니다.
