@@ -41,6 +41,9 @@
         if (!e.data || e.data.type !== 'open-tab' || !/^[\w-]+\.html/.test(e.data.url || '')) return;
         const from = this.tabs.find(t => t.frame.contentWindow === e.source);
         if (!from) return;
+        // 같은 문서가 이미 탭에 열려 있으면 새로 열지 않고 그 탭으로
+        const same = this.tabs.find(t => { try { return t.frame.contentWindow.location.href.endsWith('/' + e.data.url); } catch (err) { return false; } });
+        if (same) { this.show(same); return; }
         const t = this.add(e.data.url, true);
         from.el.after(t.el);
         this.tabs.splice(this.tabs.indexOf(t), 1); this.tabs.splice(this.tabs.indexOf(from) + 1, 0, t);

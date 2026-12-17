@@ -150,7 +150,7 @@ document.getElementById('addr').textContent = 'karon.wiki/w/' + D.name;
 document.title = D.name + ' - 위키';
 // 글리치와 함께 다른 문서로 넘어감: 검은 막대 링크를 누르거나, 문서 맨 아래에 닿으면 (2020 시즌 · (검열) 문서)
 let glDone = false;
-function glitchGo(url) {
+function glitchGo(url, thenHref) {
   if (glDone) return; glDone = true;
   const ov = document.createElement('div'); ov.className = 'glov';
   ov.innerHTML = '<i style="top:18%;height:7%"></i><i style="top:46%;height:4%"></i><i style="top:71%;height:9%"></i>';
@@ -158,11 +158,13 @@ function glitchGo(url) {
   // 글리치가 끝나면 이 문서는 그대로 두고, 옆에 새 탭으로 문서를 띄움
   setTimeout(() => {
     ov.remove(); document.querySelector('.wk').classList.remove('glitching');
-    if (parent !== window) parent.postMessage({ type: 'open-tab', url }, '*'); else location.href = url;
+    if (parent !== window) parent.postMessage({ type: 'open-tab', url }, '*'); else if (!thenHref) location.href = url;
+    // 검은 막대를 눌렀을 때는 이 탭도 그 문서로 넘어감
+    if (thenHref) location.href = thenHref;
   }, 850);
 }
 if (D.glitchTo) {
-  document.querySelectorAll('a.wl').forEach(a => { if (a.querySelector('.cens')) a.addEventListener('click', e => { e.preventDefault(); glitchGo(D.glitchTo); }); });
+  document.querySelectorAll('a.wl').forEach(a => { if (a.querySelector('.cens')) a.addEventListener('click', e => { e.preventDefault(); if (glDone) { location.href = a.href; return; } glitchGo(D.glitchTo, a.href); }); });
   const end = document.createElement('div'); end.style.height = '1px'; document.getElementById('doc').appendChild(end);
   let t = null;
   new IntersectionObserver(([e]) => { clearTimeout(t); if (e.isIntersecting) t = setTimeout(() => glitchGo(D.glitchTo), 5000); }, { threshold: 1 }).observe(end);
