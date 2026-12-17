@@ -351,7 +351,11 @@ const dotPop = ['notes', 'prompt', 'banner', 'list'];
 // 예) { img: 'assets/banners/abc.png', link: 'https://x.com/abc', name: 'abc' }
 const BANNERS = [
   { img: 'assets/banners/ethan.jpg', link: '', name: 'ethan' },
-  { img: 'assets/banners/p.jpg', link: '', name: 'p' }
+  { img: 'assets/banners/p.jpg', link: '', name: 'p' },
+  null, null,
+  { img: 'assets/banners/vega.jpg', link: 'https://owos2.tistory.com/85', name: 'vega' },
+  { img: 'assets/banners/orbital-minos.jpg', link: 'https://owoooo1024.tistory.com/', name: 'orbital · minos' },
+  { img: 'assets/banners/love.jpg', link: 'https://whenloveblooms.tistory.com', name: 'love' }
 ];
 { const g = document.getElementById('bgrid'); for (let i = 0; i < Math.max(6, BANNERS.length); i++) { const b = BANNERS[i];
   if (b) { const a = document.createElement('a'); a.className = 'bslot'; if (b.link) a.href = b.link; if (b.link) { a.target = '_blank'; a.rel = 'noopener'; } // 어떤 비율이든 2:1 칸 안에 잘리지 않게 넣고, 남는 곳은 같은 그림을 흐리게 깔아 채움
