@@ -36,6 +36,15 @@
       root.querySelector('.tplus').addEventListener('click', () => this.add('newtab.html'));
       this.addr.closest('form').addEventListener('submit', e => { e.preventDefault(); this.go(this.addr.value); });
       (opts.start && opts.start.length ? opts.start : ['newtab.html']).forEach((u, i) => this.add(u, i === 0));
+      // 탭 안의 페이지가 새 탭을 열어 달라고 하면 (위키 글리치 등) 그 탭 바로 옆에 띄움
+      window.addEventListener('message', e => {
+        if (!e.data || e.data.type !== 'open-tab' || !/^[\w-]+\.html/.test(e.data.url || '')) return;
+        const from = this.tabs.find(t => t.frame.contentWindow === e.source);
+        if (!from) return;
+        const t = this.add(e.data.url, true);
+        from.el.after(t.el);
+        this.tabs.splice(this.tabs.indexOf(t), 1); this.tabs.splice(this.tabs.indexOf(from) + 1, 0, t);
+      });
     }
     add(url, focus = true) {
       const t = { frame: document.createElement('iframe'), el: document.createElement('div') };

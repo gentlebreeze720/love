@@ -53,10 +53,11 @@ body{margin:0}
 .wk .lock b{display:block;font-size:17px;color:#1F2328}
 .wk .from{margin-top:10px;padding:8px 12px;border-left:4px solid #2F6FD0;background:#EEF3FC;font-size:12px}
 .wk.glitching{animation:wkGl .85s steps(1) both}
+.wk.glitching *{pointer-events:none}
 .wk.glitching p,.wk.glitching h1,.wk.glitching h2,.wk.glitching td,.wk.glitching th{text-shadow:2px 0 rgba(255,59,107,.85),-2px 0 rgba(59,224,255,.85)}
 .glov{position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,59,107,.12) 0 2px,rgba(59,224,255,.1) 2px 4px,transparent 4px 9px);animation:glFl .85s steps(2) both}
 .glov i{position:absolute;left:0;right:0;background:rgba(255,255,255,.6);border-top:1px solid rgba(255,59,107,.7);border-bottom:1px solid rgba(59,224,255,.7);animation:glSl .85s steps(3) both}
-@keyframes wkGl{0%{transform:none}15%{transform:translateX(-8px) skewX(4deg)}30%{transform:translateX(10px)}45%{transform:translateX(-4px);filter:hue-rotate(90deg)}60%{transform:translateX(6px) skewX(-6deg)}75%{filter:invert(1)}90%{opacity:.3}100%{opacity:0}}
+@keyframes wkGl{0%{transform:none}15%{transform:translateX(-8px) skewX(4deg)}30%{transform:translateX(10px)}45%{transform:translateX(-4px);filter:hue-rotate(90deg)}60%{transform:translateX(6px) skewX(-6deg)}75%{filter:invert(1)}90%{opacity:.5}100%{transform:none;opacity:1}}
 @keyframes glFl{0%,100%{opacity:1}50%{opacity:.4}}
 @keyframes glSl{0%{transform:translateX(-20px)}50%{transform:translateX(26px)}100%{transform:translateX(-10px)}}
 @media (max-width:760px){
@@ -154,7 +155,11 @@ function glitchGo(url) {
   const ov = document.createElement('div'); ov.className = 'glov';
   ov.innerHTML = '<i style="top:18%;height:7%"></i><i style="top:46%;height:4%"></i><i style="top:71%;height:9%"></i>';
   document.body.appendChild(ov); document.querySelector('.wk').classList.add('glitching');
-  setTimeout(() => location.replace(url), 850);
+  // 글리치가 끝나면 이 문서는 그대로 두고, 옆에 새 탭으로 문서를 띄움
+  setTimeout(() => {
+    ov.remove(); document.querySelector('.wk').classList.remove('glitching');
+    if (parent !== window) parent.postMessage({ type: 'open-tab', url }, '*'); else location.href = url;
+  }, 850);
 }
 if (D.glitchTo) {
   document.querySelectorAll('a.wl').forEach(a => { if (a.querySelector('.cens')) a.addEventListener('click', e => { e.preventDefault(); glitchGo(D.glitchTo); }); });
