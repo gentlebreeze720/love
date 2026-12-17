@@ -7,6 +7,7 @@
     'karon.wiki/w/karon/2020 시즌': 'wiki.html?w=season',
     'karon.wiki/w/벡사': 'wiki.html?w=vexa',
     'karon.wiki/w/(검열)': 'wiki.html?w=censored',
+    'karon.wiki/w/█████': 'wiki.html?w=censored',
     'gall.karon.net/board/kalp': 'web.html?s=kalp',
     'community.bluefairy.gg': 'web.html?s=comm',
     'community.bluefairy.gg/board/free': 'web.html?s=comm',
