@@ -305,7 +305,7 @@ document.querySelectorAll('.fwin').forEach(w => {
   // 새로 열릴 때 맨 앞으로
   new MutationObserver(() => { if (!w.hidden) front(w); }).observe(w, { attributes: true, attributeFilter: ['hidden'] });
 });
-window.addEventListener('message', e => { if (e.data && e.data.type === 'open-x') $('xwin').hidden = false; });
+window.addEventListener('message', e => { if (e.data && e.data.type === 'open-x') { $('xwin').hidden = false; try { localStorage.setItem('bf-seen-x', '1'); } catch (err) {} } });
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { $(b.dataset.close).hidden = true; }));
 // 벡사: 경로를 찾을 수 없습니다 (??? 처리는 아래 기존 코드)
 function showError() {
@@ -315,6 +315,7 @@ function showError() {
 // ??? 누르면 글리치로 찢어지며 로스터로
 document.getElementById('qq').addEventListener('click', e => {
   e.preventDefault();
+  try { localStorage.setItem('bf-seen-vexa', '1'); } catch (err) {}
   const g = document.querySelector('.g'); g.classList.add('out');
   const b = document.getElementById('burst'); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
   setTimeout(() => { location.href = 'browser.html?open=roster,season'; }, 900);
