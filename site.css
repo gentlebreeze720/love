@@ -45,3 +45,15 @@ button{font:inherit;cursor:pointer}
 .foot{border-top:1px solid #E4E4E4}
 .foot-in{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:#6B6B6B}
 .redact{background:#111111}
+/* 휴대폰: 로스터 6명을 한 줄에 */
+@media (max-width:760px){
+.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.card{border-radius:8px}
+.card-body{padding:6px 5px 8px}
+.pos{font-size:8px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ign{font-size:13px}
+.card-body .small{font-size:9px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-body .redact{width:80%!important;height:12px!important;margin-top:4px!important}
+.card-body .mono{font-size:8px!important;letter-spacing:0!important}
+.tab{padding:0 8px;font-size:13px}
+}
