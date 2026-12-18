@@ -33,7 +33,13 @@
         const w = this.cur.frame.contentWindow;
         try { if (b.dataset.b === 'back') w.history.back(); else if (b.dataset.b === 'fwd') w.history.forward(); else w.location.reload(); } catch (err) {}
       });
-      root.querySelector('.tplus').addEventListener('click', () => this.add('newtab.html'));
+      root.querySelector('.tplus').addEventListener('click', () => { this.add('newtab.html'); root.classList.remove('showtabs'); });
+      root.classList.add('tb');
+      // 휴대폰: 탭 개수 버튼 → 탭 목록
+      this.tcount = document.createElement('button');
+      this.tcount.type = 'button'; this.tcount.className = 'tcount'; this.tcount.setAttribute('aria-label', '탭 목록');
+      this.tcount.addEventListener('click', () => root.classList.toggle('showtabs'));
+      nav.appendChild(this.tcount);
       this.addr.closest('form').addEventListener('submit', e => { e.preventDefault(); this.go(this.addr.value); });
       (opts.start && opts.start.length ? opts.start : ['newtab.html']).forEach((u, i) => this.add(u, i === 0));
       // 탭 안의 페이지가 새 탭을 열어 달라고 하면 (위키 글리치 등) 그 탭 바로 옆에 띄움
@@ -64,13 +70,14 @@
     show(t) {
       this.cur = t;
       this.tabs.forEach(o => { o.el.classList.toggle('on', o === t); o.el.setAttribute('aria-selected', o === t); o.frame.hidden = o !== t; });
+      this.root.classList.remove('showtabs');
       this.paint();
     }
     close(t) {
       const i = this.tabs.indexOf(t); if (i < 0) return;
       t.el.remove(); t.frame.remove(); this.tabs.splice(i, 1);
       if (!this.tabs.length) { this.cur = null; if (this.opts.onCloseAll) this.opts.onCloseAll(); return; }
-      if (this.cur === t) this.show(this.tabs[Math.min(i, this.tabs.length - 1)]);
+      if (this.cur === t) this.show(this.tabs[Math.min(i, this.tabs.length - 1)]); else this.paint();
     }
     // 탭 안의 페이지가 바뀌면 탭 이름 · 주소 갱신
     sync(t) {
@@ -88,6 +95,7 @@
       if (t === this.cur) this.paint();
     }
     paint() {
+      if (this.tcount) this.tcount.textContent = this.tabs.length;
       const t = this.cur; if (!t) return;
       this.addr.value = t.addr || '';
       const nav = window.navigation, w = t.frame.contentWindow;

@@ -80,3 +80,22 @@ html.embed .win{position:static;width:100%;height:100vh;height:100dvh;min-width:
 .bbody{position:relative;flex:1;min-height:0;background:#FFFFFF}
 .bframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bframe[hidden]{display:none}
+
+/* 탭 브라우저 · 휴대폰: 주소창과 버튼은 아래로, 탭은 숫자 버튼으로 목록 */
+.tcount{display:none!important}
+@media (max-width:760px){
+.tb .tcount{display:flex!important;align-items:center;justify-content:center;width:26px!important;height:26px!important;margin:0 4px;border:2px solid #3A3F4A!important;border-radius:7px!important;font:inherit;font-size:12px;font-weight:800;color:#3A3F4A}
+.tb .addr-row{order:3;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #E4E4E8;border-bottom:none!important;background:#F6F6F8;flex-direction:column-reverse;align-items:stretch;gap:6px}
+.tb .addr-row .nav{justify-content:space-around}
+.tb .addr-row .nav button{width:44px;height:34px}
+.tb .addr-row form{flex:none!important}
+.tb .browser-bar{display:contents}
+.tb .bbody{order:2}
+.tb .tabs-row{order:1;display:flex}
+.tb:not(.showtabs) .tstrip,.tb:not(.showtabs) .tplus{display:none}
+.tb.showtabs .tabs-row{height:auto;position:absolute;z-index:5;left:0;right:0;bottom:96px;flex-direction:column;align-items:stretch;padding:10px;background:#FFFFFF;border-top:1px solid #E4E4E8;box-shadow:0 -10px 30px rgba(28,28,34,.15);max-height:60%;overflow:auto}
+.tb.showtabs .tabs-row .lights{display:none}
+.tb.showtabs .tstrip{flex-direction:column;align-items:stretch;overflow:visible}
+.tb.showtabs .ttab{flex:none;width:auto;padding:12px 14px;border:1px solid #E4E4E8;border-radius:10px;margin-bottom:6px}
+.tb.showtabs .tplus{width:100%;align-self:stretch;height:40px;border-radius:10px;background:#F2F2F5;font-size:14px}
+}

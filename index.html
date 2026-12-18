@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="desk.css?v=9">
+<link rel="stylesheet" href="desk.css?v=11">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -52,15 +52,43 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* ── 휴대폰: 홈 화면처럼 (위: 맵 · 아래: 앱 격자 · 창은 전체 화면 시트) ── */
 @media (max-width:760px){
 .menubar .left span{display:none}
-.desk .mapwall{top:26px;bottom:auto;height:56%;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent)}
+/* 맵 위젯 (누르면 전체 맵) */
+.desk .mapwall{top:40px;left:16px;right:auto;bottom:auto;width:calc(100% - 32px);height:var(--mapH,190px);border-radius:22px;clip-path:inset(0 round 22px);background:rgba(255,255,255,.55);box-shadow:0 4px 14px rgba(22,32,90,.10);pointer-events:none;transition:all .35s cubic-bezier(.2,.9,.3,1)}
+.desk.mapfull .mapwall{top:26px;left:0;width:100%;height:calc(100% - 26px);border-radius:0;clip-path:inset(0);box-shadow:none;pointer-events:auto;z-index:20}
+.mw{position:absolute;z-index:2;border:none;border-radius:22px;background:rgba(255,255,255,.72);box-shadow:0 4px 14px rgba(22,32,90,.10);font-family:'Noto Sans KR',sans-serif;color:#16205A;text-align:left;padding:14px 16px;box-sizing:border-box}
+.desk:not(.light) .mw{background:rgba(16,26,56,.72);color:#E6ECFF}
+.mw-map{top:40px;left:16px;right:16px;height:var(--mapH,190px);background:transparent;box-shadow:none;display:flex;align-items:flex-end}
+.mw-map b{font-size:11px;letter-spacing:.12em;color:inherit;opacity:.85}
+.mw-dday{top:calc(56px + var(--mapH,190px));left:16px;width:calc(50% - 24px);height:var(--wH,150px)}
+.mw-mus{top:calc(56px + var(--mapH,190px));right:16px;width:calc(50% - 24px);height:var(--wH,150px)}
+.mw small{display:block;font-size:11px;font-weight:800}
+.mw-dday small{color:#D9443A}
+.mw-dday strong{display:block;margin-top:6px;font-size:38px;font-weight:900;line-height:1}
+.mw-dday span{font-size:11px;opacity:.7}
+.mw-mus small{color:#2F45D0}
+.mw-mus .t{margin-top:8px;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mw-mus .a{font-size:12px;opacity:.7}
+.mw-mus .c{margin-top:12px;display:flex;gap:16px}
+.mw-mus .c button{padding:0;border:none;background:none;color:inherit;font-size:16px;cursor:pointer}
+.desk.mapfull .mw,.desk.mapfull .apps,.desk.mapfull .dock{visibility:hidden}
+.mback,.mchips{display:none}
+.desk.mapfull .mback{display:block;position:absolute;z-index:21;top:38px;left:14px;padding:8px 14px;border:none;border-radius:999px;background:rgba(255,255,255,.88);font:inherit;font-size:13px;font-weight:700;color:#16205A}
+.desk.mapfull .mchips{display:flex;position:absolute;z-index:21;left:50%;bottom:calc(36px + env(safe-area-inset-bottom));transform:translateX(-50%);gap:6px;padding:7px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(22,32,90,.15)}
+.mchips button{padding:7px 12px;border:none;border-radius:999px;background:#EEF1F7;font:inherit;font-size:12px;font-weight:800;color:#16205A}
+.app.mo{display:flex}
+.apps [data-open=gal],.apps [data-open=web],.apps [data-open=game],.apps [data-open=cal]{display:none}
 
-.apps{top:auto;right:16px;bottom:calc(26px + env(safe-area-inset-bottom));left:16px;grid-template-columns:repeat(4,1fr);gap:16px 4px}
+.apps{top:calc(80px + var(--mapH,190px) + var(--wH,150px));right:16px;bottom:auto;left:16px;grid-template-columns:repeat(4,1fr);gap:16px 4px}
 .app{width:auto;grid-column:auto!important}
 .app .tile{width:58px!important;height:58px!important;border-radius:14px}
 .app .lab{padding:1px 6px;font-size:11px}
-.dock{display:none}
+.dock{display:flex;left:14px;right:14px;bottom:calc(20px + env(safe-area-inset-bottom));transform:none;justify-content:space-around;padding:14px 10px;border-radius:30px}
+.dock [aria-label=INFO],.dock [aria-label=BACKUP],.dock [aria-label=GAME]{display:none}
+.dock .tile{width:56px!important;height:56px!important;border-radius:14px}
 .pop,.pop.rs{left:0!important;top:26px!important;width:100%!important;height:calc(100% - 26px)!important;min-width:0!important;min-height:0!important;max-width:none;max-height:none;border-radius:16px 16px 0 0;border:none;resize:none;box-shadow:0 -10px 40px rgba(28,28,34,.18)}
-.pop.on{display:flex!important;flex-direction:column;animation:sheetUp .32s cubic-bezier(.2,.9,.3,1) both}
+.pop.on{display:flex!important;flex-direction:column;z-index:40!important;animation:sheetUp .32s cubic-bezier(.2,.9,.3,1) both}
+.term{max-height:none}
+#prompt{background:#0B1328}
 .pop>.body,.pop>div:last-child{flex:1;min-height:0;overflow:auto}
 .pop .win-bar,.pop .tabs-row{cursor:default}
 .pop .lights .y,.pop .lights .g,.pop .win-bar .d.y,.pop .win-bar .d.g{display:none}
@@ -69,8 +97,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pop .win-bar .x,.pop .tabs-row .x{width:32px;height:32px;margin-left:-6px;border-radius:8px;background:transparent;display:flex;align-items:center;justify-content:center}
 .pop .win-bar .x::before,.pop .tabs-row .x::before{content:"";width:11px;height:11px;border-left:2.4px solid #1C1C22;border-bottom:2.4px solid #1C1C22;transform:rotate(45deg);margin-left:4px}
 #notes aside{width:96px!important;padding:10px 6px!important}
+.desk{--mapH:190px;--wH:150px}
 #notes .mtab span{display:none}
 }
+@media (max-width:760px) and (max-height:760px){.desk{--mapH:140px;--wH:118px}.mw-dday strong{font-size:30px}.mw-mus .c{margin-top:6px}}
+.app.mo,.mw{display:none}
+@media (max-width:760px){.app.mo{display:flex}.mw{display:block}.mw-map{display:flex}}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important}}
 .bgrid{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
@@ -189,6 +221,9 @@ a.bslot:hover{border-color:#2F45D0}
 </div>
 <nav class="apps" aria-label="데스크탑 앱">
 <button type="button" class="app" data-open="notes"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M16 14 V22" stroke="#1C1C22" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="10" r="1.6" fill="#1C1C22"/></svg></span><span class="lab">INFO</span></button>
+<button type="button" class="app mo" data-open="prompt"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="5" y="7" width="22" height="18" rx="3" fill="#0B1220"/><path d="M9 13l3 3-3 3M14 20h6" fill="none" stroke="#7CCBFF" stroke-width="2" stroke-linecap="round"/></svg></span><span class="lab">PROMPT</span></button>
+<button type="button" class="app mo" data-open="banner"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="11" width="24" height="10" rx="2" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M8 16h16" stroke="#2F45D0" stroke-width="2"/></svg></span><span class="lab">BANNER</span></button>
+<button type="button" class="app mo" data-open="list"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path d="M9 10h14M9 16h14M9 22h10" stroke="#1C1C22" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="lab">LIST</span></button>
 <a class="app" href="https://owoittk.tistory.com/" target="_blank" rel="noopener"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="5" y="9" width="22" height="16" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M5 14 h22 M12 19 h8" stroke="#1C1C22" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="lab">BACKUP</span></a>
 <button type="button" class="app" data-open="gal"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="6" width="24" height="20" rx="3" fill="none" stroke="#1C1C22" stroke-width="2.2"/><circle cx="12" cy="13" r="2.4" fill="#2F45D0"/><path d="M6 24 l7-7 5 5 4-4 6 6" fill="none" stroke="#1C1C22" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="lab">GALLERY</span></button>
 <button type="button" class="app" data-open="web"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#2F45D0" stroke-width="2.2"/><path d="M5 16 h22 M16 5 c-5 5 -5 17 0 22 M16 5 c5 5 5 17 0 22" fill="none" stroke="#2F45D0" stroke-width="2"/></svg></span><span class="lab">INTERNET</span></button>
@@ -196,6 +231,11 @@ a.bslot:hover{border-color:#2F45D0}
 <button type="button" class="app" data-open="cal"><span class="tile" style="width:60px;height:60px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" class="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" class="calDay">16</span></span></span><span class="lab">CALENDAR</span></button>
 <a class="app" style="grid-column:2" href="https://xn--o39a02tnmbw8i.info/" target="_blank" rel="noopener"><span class="tile" style="width:60px;height:60px"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><rect x="3" y="10" width="26" height="14" rx="7" fill="none" stroke="#1C1C22" stroke-width="2.2"/><path d="M10 14 v6 M7 17 h6" stroke="#1C1C22" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="15.5" r="1.6" fill="#2F45D0"/><circle cx="24.5" cy="18.5" r="1.6" fill="#2F45D0"/></svg></span><span class="lab">GAME</span></a>
 </nav>
+<button type="button" class="mw mw-map" id="mwMap" aria-label="전체 맵 열기"><b>QUARTZ · OBSIDIAN</b></button>
+<div class="mw mw-dday"><small>11.28 · 류빛가람</small><strong id="mwD">D-0</strong><span>생일까지</span></div>
+<div class="mw mw-mus"><small>♪ NOW PLAYING</small><div class="t" id="mwT"></div><div class="a" id="mwA"></div><div class="c"><button type="button" data-m="musPrev" aria-label="이전 곡">⏮</button><button type="button" data-m="musPlay" aria-label="재생/일시정지" id="mwP">▶</button><button type="button" data-m="musNext" aria-label="다음 곡">⏭</button></div></div>
+<button type="button" class="mback" id="mBack">‹ 홈</button>
+<div class="mchips"><button type="button" data-open="notes">INFO</button><button type="button" data-open="prompt">PROMPT</button><button type="button" data-open="banner">BANNER</button><button type="button" data-open="list">LIST</button></div>
 
 <section class="pop" id="game" aria-label="BLUE FAIRY 런처">
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY LAUNCHER</span></div>
@@ -308,7 +348,7 @@ a.bslot:hover{border-color:#2F45D0}
 </div>
 <script>window.MAP_INTRO = true;</script>
 <script src="mapwall.js?v=11"></script>
-<script src="browser.js?v=6"></script>
+<script src="browser.js?v=7"></script>
 <script>
 // 브라우저 창의 뒤로 · 앞으로 · 새로고침
 (function () {
@@ -623,6 +663,27 @@ document.getElementById('musVol').addEventListener('input', (e) => { vol = Math.
 document.getElementById('musBar').addEventListener('click', (e) => { if (!ytReady) return; const d = yt.getDuration(); if (!d) return; const r = e.currentTarget.getBoundingClientRect(); yt.seekTo((e.clientX - r.left) / r.width * d, true); });
 setInterval(() => { if (!ytReady || !yt.getDuration) return; const c = yt.getCurrentTime(), d = yt.getDuration(); document.getElementById('musFill').style.width = (d ? c / d * 100 : 0) + '%'; document.getElementById('musCur').textContent = fmt(c) === '--:--' ? '0:00' : fmt(c); document.getElementById('musDur').textContent = fmt(d); }, 500);
 showMeta();
+
+// ── 휴대폰 홈: 맵 위젯 · D-day · 음악 위젯 ──
+(function () {
+  const desk = document.querySelector('.desk');
+  document.getElementById('mwMap').addEventListener('click', () => desk.classList.add('mapfull'));
+  document.getElementById('mBack').addEventListener('click', () => desk.classList.remove('mapfull'));
+  // 생일 D-day
+  const now = new Date(), y = now.getFullYear();
+  let bd = new Date(y, 10, 28); const t0 = new Date(y, now.getMonth(), now.getDate());
+  if (bd < t0) bd = new Date(y + 1, 10, 28);
+  const dd = Math.round((bd - t0) / 864e5);
+  document.getElementById('mwD').textContent = dd === 0 ? 'D-DAY' : 'D-' + dd;
+  // 음악 위젯은 메뉴바 플레이어를 그대로 조작
+  document.querySelectorAll('.mw-mus [data-m]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.m).click()));
+  const sync = () => {
+    document.getElementById('mwT').textContent = document.getElementById('musTitle').textContent;
+    document.getElementById('mwA').textContent = document.getElementById('musArtist').textContent;
+    document.getElementById('mwP').textContent = document.getElementById('mus').classList.contains('playing') ? '⏸' : '▶';
+  };
+  sync(); new MutationObserver(sync).observe(document.getElementById('mus'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+})();
 // 인터넷: 탭 브라우저 (탭을 다 닫으면 창도 닫힘)
 const webPop = document.getElementById('web');
 const webB = new TabBrowser(webPop, { onCloseAll() { webPop.classList.remove('on'); webB.add('newtab.html'); } });
