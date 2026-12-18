@@ -121,7 +121,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 @media (max-width:760px){.app.mo{display:flex}.mw{display:block}.mo-only{display:inline-block}.mw.mw-mus{display:flex}.mw-map{display:flex}}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important}}
-.admbtn{margin-top:14px;padding:4px 10px;border:1px solid #E4E4E8;border-radius:6px;background:#FFFFFF;font:inherit;font-size:11px;color:#8A8A95;cursor:pointer}
+.bhead{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:#6B6B76}
+.alog{display:flex;gap:6px;margin-top:8px}.alog input{flex:1}
+.atok{margin-top:10px;color:#6B6B76}.atok summary{cursor:pointer;font-size:11px}.atok input{margin:4px 0 6px}
+.admbtn{padding:4px 10px;border:1px solid #E4E4E8;border-radius:6px;background:#FFFFFF;font:inherit;font-size:11px;color:#8A8A95;cursor:pointer}
 .adm{margin-top:12px;padding:14px;border:1px solid #E4E4E8;border-radius:10px;background:#FAFAFB;font-size:12px}
 .adm p{margin:4px 0 8px;color:#6B6B76}.adm input{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #D6D6DD;border-radius:6px;font:inherit;font-size:12px}
 .adm button,.adm label{padding:6px 10px;border:1px solid #D6D6DD;border-radius:6px;background:#FFFFFF;font:inherit;font-size:12px;cursor:pointer}
@@ -133,7 +136,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .actl{display:flex;flex-direction:column;gap:3px}.actl button{padding:2px 7px}
 .aadd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .asave{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.am{color:#2F45D0}
-.bgrid{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.bgrid{margin-top:10px;max-height:min(46vh,430px);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .bslot{position:relative}
 .bslot img{position:relative;width:100%;height:100%;object-fit:cover;display:block}
 a.bslot{border-style:solid;border-color:#E4E4E8;overflow:hidden}
@@ -327,15 +330,15 @@ a.bslot:hover{border-color:#2F45D0}
 <section class="pop rs" id="banner" style="--w:clamp(380px,46vw,760px)" aria-label="배너 교환">
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">BANNER</span></div>
 <div class="body" style="padding:22px 26px 26px">
-<div style="font-size:12px;font-weight:700;color:#6B6B76">BANNER</div>
+<div class="bhead"><span>BANNER</span><button type="button" class="admbtn" id="admBtn" aria-label="배너 관리">⚙ 관리</button></div>
 <div class="bgrid" id="bgrid"></div>
-<button type="button" class="admbtn" id="admBtn" aria-label="배너 관리">⚙ 관리</button>
 <div class="adm" id="adm" hidden>
-<div id="admLogin"><b>관리자 로그인</b><p>GitHub 토큰을 넣으면 이 브라우저에서만 로그인돼요.</p><input id="admTok" type="password" placeholder="github_pat_…" autocomplete="off"><button type="button" id="admLoginGo">로그인</button><p id="admLoginMsg" class="am"></p></div>
+<div id="admLogin"><b>관리자 로그인</b><div class="alog"><input id="admPw" type="password" inputmode="numeric" placeholder="비밀번호" autocomplete="off"><button type="button" id="admLoginGo">로그인</button></div><p id="admLoginMsg" class="am"></p></div>
 <div id="admEdit" hidden><div class="ahd"><b>배너 편집</b><button type="button" id="admOut">로그아웃</button></div>
 <div id="admList"></div>
 <div class="aadd"><label>＋ 이미지 올리기<input type="file" id="admFile" accept="image/*" hidden></label><button type="button" id="admAddUrl">＋ 주소로 추가</button><button type="button" id="admAddEmpty">＋ 빈칸</button></div>
-<div class="asave"><span id="admMsg" class="am"></span><button type="button" id="admSave">저장</button></div></div>
+<div class="asave"><span id="admMsg" class="am"></span><button type="button" id="admSave">저장</button></div>
+<details class="atok"><summary>사이트에 바로 반영하기 (GitHub 연결, 처음 한 번만)</summary><p>연결하지 않으면 저장한 배너가 이 브라우저에서만 보여요.</p><input id="admTok" type="password" placeholder="github_pat_…" autocomplete="off"><button type="button" id="admTokGo">연결</button></details></div>
 </div>
 </div>
 </section>
@@ -417,7 +420,10 @@ function renderBanners() {
       const im = document.createElement('img'); im.src = b.img; im.alt = b.name || ''; im.loading = 'lazy'; a.appendChild(im); g.appendChild(a); }
     else { const d = document.createElement('div'); d.className = 'bslot'; d.textContent = '배너 자리'; g.appendChild(d); } }
 }
-fetch('banners.json?t=' + Date.now()).then(r => r.json()).then(j => { BANNERS = j; renderBanners(); }).catch(() => renderBanners());
+fetch('banners.json?t=' + Date.now()).then(r => r.json()).then(j => {
+  // GitHub 연결 없이 저장한 배너는 이 브라우저에만 남아 있어요
+  let loc = null; try { loc = JSON.parse(localStorage.getItem('bf-banners-local') || 'null'); } catch (e) {}
+  BANNERS = loc || j; renderBanners(); }).catch(() => renderBanners());
 
 // 관리자: GitHub 토큰으로 로그인 → 배너 추가 · 순서 · 삭제 → 저장하면 저장소에 바로 반영 (1~2분 뒤 사이트에 보임)
 (function () {
@@ -445,23 +451,34 @@ fetch('banners.json?t=' + Date.now()).then(r => r.json()).then(j => { BANNERS = 
       r.appendChild(ctl); L.appendChild(r);
     });
   }
+  const PW = '1846';
+  const authed = () => { try { return sessionStorage.getItem('bf-admin') === '1'; } catch (e) { return false; } };
   function openEditor() { draft = JSON.parse(JSON.stringify(BANNERS)); $('admLogin').hidden = true; $('admEdit').hidden = false; rows(); msg(''); }
-  $('admBtn').addEventListener('click', () => { const p = $('adm'); p.hidden = !p.hidden; if (!p.hidden) { if (tok()) openEditor(); else { $('admLogin').hidden = false; $('admEdit').hidden = true; } } });
-  $('admLoginGo').addEventListener('click', async () => {
+  $('admBtn').addEventListener('click', () => { const p = $('adm'); p.hidden = !p.hidden; if (!p.hidden) { if (authed()) openEditor(); else { $('admLogin').hidden = false; $('admEdit').hidden = true; } } });
+  function login() {
+    if ($('admPw').value.trim() !== PW) { $('admLoginMsg').textContent = '비밀번호가 맞지 않아요.'; return; }
+    try { sessionStorage.setItem('bf-admin', '1'); } catch (e) {}
+    $('admPw').value = ''; $('admLoginMsg').textContent = ''; openEditor();
+  }
+  $('admLoginGo').addEventListener('click', login);
+  $('admPw').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+  $('admTokGo').addEventListener('click', async () => {
     const t = $('admTok').value.trim(); if (!t) return;
     try { localStorage.setItem('bf-admin-token', t); } catch (e) {}
     const r = await api('banners.json').catch(() => null);
-    if (!r || !r.ok) { try { localStorage.removeItem('bf-admin-token'); } catch (e) {} $('admLoginMsg').textContent = '로그인 실패: 토큰이나 권한을 확인해 주세요.'; return; }
-    $('admTok').value = ''; openEditor();
+    if (!r || !r.ok) { try { localStorage.removeItem('bf-admin-token'); } catch (e) {} msg('연결 실패: 토큰이나 권한을 확인해 주세요.', true); return; }
+    $('admTok').value = ''; msg('연결했어요. 이제 저장하면 사이트에 바로 반영돼요.');
   });
-  $('admOut').addEventListener('click', () => { try { localStorage.removeItem('bf-admin-token'); } catch (e) {} $('adm').hidden = true; });
+  $('admOut').addEventListener('click', () => { try { sessionStorage.removeItem('bf-admin'); } catch (e) {} $('adm').hidden = true; });
   $('admAddEmpty').addEventListener('click', () => { draft.push(null); rows(); });
   $('admAddUrl').addEventListener('click', () => { draft.push({ img: '', link: '', name: '' }); rows(); });
   $('admFile').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
     const name = 'assets/banners/' + Date.now() + '-' + f.name.replace(/[^\w.-]/g, '_');
+    const url = await new Promise(res => { const rd = new FileReader(); rd.onload = () => res(rd.result); rd.readAsDataURL(f); });
+    if (!tok()) { draft.push({ img: url, link: '', name: f.name }); rows(); msg('추가했어요. 링크를 적고 저장을 눌러 주세요.'); e.target.value = ''; return; }
     msg('이미지 올리는 중…');
-    const data = await new Promise(res => { const rd = new FileReader(); rd.onload = () => res(rd.result.split(',')[1]); rd.readAsDataURL(f); });
+    const data = url.split(',')[1];
     const r = await api(name, { method: 'PUT', body: JSON.stringify({ message: '배너 이미지 추가', content: data }) });
     if (!r.ok) { msg('이미지 올리기 실패 (' + r.status + ')', true); return; }
     draft.push({ img: name, link: '', name: f.name }); rows(); msg('이미지를 올렸어요. 링크를 적고 저장을 눌러 주세요.'); e.target.value = '';
@@ -469,9 +486,12 @@ fetch('banners.json?t=' + Date.now()).then(r => r.json()).then(j => { BANNERS = 
   $('admSave').addEventListener('click', async () => {
     msg('저장 중…');
     const clean = draft.map(b => b && b.img ? Object.fromEntries(Object.entries(b).filter(([k, v]) => v)) : null);
+    if (!tok()) { try { localStorage.setItem('bf-banners-local', JSON.stringify(clean)); } catch (e) { msg('저장 실패: 이미지가 너무 커요.', true); return; }
+      BANNERS = clean; renderBanners(); msg('이 브라우저에 저장했어요. 모두에게 보이게 하려면 아래에서 GitHub를 연결해 주세요.'); return; }
     const cur = await api('banners.json'); const sha = cur.ok ? (await cur.json()).sha : undefined;
     const r = await api('banners.json', { method: 'PUT', body: JSON.stringify({ message: '배너 수정 (관리자)', content: b64(JSON.stringify(clean, null, 1) + '\n'), sha }) });
     if (!r.ok) { msg('저장 실패 (' + r.status + ')', true); return; }
+    try { localStorage.removeItem('bf-banners-local'); } catch (e) {}
     BANNERS = clean; renderBanners(); msg('저장했어요. 다른 사람에게는 1~2분 뒤에 보여요.');
   });
 })();

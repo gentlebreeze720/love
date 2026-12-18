@@ -9,16 +9,8 @@
   "link": "",
   "name": "p"
  },
- {
-  "img": "https://club.purewith.me/banner/0813.png",
-  "link": "https://xn--2o2b110a.love/",
-  "name": "0813"
- },
- {
-  "img": "https://club.purewith.me/banner/codecloud.gif",
-  "link": "https://코드.love",
-  "name": "코드"
- },
+ null,
+ null,
  {
   "img": "assets/banners/vega.jpg",
   "link": "https://owos2.tistory.com/85",
@@ -54,6 +46,16 @@
   "img": "assets/banners/sekai.jpg",
   "link": "https://sekai.tistory.com/",
   "name": "sekai"
+ },
+ {
+  "img": "https://club.purewith.me/banner/0813.png",
+  "link": "https://xn--2o2b110a.love/",
+  "name": "0813"
+ },
+ {
+  "img": "https://club.purewith.me/banner/codecloud.gif",
+  "link": "https://코드.love",
+  "name": "코드"
  },
  {
   "img": "https://club.purewith.me/banner/9-44.gif",
