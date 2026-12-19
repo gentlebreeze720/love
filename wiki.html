@@ -34,6 +34,7 @@ body{margin:0}
 .wk .pinfo .hd{padding:12px 10px;background:#2B3440;color:#FFFFFF;text-align:center}
 .wk .pinfo .hd small{display:block;font-size:12px;font-weight:500;opacity:.75}
 .wk .pinfo .hd b{display:block;margin-top:2px;font-size:18px}
+.wk .pinfo .img.has{height:auto;padding:0}.wk .pinfo .img img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 .wk .pinfo .img{height:200px;text-align:center;color:#8A8F98;background:#FFFFFF;border-bottom:1px solid #DDE1E6}
 .wk .pinfo th{width:96px;padding:12px 10px;background:#2B3440;color:#FFFFFF;font-weight:700;text-align:center;border-bottom:1px solid #46505E}
 .wk .pinfo td{padding:12px 12px;border-bottom:1px solid #DDE1E6;background:#FFFFFF}
@@ -110,7 +111,7 @@ const DOCS = {
   vexa: {
     title: '벡사', name: '벡사', when: '2027-01-20 03:12:44', cat: ['KARON', '프로게이머', '은퇴 선수'],
     up: '카론 프론티어/은퇴 선수',
-    person: { sub: '前 카론프런티어 프로게이머', name: '벡사', rows: [['본명', '임열해'], ['출생', '전라남도 순천'], ['국적', '한국'], ['신체', '186cm'], ['학력', '고등학교 졸업 학력 검정고시 (합격)'], ['병역', '사회복무요원 소집해제'], ['포지션', '원거리 딜러'], ['소속', 'KARON (2017~2020)<br><span class="blank" aria-label="팀명 비공개"></span> (2020~2021)<br><span class="blank" aria-label="팀명 비공개"></span> (2021~2022)<br><span class="blank" aria-label="팀명 비공개"></span> (2022~2023)<br>— (2023~2024)']] },
+    person: { img: 'assets/lim-face.jpg', sub: '前 카론프런티어 프로게이머', name: '벡사', rows: [['본명', '임열해'], ['출생', '전라남도 순천'], ['국적', '한국'], ['신체', '186cm'], ['학력', '고등학교 졸업 학력 검정고시 (합격)'], ['병역', '사회복무요원 소집해제'], ['포지션', '원거리 딜러'], ['소속', 'KARON (2017~2020)<br><span class="blank" aria-label="팀명 비공개"></span> (2020~2021)<br><span class="blank" aria-label="팀명 비공개"></span> (2021~2022)<br><span class="blank" aria-label="팀명 비공개"></span> (2022~2023)<br>— (2023~2024)']] },
     body: [
       ['개요', '대한민국의 전 카론 프론티어 프로게이머.\n2017년 데뷔해 오랜 기간 1군 주전 원거리 딜러로 활약했다. 차분하고 무던한 겉모습과 달리 극한의 카이팅 능력과 바늘구멍 같은 틈새를 저격하는 클러치 능력을 지녔던 최상위권 딜러였다. 2020년 팀 해체 이후에도 타 팀으로 이적해 커리어를 이어갔으나, 만성적인 손목 건초염과 손 떨림 증상으로 인해 2024년 공식 은퇴했다.\n은퇴 후 블루페어리에서 \'벡사\'로 활동 중이며, 2027년 초 열린 공식 이벤트 대회 \'카론 프론티어 인비테이셔널\'에서 팀을 우승으로 이끌며 건재함을 과시했다.'],
       ['선수 경력', '', [['카론 프론티어 전기 (2017 ~ 2020)', '만 17세에 1군에 데뷔하여 뛰어난 피지컬을 증명했다. 2019년 신인 패스파인더 [[censored|#C]]이 합류한 이후 전성기를 맞이했다. 가혹한 오더를 군말 없이 100% 수행해 내며 리그 정상급의 듀오로 군림했다.\n2020년 서머 결승 진출전 5세트 패배 당시 홀로 부스에 남아 패자 인터뷰를 소화했다.'], ['카론 프론티어 후기 및 은퇴 (2021 ~ 2024)', '이적 이후 여러 팀을 전전했다. 전체적으로 팀 성적이 좋지 않았고, 이적 전만큼 안정적인 모습을 보이지 못하는 경우도 보여 \'오더빨 원딜\'이라는 말도 돌았다. 그러나 이후 돌았던 썰에 따르면 원거리 딜러의 포지션으로 메인 오더에 준하는 비중의 콜로 ‘그럴만 했다’라는 여론이 대다수. 팀의 구멍을 메우기 위해 무리하게 연습량을 늘리다 2023년 심각한 손목 건초염이 발병했다. 테이핑을 감고 출전을 강행했으나, 결국 2024 시즌 종료 후 은퇴를 선언하고 군에 입대했다.'], ['2027 카론 프론티어 인비테이셔널 우승', '2026년 전역 후 일반인으로 지내던 중, 2027년 1월 총상금 5,000만 원 규모의 [카론 프론티어 인비테이셔널: 리턴즈 오브 레전드]에 메인 딜러로 출전했다.\n풀세트 접전 끝에 팀을 최종 우승으로 이끌었으나, 우승 직후 인터뷰를 팀장에게 넘기고 곧바로 귀가했다. 종종 팬들을 위해 근황 방송을 켜주긴 하나 빈도수가 많진 않다.']]],
@@ -121,7 +122,7 @@ const DOCS = {
   censored: {
     title: '<span class="cens" style="width:4em;height:.9em" aria-label="검열됨"></span>', name: '█████', when: '2022-12-31 23:59:59', cat: ['KARON', '프로게이머', '은퇴 선수'],
     up: '카론 프론티어/은퇴 선수',
-    person: { sub: '前 카론프런티어 프로게이머', name: '<span style="display:inline-block;width:4.2em;height:.95em;background:#FFFFFF;vertical-align:-.1em" aria-label="검열됨"></span>', rows: [['본명', '류빛가람'], ['출생', '-'], ['국적', '한국'], ['신체', '185cm'], ['학력', '고등학교 졸업'], ['병역', '만기전역'], ['포지션', '패스파인더'], ['소속', 'KARON (2019~2020)']] },
+    person: { img: 'assets/ryu-face.jpg', sub: '前 카론프런티어 프로게이머', name: '<span style="display:inline-block;width:4.2em;height:.95em;background:#FFFFFF;vertical-align:-.1em" aria-label="검열됨"></span>', rows: [['본명', '류빛가람'], ['출생', '-'], ['국적', '한국'], ['신체', '185cm'], ['학력', '고등학교 졸업'], ['병역', '만기전역'], ['포지션', '패스파인더'], ['소속', 'KARON (2019~2020)']] },
     body: [
       ['개요', '대한민국의 전 카론 프론티어 프로게이머.\n2019년 고등학교 재학 시절 1군 무대에 혜성처럼 등장해 팀의 메인 오더이자 패스파인더 포지션으로 활약했다. 극도로 결벽증적인 전장 설계와 오차 없는 수치 계산식 브리핑, 거침없는 트래시 토크로 센세이션을 일으켰으나, 2020년 치명적인 단 한 번의 오더 미스로 인해 입스에 빠지며 2군으로 강등된 후 은퇴했다.'],
       ['선수 경력', '', [['2019 시즌: 화려한 데뷔와 소년 가장', '2019년 만 17세의 나이로 카론 프론티어 1군에 콜업되었다. 당시 팀의 주전 원거리 딜러였던 [[vexa|벡사]]와 함께 리그 최고의 듀오로 꼽혔다.\n패스파인더라는 포지션 특성상 전장의 사선과 이동 경로를 지정하고 스킬 쿨타임과 프레임을 통제하는 역할을 맡았는데, 신인답지 않은 냉혹한 콜과 자비 없는 공격성으로 정규 시즌을 뒤흔들었다. 인터뷰마다 "내 오더대로 밟지 않은 놈들이 문제다", "0.1초 늦은 건 능지 문제"라는 날 선 독설을 내뱉어 안티와 팬을 동시에 끌어모았다. 서머 시즌 결승 진출을 견인하며 차세대 프랜차이즈 스타로 자리매김하는 듯했다.'], ['2020 시즌: 몰락과 은퇴', '라이벌 팀과의 플레이오프 결승 진출전 5세트, 팽팽하던 대치 상황에서 류빛가람의 결정적인 무리한 진입 콜이 대참사로 이어졌다. 이 한타 대패로 넥서스가 밀리며 팀은 준우승에 그쳤고, 커뮤니티와 여론의 모든 화살이 메인 오더였던 류빛가람에게 쏟아졌다.\n이 패배를 기점으로 극심한 심리적 불안과 손가락이 굳는 입스를 겪었다. 스크림과 경기 도중 미니맵을 보거나 마우스를 쥐기만 해도 헛구역질을 할 정도로 상태가 악화되었고, 결국 서머 시즌 중반 2군으로 강등되었다. 이후 잠적, 고등학교 졸업 직후인 2021년 도망치듯 군에 입대했다. 2022년 군 복무 중 계약 만료로 조용히 은퇴 공지가 올라왔다.']]],
@@ -152,7 +153,7 @@ if (D.lock) {
   h += '<div class="lock"><b>이 문서는 열람할 수 없습니다.</b>권리자의 요청에 따라 문서의 열람이 제한되었습니다.</div>';
 } else {
   h += '<div class="doc">';
-  if (D.person) h += `<table class="pinfo"><tr><td colspan="2" class="hd"><small>${D.person.sub}</small><b>${D.person.name}</b></td></tr><tr><td colspan="2" class="img">이미지</td></tr>${D.person.rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
+  if (D.person) h += `<table class="pinfo"><tr><td colspan="2" class="hd"><small>${D.person.sub}</small><b>${D.person.name}</b></td></tr><tr><td colspan="2" class="img${D.person.img ? ' has' : ''}">${D.person.img ? `<img src="${D.person.img}" alt="">` : '이미지'}</td></tr>${D.person.rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
   if (D.info) h += `<table class="info"><tr><th colspan="2" class="hd">${D.infoTitle}</th></tr><tr><td colspan="2" class="img">이미지</td></tr>${D.info.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
   h += `<div class="toc"><b>목차</b><br>${D.body.map((s, i) => `<a href="#s${i + 1}">${i + 1}.</a> ${s[0]}` + (s[2] ? s[2].map((t, j) => `<br>&nbsp;&nbsp;<a href="#s${i + 1}-${j + 1}">${i + 1}.${j + 1}.</a> ${t[0]}`).join('') : '')).join('<br>')}</div>`;
   D.body.forEach((s, i) => {
