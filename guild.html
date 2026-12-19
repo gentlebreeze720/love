@@ -21,7 +21,19 @@ button{font:inherit;cursor:pointer;color:inherit}
 .list{flex:1;min-height:0;overflow-y:auto;padding-bottom:min(46vh,380px);border-top:1px solid #D5DAE6;scrollbar-width:thin;scrollbar-color:#A9B3CF transparent}
 .row{width:100%;min-height:84px;padding:12px 16px;display:flex;align-items:center;gap:16px;text-align:left;border:none;border-bottom:1px solid #D5DAE6;border-left:5px solid transparent;background:transparent;animation:gIn .4s ease both}
 .row[aria-selected="true"]{border-left-color:#2F45D0;background:#FFFFFF}
-.glyph{width:64px;flex:none;display:flex;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:22px}
+.glyph{width:64px;flex:none;display:flex;justify-content:center}
+.cls{display:block;width:40px;height:40px;background:#4B5384;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.row[aria-selected="true"] .cls{background:#2F45D0}
+.ph{flex:none;width:min(240px,28%);aspect-ratio:3/1;border-radius:10px;background:#E2E6F0 center/cover;box-shadow:0 2px 8px rgba(22,32,90,.12)}
+.ginfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;padding:22px 4px 26px;border-bottom:1px solid #D5DAE6}
+.ginfo .rk{display:inline-block;padding:4px 10px;background:#2F45D0;color:#FFFFFF;font-size:13px;font-weight:900}
+.ginfo .nmg{display:flex;align-items:center;gap:16px;margin-top:10px}.ginfo .nmg img{width:72px;height:auto}.ginfo .nmg b{font-size:48px;font-weight:900;color:#16205A;letter-spacing:-.02em}
+.ginfo .st{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #C9D0E2;border-bottom:1px solid #C9D0E2}
+.ginfo .st div{padding:12px 0 10px 12px;border-left:1px solid #C9D0E2}.ginfo .st div:first-child{border-left:none;padding-left:0}
+.ginfo .st b{display:block;font-family:'Silkscreen',monospace;font-size:30px;line-height:1.1;color:#16205A}.ginfo .st span{font-size:12px;color:#5A6690}
+.ginfo h2{margin:0;font-size:24px;font-weight:900;line-height:1.45;color:#16205A}
+.ginfo p{margin:12px 0 0;font-size:14px;line-height:1.9;color:#3A4A6E}
+.ginfo .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:800;color:#2F45D0}
 .txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .badge{padding:3px 9px;font-size:11px;font-weight:700;background:#2F45D0;color:#FFFFFF}
 .badge.sel{background:#FFFFFF;color:#16205A;border:2px solid #16205A;font-family:'Silkscreen',monospace;letter-spacing:.08em}
@@ -105,7 +117,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .xbio{margin:12px 0 0;font-size:15px;line-height:1.6;color:#0F1419}
 .xstat{margin-top:12px;display:flex;gap:16px;font-size:14px;color:#536471}.xstat b{color:#0F1419}
 .xtabs{display:flex;border-bottom:1px solid #EFF3F4}.xtabs span{flex:1;padding:14px 0;text-align:center;font-size:14px;font-weight:700;color:#536471}.xtabs span.on{color:#0F1419;box-shadow:inset 0 -4px 0 #1D9BF0}
-@media (max-width:700px){.g-head,.g-main,.g-foot{padding-left:16px;padding-right:16px}.glyph{width:36px}}
+@media (max-width:700px){.g-head,.g-main,.g-foot{padding-left:16px;padding-right:16px}.glyph{width:36px}.cls{width:30px;height:30px}.ph{width:84px}.row{gap:10px}.nm{font-size:18px}.ginfo{grid-template-columns:1fr}.ginfo .nmg b{font-size:36px}.ginfo .nmg img{width:54px}.ginfo h2{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 .tw{padding:12px 16px;border-bottom:1px solid #EFF3F4;text-align:left}
 .tw .pin{display:flex;align-items:center;gap:6px;margin:0 0 4px 40px;font-size:13px;font-weight:700;color:#536471}
@@ -143,20 +155,29 @@ button{font:inherit;cursor:pointer;color:inherit}
 <header class="g-head">
 <div style="display:flex;align-items:center;gap:16px">
 <img src="assets/obsidian-crest.png" alt="OBSIDIAN 길드 문장" style="width:52px;height:auto;display:block">
-<div><div class="pixel" style="font-size:11px;letter-spacing:.12em;color:#5A6690">GUILD · QUARTZ</div><h1 style="margin:2px 0 0;font-family:'Unbounded',sans-serif;font-weight:800;font-size:28px">OBSIDIAN</h1></div>
+<div><div class="pixel" style="font-size:11px;letter-spacing:.12em;color:#5A6690">GUILD · 흑요석</div><h1 style="margin:2px 0 0;font-family:'Unbounded',sans-serif;font-weight:800;font-size:28px">OBSIDIAN</h1></div>
 </div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
 <span class="chip" style="background:#16205A;color:#FFFFFF">RANK #2</span>
+<span class="chip" style="background:#FFFFFF">MEMBER 32</span>
 <span class="chip" style="background:#FFFFFF">RAID 8인</span>
 <a class="macro" href="select.html" aria-label="캐릭터 선택으로 돌아가기 (ESC)"><span aria-hidden="true">↩</span>돌아가기<kbd>ESC</kbd></a>
 </div>
 </header>
 <main class="g-main">
 <div style="flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:12px">
-<span style="font-size:16px;color:#5A6690">길드원 10명</span>
+<span style="font-size:16px;color:#5A6690">길드원 32명 · 접속 중 10명</span>
 <span style="font-size:13px;color:#5A6690">길드원을 누르면 선택됩니다 · 스크롤해서 더 보기</span>
 </div>
-<div class="list" id="list" role="listbox" aria-label="길드원"></div>
+<div class="list" id="scroll">
+<section class="ginfo" aria-label="흑요석 길드 소개">
+<div><span class="rk">2위</span><div class="nmg"><img src="assets/obsidian-crest.png" alt=""><b>흑요석</b></div>
+<div class="st"><div><b>02</b><span>순위</span></div><div><b>32</b><span>길드원</span></div><div><b style="font-family:inherit;font-weight:900">명문</b><span>특징</span></div></div></div>
+<div><h2>우리는 침묵으로 기록하고,<br>승리로 증명한다.</h2><p>블루페어리의 시작과 역사를 함께해 온 뼈대 있는 명문 길드. 부길드마스터의 정지 사태 여파로 1위 자리를 휴지심에 내주었지만, 올드비들이 ‘가장 이상적인 명문 길드’를 꼽을 때 여전히 가장 먼저 입에 올리는 이름은 흑요석입니다.</p>
+<div class="tags"><span>#길드랭킹2위</span><span>#명문</span><span>#기록</span><span>#역할분담</span></div></div>
+</section>
+<div id="list" role="listbox" aria-label="길드원"></div>
+</div>
 </main>
 <footer class="g-foot">
 <div style="min-width:0"><div class="pixel" style="font-size:11px;color:#5A6690">SELECTED</div><div style="margin-top:2px;font-size:17px;font-weight:900"><span id="selName"></span> <span id="selMeta" style="font-size:13px;font-weight:700;color:#3A4A86"></span></div></div>
@@ -197,22 +218,26 @@ button{font:inherit;cursor:pointer;color:inherit}
 <script src="mapwall.js?v=11"></script>
 <script>
 // 길드원 9명 + 10번은 캐릭터 선택 화면에서 고른 캐릭터
-const chars = { '무음': ['검귀', 277], '벡사': ['호렌', 270] };
+const chars = { '무음': ['검귀', 277, 'assets/mueum-banner.webp'], '벡사': ['호렌', 270, 'assets/vexa-banner.webp'] };
 let me = '벡사';
 try { const v = localStorage.getItem('bf-character'); if (chars[v]) me = v; } catch (e) {}
+// [닉네임, 클래스, 레벨, 직책, 사진]
 const members = [
-  ['석영', '엔트로피', 280, '길드마스터'],
-  ['건전한닉네임28', '권귀', 276, '부길드마스터'],
-  ['세슘', '에피지어', 278, ''],
-  ['우정뭐', '팔라딘', 279, ''],
-  ['가니메데', '베나토르', 270, ''],
-  ['해킹당해서새계정팠', '어비스나이트', 278, ''],
-  ['민트초코솔의눈', '세르카', 270, ''],
-  ['IllIlIIlI', '검귀', 287, ''],
-  ['유스티티아', '아르마투스', 277, ''],
-  [me, chars[me][0], chars[me][1], 'SELECT']
+  ['석영', '엔트로피', 280, '길드마스터', 'assets/guild/seokyoung.webp'],
+  ['건전한닉네임28', '권귀', 276, '부길드마스터', 'assets/guild/gunjeon28.webp'],
+  ['세슘', '에피지어', 278, '', 'assets/guild/cesium.webp'],
+  ['우정뭐', '팔라딘', 279, '', 'assets/guild/ujeong.webp'],
+  ['가니메데', '베나토르', 270, '', 'assets/guild/ganymede.webp'],
+  ['해킹당해서새계정팠', '어비스나이트', 278, '', 'assets/guild/hacked.webp'],
+  ['민트초코솔의눈', '세르카', 270, '', 'assets/guild/mintchoco.webp'],
+  ['IllIlIIlI', '검귀', 287, '', 'assets/guild/illi.webp'],
+  ['유스티티아', '아르마투스', 277, '', 'assets/guild/justitia.webp'],
+  [me, chars[me][0], chars[me][1], 'SELECT', chars[me][2]]
 ];
-const glyphs = ['✦', '◆', '✧', '◇'];
+// 클래스 → 종족
+const RACE = {};
+[['인간', '발키리 셰우트 호렌 메자르 세르카 헤카르'], ['엘프', '팔라딘 퀘이사 펄서 엔트로피 오비탈 파라락스'], ['도깨비', '귀장 기맥사 검귀 권귀 월창 비나리'], ['악마', '어비스나이트 베나토르 아르마투스 에피지어 소울이터 바드']]
+  .forEach(([r, l]) => l.split(' ').forEach(c => RACE[c] = r));
 const list = document.getElementById('list');
 members.forEach((m, i) => {
   const b = document.createElement('button');
@@ -220,14 +245,15 @@ members.forEach((m, i) => {
   b.className = 'row';
   b.setAttribute('role', 'option');
   b.style.animationDelay = (i * 0.05) + 's';
-  b.innerHTML = `<span class="glyph" aria-hidden="true">${glyphs[i % 4]}</span>
-    <span class="txt">${m[3] ? `<span class="badge${m[3] === 'SELECT' ? ' sel' : ''}">${m[3]}</span>` : ''}<span class="nm">${m[0]}</span><span class="mt">${m[1]}<i>|</i>Lv.${m[2]}</span></span>
+  b.innerHTML = `<span class="glyph" aria-hidden="true"><i class="cls" style="--ic:url('assets/class/${m[1]}.png')"></i></span>
+    <span class="txt">${m[3] ? `<span class="badge${m[3] === 'SELECT' ? ' sel' : ''}">${m[3]}</span>` : ''}<span class="nm">${m[0]}</span><span class="mt">${m[1]}<i>|</i>Lv.${m[2]}<i>|</i>${RACE[m[1]] || ''}</span></span>
+    <span class="ph" style="background-image:url('${m[4]}')" aria-hidden="true"></span>
     <span class="no">${String(i + 1).padStart(2, '0')}</span>`;
   b.addEventListener('click', () => select(i));
   list.appendChild(b);
 });
 function select(i) {
-  [...list.children].forEach((el, j) => el.setAttribute('aria-selected', j === i));
+  [...list.querySelectorAll('.row')].forEach((el, j) => el.setAttribute('aria-selected', j === i));
   const m = members[i];
   document.getElementById('selName').textContent = m[0];
   document.getElementById('selMeta').textContent = m[1] + ' · Lv.' + m[2];
@@ -236,6 +262,8 @@ document.getElementById('next').addEventListener('click', e => e.preventDefault(
 select(0);
 // 캐릭터 설명 (내 캐릭터 줄을 누르면 펼치고 접기)
 const details = {
+  '석영': { quote: '난 노력파 이딴 거 안 믿음 그냥 허접 새1끼인데 내가 왜 분석해야 돼 죽어', desc: '흑발 흑안에 군더더기 없는 올블랙 정장 차림. 오더 없이 제멋대로 움직이는 공대원은 가차 없이 잘라 내고, 레이드 중 나온 실수는 타이밍과 판단까지 하나하나 해부한다.',
+    info: [['닉네임','석영'],['클래스','엔트로피'],['레벨','Lv.280'],['캐릭터 성별','남캐'],['종족','엘프'],['칭호','사사게 단골'],['직책','길드마스터']] },
   '무음': { quote: '할 말 끝났으면 뜹시다, 일찍 가야해요.', desc: '0.01초 단위의 프레임으로 적의 공격을 쳐내는 정밀한 맞받기 실력을 자랑하는 상위 랭커.\n군더더기 없이 기계처럼 정교하게 전투를 수행하며 레이드나 일일 숙제가 끝나면 칼같이 접속을 종료한다.',
     info: [['닉네임','무음'],['클래스','검귀'],['레벨','Lv.277'],['캐릭터 성별','여캐'],['종족','도깨비'],['칭호','0.01초 카운터'],['직책','길드원']] },
   '벡사': { quote: '깨면 그만이지.', desc: '재능에 가까울 정도의 프레임의 오차 없는 저격과 카이팅을 구사한다. 게임에 접속하는 일이 새벽 말고는 많지 않아 길드 내에서도 오리무중이다.',
@@ -266,6 +294,21 @@ function toggleDetail() {
   setTimeout(() => { if (me === '무음') showNoti(); else showError(); }, 2500);
 }
 meRow.addEventListener('click', toggleDetail);
+// 길드마스터 석영 줄도 눌러서 소개를 펼치고 접기
+const gmRow = list.children[0], gmDetail = document.createElement('div');
+gmDetail.className = 'detail'; gmDetail.setAttribute('role', 'region'); gmDetail.setAttribute('aria-label', '석영 소개');
+gmRow.querySelector('.mt').insertAdjacentHTML('beforeend', '<span class="chev" aria-hidden="true">▼</span>');
+gmRow.setAttribute('aria-expanded', 'false');
+gmRow.addEventListener('click', () => {
+  const open = gmRow.getAttribute('aria-expanded') !== 'true';
+  gmRow.setAttribute('aria-expanded', open);
+  if (!open) { gmDetail.remove(); return; }
+  const d = details['석영'];
+  gmDetail.innerHTML = `<div>${mark}<p class="quote">${d.quote}</p><p class="desc">${d.desc}</p></div>
+    <div style="border-top:1px solid #D5DAE6">${d.info.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+  gmRow.after(gmDetail);
+  requestAnimationFrame(() => gmDetail.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+});
 // 5초 동안 누르지 않으면 저절로 펼쳐서 다음으로 넘어갑니다.
 setTimeout(() => { if (!fired) { select(members.length - 1); toggleDetail(); } }, 5000);
 // 무음: 오른쪽 위 알림 → 저장되지 않은 작업물 → 포스터

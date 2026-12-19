@@ -131,10 +131,15 @@ const DOCS = {
     ], glitchTo: 'wiki.html?w=obsidian'
   },
   obsidian: {
-    title: '흑요석<span>/블루페어리</span>', name: '흑요석/블루페어리', when: 'NOW', cat: ['BLUE FAIRY', '길드', 'QUARTZ'],
+    title: '흑요석<span>/블루페어리</span>', name: '흑요석/블루페어리', when: 'NOW', cat: ['BLUE FAIRY', '길드', '명문 길드'],
     from: '#C에서 넘어옴',
-    info: [['게임', 'BLUE FAIRY'], ['서버', 'QUARTZ'], ['랭크', '#2'], ['길드원', '10명']], infoTitle: 'OBSIDIAN · 흑요석',
-    body: [['개요', 'BLUE FAIRY 쿼츠 서버의 길드. 레이드 컷이 높기로 유명하다.']]
+    img: 'assets/obsidian-crest.png',
+    info: [['게임', 'BLUE FAIRY'], ['길드 랭킹', '2위'], ['길드마스터', '석영'], ['길드원', '32명'], ['특징', '명문']], infoTitle: '흑요석',
+    body: [
+      ['개요', 'BLUE FAIRY의 길드. 블루페어리의 시작과 역사를 함께해 온 뼈대 있는 명문 길드다.\n길드 슬로건은 "우리는 침묵으로 기록하고, 승리로 증명한다."'],
+      ['역사', '오랫동안 길드 랭킹 최상위권을 지켜 왔으나, 부길드마스터의 정지 사태 여파로 1위 자리를 휴지심에 내주고 현재 2위에 머물러 있다.'],
+      ['평가', '그럼에도 올드비들이 \'가장 이상적인 명문 길드\'를 꼽을 때 여전히 가장 먼저 입에 올리는 이름은 흑요석이다. 기록과 역할 분담을 중시하는 길드로 알려져 있다.']
+    ]
   }
 };
 const key = new URLSearchParams(location.search).get('w') || 'season';
@@ -154,7 +159,7 @@ if (D.lock) {
 } else {
   h += '<div class="doc">';
   if (D.person) h += `<table class="pinfo"><tr><td colspan="2" class="hd"><small>${D.person.sub}</small><b>${D.person.name}</b></td></tr><tr><td colspan="2" class="img${D.person.img ? ' has' : ''}">${D.person.img ? `<img src="${D.person.img}" alt="">` : '이미지'}</td></tr>${D.person.rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
-  if (D.info) h += `<table class="info"><tr><th colspan="2" class="hd">${D.infoTitle}</th></tr><tr><td colspan="2" class="img">이미지</td></tr>${D.info.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
+  if (D.info) h += `<table class="info"><tr><th colspan="2" class="hd">${D.infoTitle}</th></tr><tr><td colspan="2" class="img">${D.img ? `<img src="${D.img}" alt="" style="height:96px;width:auto">` : '이미지'}</td></tr>${D.info.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
   h += `<div class="toc"><b>목차</b><br>${D.body.map((s, i) => `<a href="#s${i + 1}">${i + 1}.</a> ${s[0]}` + (s[2] ? s[2].map((t, j) => `<br>&nbsp;&nbsp;<a href="#s${i + 1}-${j + 1}">${i + 1}.${j + 1}.</a> ${t[0]}`).join('') : '')).join('<br>')}</div>`;
   D.body.forEach((s, i) => {
     h += `<h2 id="s${i + 1}"><span class="n">${i + 1}.</span> ${s[0]}</h2>` + (s[1] ? fmt(s[1]) : '');
