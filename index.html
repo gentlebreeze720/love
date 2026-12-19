@@ -73,17 +73,21 @@ button{font:inherit;cursor:pointer;color:inherit}
 .mw-dday{display:none!important}
 .mw-mus{top:calc(56px + var(--mapH,190px));left:16px;right:16px;width:auto;height:var(--wH,84px);padding:0 14px;align-items:center;gap:12px;box-sizing:border-box}
 .mw-mus .art{flex:none;width:52px;height:52px;border-radius:12px;background:linear-gradient(160deg,#2F45D0,#16205A) center/cover;box-shadow:0 3px 8px rgba(22,32,90,.15)}
-.mw-mus .info{flex:1;min-width:0}
+.mw-mus .info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.mw-mus .info>*{line-height:1.25}
 .mw-mus small{color:#2F45D0;letter-spacing:.08em}
-.mw-mus .t{margin-top:2px;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mw-mus .t{margin:0;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mw-mus .a{font-size:12px;font-weight:500;opacity:.7}
-.mw-mus .eq{margin-top:6px;display:flex;align-items:flex-end;gap:2px;height:14px}
+.mw-mus .eq{margin-top:2px;display:flex;align-items:flex-end;gap:2px;height:12px;line-height:0}
 .mw-mus .eq i{width:3px;height:4px;border-radius:1px;background:#2F45D0}
 .mw-mus.on .eq i{animation:eq .9s ease-in-out infinite alternate}
 .mw-mus .eq i:nth-child(3n){animation-delay:-.3s}.mw-mus .eq i:nth-child(3n+1){animation-delay:-.6s}.mw-mus .eq i:nth-child(4n){animation-duration:.7s}
-@keyframes eq{from{height:3px}to{height:14px}}
-.mw-mus .c{flex:none;margin:0!important;display:flex;align-items:center;gap:14px;height:100%}
-.mw-mus .c button{display:flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;line-height:1;font-size:17px}
+@keyframes eq{from{height:3px}to{height:12px}}
+.mw-mus .c{flex:none;margin:0!important;display:flex;align-items:center;gap:8px;align-self:center}
+.mw-mus .c button{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;line-height:0;color:#16205A}
+.mw-mus .c .pl{width:36px;height:36px;border-radius:50%;background:#16205A;color:#FFFFFF}.mw-mus .c .pl svg{width:16px;height:16px}
+.mw-mus .ipa{display:none}.mw-mus.on .ipa{display:flex}.mw-mus.on .ip{display:none}.mw-mus .ip{display:flex;margin-left:2px}.mw-mus.on .ipa{margin:0}
+.desk:not(.light) .mw-mus .c button{color:#E6ECFF}.desk:not(.light) .mw-mus .c .pl{background:#E6ECFF;color:#16205A}
 .dkbadge{position:absolute;top:-6px;right:-8px;padding:2px 6px;border-radius:999px;background:#D9443A;color:#FFFFFF;font-size:10px;font-weight:800;line-height:1.3;white-space:nowrap}
 .desk.mapfull .mw,.desk.mapfull .apps,.desk.mapfull .dock{visibility:hidden}
 .mback,.mchips{display:none}
@@ -264,7 +268,7 @@ a.bslot:hover{border-color:#2F45D0}
 </nav>
 <button type="button" class="mw mw-map" id="mwMap" aria-label="전체 맵 열기"><b>OBSIDIAN · 흑요석</b></button>
 <div class="mw mw-dday"><small>11.28 · 류빛가람</small><strong id="mwD">D-0</strong><span>생일까지</span></div>
-<div class="mw mw-mus"><span class="art" aria-hidden="true"></span><div class="info"><small>♪ NOW PLAYING</small><div class="t"><span id="mwT"></span> <span class="a" id="mwA"></span></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="c"><button type="button" data-m="musPrev" aria-label="이전 곡">⏮</button><button type="button" data-m="musPlay" aria-label="재생/일시정지" id="mwP">▶</button><button type="button" data-m="musNext" aria-label="다음 곡">⏭</button></div></div>
+<div class="mw mw-mus"><span class="art" aria-hidden="true"></span><div class="info"><small>♪ NOW PLAYING</small><div class="t"><span id="mwT"></span> <span class="a" id="mwA"></span></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="c"><button type="button" data-m="musPrev" aria-label="이전 곡"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 5.5v13L8.5 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button type="button" data-m="musPlay" aria-label="재생/일시정지" id="mwP" class="pl"><span class="ip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ipa"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></svg></span></button><button type="button" data-m="musNext" aria-label="다음 곡"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 5.5v13L15.5 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div></div>
 <button type="button" class="mback" id="mBack">‹ 홈</button>
 <div class="mchips"><button type="button" data-open="notes">INFO</button><button type="button" data-open="prompt">PROMPT</button><button type="button" data-open="banner">BANNER</button><button type="button" data-open="list">LIST</button></div>
 
@@ -790,7 +794,6 @@ showMeta();
     document.getElementById('mwT').textContent = document.getElementById('musTitle').textContent;
     document.getElementById('mwA').textContent = document.getElementById('musArtist').textContent;
     const on = document.getElementById('mus').classList.contains('playing');
-    document.getElementById('mwP').textContent = on ? '⏸' : '▶';
     document.querySelector('.mw-mus').classList.toggle('on', on);
     const v = TRACKS[mi] && TRACKS[mi].yt;
     if (v) document.querySelector('.mw-mus .art').style.backgroundImage = `url(https://i.ytimg.com/vi/${v}/mqdefault.jpg), linear-gradient(160deg,#2F45D0,#16205A)`;
