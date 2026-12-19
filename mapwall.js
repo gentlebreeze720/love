@@ -10,7 +10,16 @@
   svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
   // 휴대폰에서는 맵을 위쪽에 모아 점 4개가 다 보이게
   const mq = window.matchMedia('(max-width:760px)');
-  const fitView = () => { svg.setAttribute('viewBox', mq.matches ? '-440 -300 880 640' : '-700 -470 1400 900'); svg.setAttribute('preserveAspectRatio', mq.matches ? 'xMidYMid meet' : 'xMidYMid slice'); };
+  // 확대: zoom 배율과 화면 중심 이동(zx, zy)으로 viewBox를 좁힘
+  let zoom = 1, zx = 0, zy = 0;
+  const baseView = () => mq.matches ? [-440, -300, 880, 640] : [-700, -470, 1400, 900];
+  const applyView = () => {
+    const [bx, by, bw, bh] = baseView(), w = bw / zoom, h = bh / zoom;
+    const mx = (bw - w) / 2, my = (bh - h) / 2;
+    zx = Math.max(-mx, Math.min(mx, zx)); zy = Math.max(-my, Math.min(my, zy));
+    svg.setAttribute('viewBox', [bx + mx + zx, by + my + zy, w, h].map(v => v.toFixed(1)).join(' '));
+  };
+  const fitView = () => { applyView(); svg.setAttribute('preserveAspectRatio', mq.matches ? 'xMidYMid meet' : 'xMidYMid slice'); };
   fitView(); if (mq.addEventListener) mq.addEventListener('change', fitView);
   svg.setAttribute('aria-hidden', 'true'); svg.classList.add('mapwall');
   // 라이트 / 다크 테마: 다크 색을 라이트 색으로 바꿔 그림
@@ -92,6 +101,41 @@
   // 점의 화면 위치 (창을 점에서 띄울 때 사용)
   window.mapDotRect = (i) => { const g = svg.querySelector('[data-dot="' + i + '"] circle:nth-of-type(2)'); return g ? g.getBoundingClientRect() : null; };
   svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  // 화면 좌표 → 맵 좌표
+  const toMap = (cx, cy) => { const m = svg.getScreenCTM(); if (!m) return null; const p = new DOMPoint(cx, cy).matrixTransform(m.inverse()); return p; };
+  // 확대 배율을 바꾸되 (cx, cy) 아래의 지점은 그대로 두기
+  function zoomTo(nz, cx, cy) {
+    nz = Math.max(1, Math.min(4, nz)); if (nz === zoom) return;
+    const p = cx == null ? null : toMap(cx, cy);
+    if (p) {
+      const [bx, by, bw, bh] = baseView(), ccx = bx + bw / 2 + zx, ccy = by + bh / 2 + zy;
+      const ncx = p.x - (p.x - ccx) * zoom / nz, ncy = p.y - (p.y - ccy) * zoom / nz;
+      zx = ncx - (bx + bw / 2); zy = ncy - (by + bh / 2);
+    }
+    zoom = nz; applyView(); if (zbox) zbox.dataset.z = zoom > 1.01 ? 'on' : '';
+  }
+  window.mapZoom = (f) => f === 0 ? (zx = zy = 0, zoomTo(1)) : zoomTo(zoom * f);
+  // 마우스 휠로 확대 · 축소
+  svg.addEventListener('wheel', (e) => { e.preventDefault(); zoomTo(zoom * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+  // 두 손가락으로 벌리고 오므리기
+  const pts = new Map(); let pinch = 0;
+  svg.addEventListener('pointerdown', (e) => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); last = null; hit = null; e.stopImmediatePropagation(); } }, true);
+  svg.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomTo(zoom * d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; last = null; e.stopImmediatePropagation(); }
+  }, true);
+  const ptsUp = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; };
+  svg.addEventListener('pointerup', ptsUp, true); svg.addEventListener('pointercancel', ptsUp, true);
+  // 더블클릭하면 확대 초기화
+  svg.addEventListener('dblclick', () => window.mapZoom(0));
+  // ＋ / − / 원래대로 버튼 (홈 화면에만)
+  let zbox = null;
+  if (document.querySelector('.apps')) {
+    zbox = document.createElement('div'); zbox.className = 'mapzoom';
+    zbox.innerHTML = '<button type="button" data-z="1.4" aria-label="맵 확대">＋</button><button type="button" data-z="0.714" aria-label="맵 축소">−</button><button type="button" data-z="0" class="rz" aria-label="확대 초기화">⟲</button>';
+    zbox.addEventListener('click', (e) => { const b = e.target.closest('[data-z]'); if (!b) return; const r = svg.getBoundingClientRect(); const f = +b.dataset.z; f ? zoomTo(zoom * f, r.left + r.width / 2, r.top + r.height / 2) : window.mapZoom(0); });
+    desk.appendChild(zbox);
+  }
   // 인트로는 처음 들어올 때 한 번만: 사이트 안에서 돌아온 경우(창 닫기 등)는 건너뜀
   let seen = false;
   try { seen = !!sessionStorage.getItem('bf-intro'); sessionStorage.setItem('bf-intro', '1'); } catch (e) {}
