@@ -185,6 +185,11 @@ a.bslot:hover{border-color:#2F45D0}
 .gtools select{min-height:32px;padding:0 8px;border-radius:8px;border:1px solid #D6D6DD;background:#FFFFFF;font:inherit;font-size:11px}
 .gadd{position:relative;min-height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;background:#2F45D0;color:#FFFFFF;font-size:11px;font-weight:700;cursor:pointer}
 .gadd input{position:absolute;width:1px;height:1px;opacity:0}
+.gadd{border:none;font-family:inherit}
+.gbtn{min-height:32px;padding:0 10px;border-radius:8px;border:1px solid #D6D6DD;background:#FFFFFF;font:inherit;font-size:11px;font-weight:700;color:#3A3A44;cursor:pointer}
+#gAdmin:not([hidden]){display:contents}.glog:not([hidden]){display:inline-flex;gap:6px}.glog input{width:96px;min-height:32px;padding:0 8px;border-radius:8px;border:1px solid #D6D6DD;font:inherit;font-size:12px}
+.gnote{margin-top:16px;font-size:10px;color:#6B6B76;min-height:1em}
+.ggrid:not(.admin) .del{display:none}
 .ggrid{margin-top:14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .ggrid figure{margin:0;position:relative;display:flex;flex-direction:column;gap:4px}
 .ggrid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;border:1px solid #E4E4E8;display:block;cursor:zoom-in}
@@ -353,11 +358,11 @@ a.bslot:hover{border-color:#2F45D0}
 <div class="gmain">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
 <h2 id="gTitle" style="margin:0;font-size:16px;font-weight:900">전체 사진</h2>
-<div class="gtools"><label for="gPick" style="font-size:11px;color:#6B6B76">넣을 폴더</label><select id="gPick"><option>류빛가람</option><option>해류</option><option>사석</option><option>ETC</option></select><label class="gadd">+ 사진 추가<input id="gFile" type="file" accept="image/*" multiple></label></div>
+<div class="gtools"><span id="gAdmin" hidden><label for="gPick" style="font-size:11px;color:#6B6B76">넣을 폴더</label><select id="gPick"><option>류빛가람</option><option>해류</option><option>사석</option><option>ETC</option></select><label class="gadd">+ 사진 추가<input id="gFile" type="file" accept="image/*" multiple></label><button type="button" class="gbtn" id="gMove" hidden></button><button type="button" class="gbtn" id="gOut">로그아웃</button></span><button type="button" class="gbtn" id="gLock" aria-label="갤러리 관리">🔒 관리</button><span id="gLogin" hidden class="glog"><input id="gPw" type="password" inputmode="numeric" placeholder="비밀번호" autocomplete="off" aria-label="관리자 비밀번호"><button type="button" class="gadd" id="gPwGo">확인</button></span></div>
 </div>
 <div class="ggrid" id="gGrid"></div>
-<div class="gempty" id="gEmpty" hidden>아직 사진이 없어요. ‘+ 사진 추가’로 올려 보세요.</div>
-<p style="margin-top:16px;font-size:10px;color:#6B6B76">사진은 지금 쓰는 브라우저에 저장돼요. 다른 기기나 브라우저에서는 보이지 않아요.</p>
+<div class="gempty" id="gEmpty" hidden>아직 사진이 없어요.</div>
+<p id="gNote" class="gnote" aria-live="polite"></p>
 </div>
 </div>
 </section>
@@ -681,12 +686,43 @@ tform.addEventListener('submit', e => {
   } else if (tstage === 'menu') { tform.hidden = true; if (!pick(v)) ask('> ', 'text'); }
 });
 document.getElementById('term').addEventListener('click', () => { if (!tform.hidden) tin.focus(); });
-// 갤러리 (브라우저 저장소에 줄인 크기로 보관)
+// 갤러리: 사이트에 올린 사진(gallery.json)은 모두에게 보이고, 사진 추가·삭제는 관리자만
 const GKEY = 'owo-gallery', GFOLDERS = ['류빛가람', '해류', '사석', 'ETC'];
-let gPhotos = [], gCur = '전체';
-try { gPhotos = JSON.parse(localStorage.getItem(GKEY) || '[]'); } catch (e) { gPhotos = []; }
-gPhotos.forEach(p => { if (!GFOLDERS.includes(p.folder)) p.folder = 'ETC'; });
-function gSave() { try { localStorage.setItem(GKEY, JSON.stringify(gPhotos)); return true; } catch (e) { alert('저장 공간이 가득 찼어요. 오래된 사진을 지운 뒤 다시 올려 주세요.'); return false; } }
+let gPhotos = [], gLocal = [], gCur = '전체';
+try { gLocal = JSON.parse(localStorage.getItem(GKEY) || '[]'); } catch (e) { gLocal = []; }
+const gTok = () => { try { return localStorage.getItem('bf-admin-token') || ''; } catch (e) { return ''; } };
+const gAuthed = () => { try { return sessionStorage.getItem('bf-admin') === '1'; } catch (e) { return false; } };
+const gApi = (path, opt = {}) => fetch('https://api.github.com/repos/' + REPO + '/contents/' + path, { ...opt, headers: { Authorization: 'Bearer ' + gTok(), Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
+const gNote = (t) => { document.getElementById('gNote').textContent = t; };
+const gB64 = (str) => btoa(unescape(encodeURIComponent(str)));
+let gShared = [];
+fetch('gallery.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).then(j => { gShared = Array.isArray(j) ? j : []; gMerge(); }).catch(() => gMerge());
+// 관리자는 이 브라우저에만 있는 사진도 함께 봄
+function gMerge() {
+  const admin = gAuthed();
+  gPhotos = admin ? [...gLocal.map(p => ({ ...p, local: true })), ...gShared] : gShared.slice();
+  gPhotos.forEach(p => { if (!GFOLDERS.includes(p.folder)) p.folder = 'ETC'; });
+  document.getElementById('gAdmin').hidden = !admin;
+  document.getElementById('gLock').hidden = admin;
+  const mv = document.getElementById('gMove');
+  mv.hidden = !(admin && gLocal.length && gTok()); mv.textContent = '이 브라우저 사진 ' + gLocal.length + '장 사이트에 올리기';
+  if (admin) gNote(gTok() ? '관리자 모드: 추가한 사진은 사이트에 올라가 모두에게 보여요.' : '관리자 모드: GitHub 연결 전이라 추가한 사진은 이 브라우저에만 저장돼요. (배너 ⚙ 관리 맨 아래에서 연결)');
+  else gNote('');
+  gRender();
+}
+function gSaveLocal() { try { localStorage.setItem(GKEY, JSON.stringify(gLocal)); return true; } catch (e) { alert('저장 공간이 가득 찼어요. 오래된 사진을 지운 뒤 다시 올려 주세요.'); return false; } }
+async function gSaveShared(list) {
+  const cur = await gApi('gallery.json'); const sha = cur.ok ? (await cur.json()).sha : undefined;
+  const r = await gApi('gallery.json', { method: 'PUT', body: JSON.stringify({ message: '갤러리 수정', content: gB64(JSON.stringify(list, null, 1) + '\n'), sha }) });
+  if (!r.ok) throw new Error('save');
+  gShared = list;
+}
+async function gUpload(p) {
+  const path = 'assets/gallery/' + String(p.id).replace('.', '') + '.jpg';
+  const r = await gApi(path, { method: 'PUT', body: JSON.stringify({ message: '갤러리 사진 추가', content: p.src.split(',')[1] }) });
+  if (!r.ok) throw new Error('upload');
+  return { id: p.id, src: path, name: p.name, folder: p.folder, date: p.date };
+}
 function gShrink(file) {
   return new Promise((res) => {
     const r = new FileReader();
@@ -703,18 +739,47 @@ function gRender() {
   const shown = gCur === '전체' ? gPhotos : gPhotos.filter(p => p.folder === gCur);
   document.getElementById('gEmpty').hidden = shown.length > 0;
   const grid = document.getElementById('gGrid');
-  grid.innerHTML = shown.map(p => `<figure><img src="${p.src}" alt="${gEsc(p.name)}"><button type="button" class="del" data-del="${p.id}" aria-label="사진 지우기">✕</button><figcaption><span>${gEsc(p.folder)}</span><span>${gEsc(p.date || '')}</span></figcaption></figure>`).join('');
-  grid.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { if (!confirm('이 사진을 지울까요?')) return; gPhotos = gPhotos.filter(p => String(p.id) !== b.dataset.del); gSave(); gRender(); }));
+  grid.classList.toggle('admin', gAuthed());
+  grid.innerHTML = shown.map(p => `<figure><img src="${gEsc(p.src)}" alt="${gEsc(p.name)}"><button type="button" class="del" data-del="${p.id}" aria-label="사진 지우기">✕</button><figcaption><span>${gEsc(p.folder)}${p.local ? ' · 이 브라우저' : ''}</span><span>${gEsc(p.date || '')}</span></figcaption></figure>`).join('');
+  grid.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
+    if (!gAuthed() || !confirm('이 사진을 지울까요?')) return;
+    const id = b.dataset.del;
+    if (gLocal.some(p => String(p.id) === id)) { gLocal = gLocal.filter(p => String(p.id) !== id); gSaveLocal(); gMerge(); return; }
+    if (!gTok()) { gNote('사이트에 올라간 사진은 GitHub 연결 후에 지울 수 있어요.'); return; }
+    try { gNote('지우는 중…'); await gSaveShared(gShared.filter(p => String(p.id) !== id)); gNote('지웠어요. 다른 사람에게는 1~2분 뒤에 반영돼요.'); gMerge(); }
+    catch (e) { gNote('지우지 못했어요. 토큰 권한을 확인해 주세요.'); }
+  }));
   grid.querySelectorAll('img').forEach(im => im.addEventListener('click', () => { document.getElementById('gViewImg').src = im.src; document.getElementById('gView').classList.add('on'); }));
 }
+// 관리자 로그인 (배너 관리와 같은 비밀번호)
+document.getElementById('gLock').addEventListener('click', () => { const l = document.getElementById('gLogin'); l.hidden = !l.hidden; if (!l.hidden) document.getElementById('gPw').focus(); });
+function gLogin() {
+  const pw = document.getElementById('gPw');
+  if (pw.value.trim() !== '1846') { gNote('비밀번호가 맞지 않아요.'); pw.value = ''; return; }
+  try { sessionStorage.setItem('bf-admin', '1'); } catch (e) {}
+  pw.value = ''; document.getElementById('gLogin').hidden = true; gMerge();
+}
+document.getElementById('gPwGo').addEventListener('click', gLogin);
+document.getElementById('gPw').addEventListener('keydown', e => { if (e.key === 'Enter') gLogin(); });
+document.getElementById('gOut').addEventListener('click', () => { try { sessionStorage.removeItem('bf-admin'); } catch (e) {} gMerge(); });
 document.getElementById('gFile').addEventListener('change', async (e) => {
-  const folder = document.getElementById('gPick').value;
-  for (const f of [...e.target.files].filter(f => f.type.startsWith('image/'))) {
-    const src = await gShrink(f), d = new Date();
-    gPhotos.unshift({ id: Date.now() + Math.random(), src, name: f.name, folder, date: `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}` });
-    if (!gSave()) { gPhotos.shift(); break; }
-  }
-  e.target.value = ''; gRender();
+  if (!gAuthed()) return;
+  const folder = document.getElementById('gPick').value, files = [...e.target.files].filter(f => f.type.startsWith('image/'));
+  e.target.value = '';
+  const made = [];
+  for (const f of files) { const src = await gShrink(f), d = new Date(); made.push({ id: Date.now() + Math.random(), src, name: f.name, folder, date: `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}` }); }
+  if (!gTok()) { gLocal = [...made.reverse(), ...gLocal]; if (!gSaveLocal()) gLocal = gLocal.slice(made.length); gMerge(); return; }
+  try {
+    const up = []; for (let i = 0; i < made.length; i++) { gNote(`사진 올리는 중… (${i + 1}/${made.length})`); up.push(await gUpload(made[i])); }
+    await gSaveShared([...up.reverse(), ...gShared]); gNote('올렸어요. 다른 사람에게는 1~2분 뒤에 보여요.'); gMerge();
+  } catch (err) { gNote('올리지 못했어요. 토큰 권한을 확인해 주세요.'); }
+});
+document.getElementById('gMove').addEventListener('click', async () => {
+  if (!gAuthed() || !gTok() || !gLocal.length) return;
+  try {
+    const up = []; for (let i = 0; i < gLocal.length; i++) { gNote(`사진 옮기는 중… (${i + 1}/${gLocal.length})`); up.push(await gUpload(gLocal[i])); }
+    await gSaveShared([...up, ...gShared]); gLocal = []; gSaveLocal(); gNote('이 브라우저 사진을 사이트에 올렸어요.'); gMerge();
+  } catch (err) { gNote('올리지 못했어요. 토큰 권한을 확인해 주세요.'); }
 });
 document.getElementById('gView').addEventListener('click', () => document.getElementById('gView').classList.remove('on'));
 gRender();
