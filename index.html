@@ -761,7 +761,7 @@ renderWCal(); setInterval(renderWCal, 60000);
   document.getElementById('tdList').innerHTML = TODO.map(([t, x]) => `<li><span class="ck" aria-hidden="true"></span><b class="tt">${t}</b><span class="tx">${x}</span></li>`).join('');
   document.getElementById('tdCount').textContent = TODO.length + '개';
 })();
-// ── 핑 휠: 맵 빈 곳을 좌클릭(휴대폰은 전체 맵에서 탭) → 핑을 골라 맵 위에 꽂기 (맵을 돌리면 같이 돎)
+// ── 핑 휠: 컴퓨터에서 맵 빈 곳을 좌클릭 → 핑을 골라 맵 위에 꽂기 (맵을 돌리면 같이 돎)
 (() => {
   const P = [['집결', '!', '#E2A94E'], ['확인', '?', '#7088DC'], ['이동', '✓', '#5DB48C'], ['위험', '✕', '#D9707F']]; // 위·오른쪽·아래·왼쪽
   let wheel = null, wx = 0, wy = 0, pins = [], loop = 0;
@@ -780,6 +780,8 @@ renderWCal(); setInterval(renderWCal, 60000);
     close(); if (!loop) place();
   }
   window.onMapBlank = (e) => {
+    // 컴퓨터에서 마우스 좌클릭할 때만 (휴대폰 터치·좁은 화면에서는 안 뜸)
+    if (e.pointerType !== 'mouse' || matchMedia('(max-width:760px)').matches) return;
     if (wheel) { close(); return; }
     const g = window.mapGround && window.mapGround(e.clientX, e.clientY); if (!g) return;
     [wx, wy] = g; const [x, y] = rel(e.clientX, e.clientY);
