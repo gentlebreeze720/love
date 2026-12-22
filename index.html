@@ -260,23 +260,23 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 .pingbox{position:absolute;z-index:2;left:26px;bottom:24px;width:290px;box-sizing:border-box;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.62);border:1px solid rgba(214,214,221,.8);box-shadow:0 8px 24px rgba(22,32,90,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:7px}
 .pingbox b.h{font-family:'Silkscreen',monospace;font-size:12px;font-weight:400;letter-spacing:.06em;color:#2F45D0}
 .pingbox .r{display:flex;align-items:center;gap:8px;font-size:12px;color:#16205A}.pingbox .r span{color:#6B7394}
-.pingbox .hint{margin-top:2px;font-size:11px;color:#8A8FA8}
+.ph2{display:flex;justify-content:space-between;align-items:baseline}.ph2 span{font-size:11px;color:#8A8FA8}
 .pk{flex:none;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;background:var(--c)}
 .pk i{transform:rotate(45deg);font-style:normal;font-size:10px;font-weight:900;color:#FFFFFF}
-.pwheel{position:absolute;z-index:30;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:radial-gradient(circle,transparent 34px,rgba(22,32,90,.28) 35px);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(22,32,90,.18);animation:pwIn .16s ease-out both;touch-action:none}
-.pwheel button{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border:none;border-radius:50%;background:var(--c);opacity:.78;color:#FFFFFF;font:inherit;font-weight:900;font-size:15px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s,opacity .12s}
-.pwheel button small{font-size:10px;margin-top:2px}.pwheel button.hi,.pwheel button:hover{opacity:1;transform:scale(1.12)}
+.pwheel{position:absolute;z-index:30;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:radial-gradient(circle,transparent 38px,rgba(22,32,90,.16) 39px);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 10px 30px rgba(22,32,90,.12);animation:pwIn .16s ease-out both}
+.pwheel button{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border:none;border-radius:50%;background:var(--c);opacity:.62;color:#FFFFFF;font:inherit;font-weight:900;font-size:17px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s,opacity .12s}
+.pwheel button small{font-size:10px;margin-top:2px}.pwheel button:hover{opacity:.9;transform:scale(1.1)}
 .pwheel .ctr{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 0 3px rgba(22,32,90,.25)}
 @keyframes pwIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .ppin{position:absolute;z-index:4;pointer-events:none;animation:ppOut .5s ease 9.5s forwards}
-.ppin .ring{position:absolute;left:0;top:0;width:76px;height:38px;margin:-19px 0 0 -38px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:ppRing 1.6s ease-out 3}
+.ppin .ring{position:absolute;left:0;top:0;width:110px;height:55px;margin:-27.5px 0 0 -55px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:ppRing 1.6s ease-out 3}
 .ppin .ring:nth-child(2){animation-delay:.5s}
-.ppin .pk{position:absolute;left:-15px;top:-50px;width:30px;height:30px;box-shadow:0 6px 14px rgba(22,32,90,.2);animation:ppDrop .35s cubic-bezier(.3,1.6,.5,1) both;opacity:.92}
-.ppin .pk i{font-size:14px}
-.ppin .st{position:absolute;left:-1px;top:-22px;width:2px;height:22px;background:var(--c);opacity:.8}
-.ppin .lb{position:absolute;left:20px;top:-52px;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.85);color:#16205A;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 2px 8px rgba(22,32,90,.12)}
+.ppin .pk{position:absolute;left:-21px;top:-70px;width:42px;height:42px;box-shadow:0 6px 14px rgba(22,32,90,.16);animation:ppDrop .35s cubic-bezier(.3,1.6,.5,1) both;opacity:.72}
+.ppin .pk i{font-size:19px}
+.ppin .st{position:absolute;left:-1.5px;top:-30px;width:3px;height:30px;background:var(--c);opacity:.6}
+.ppin .lb{position:absolute;left:28px;top:-70px;opacity:.85;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.85);color:#16205A;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 2px 8px rgba(22,32,90,.12)}
 @keyframes ppRing{from{transform:scale(.3);opacity:.9}to{transform:scale(1.3);opacity:0}}
-@keyframes ppDrop{from{transform:translateY(-14px) rotate(-45deg);opacity:0}to{transform:rotate(-45deg);opacity:.92}}
+@keyframes ppDrop{from{transform:translateY(-14px) rotate(-45deg);opacity:0}to{transform:rotate(-45deg);opacity:.72}}
 @keyframes ppOut{to{opacity:0}}
 .desk:not(.light) .pingbox{background:rgba(16,26,56,.6);border-color:rgba(255,255,255,.12)}.desk:not(.light) .pingbox .r{color:#E6ECFF}.desk:not(.light) .ppin .lb{background:rgba(16,26,56,.85);color:#E6ECFF}
 @media (max-width:760px){.pingbox{display:none}}
@@ -365,7 +365,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 <div class="wg wwx" id="wwx" aria-label="날씨"><span class="wxc">서울특별시</span><b class="wxt" id="wxT">--°</b><span class="wxi" id="wxI" aria-hidden="true"></span><span class="wxs" id="wxS">불러오는 중</span><span class="wxr" id="wxR"></span></div>
 <div class="wg wtodo" aria-label="할 일"><div class="wth"><b>TODO</b><span id="tdCount"></span></div><ul id="tdList"></ul></div>
 </div>
-<div class="pingbox" aria-label="핑 휠 안내"><b class="h">PING WHEEL</b><div class="r"><span class="pk" style="--c:#E2A94E"><i>!</i></span><b>집결</b><span>여기로 모여</span></div><div class="r"><span class="pk" style="--c:#7088DC"><i>?</i></span><b>확인</b><span>뭐가 있어</span></div><div class="r"><span class="pk" style="--c:#5DB48C"><i>✓</i></span><b>이동</b><span>가는 중</span></div><div class="r"><span class="pk" style="--c:#D9707F"><i>✕</i></span><b>위험</b><span>가지 마</span></div><div class="hint">맵을 오른쪽 클릭 → 고르기 (끌어서 놓아도 돼요)</div></div>
+<div class="pingbox" aria-label="핑 휠 안내"><div class="ph2"><b class="h">PING WHEEL</b><span>맵 빈 곳 좌클릭</span></div><div class="r"><span class="pk" style="--c:#E2A94E"><i>!</i></span><b>집결</b><span>여기로 모여</span></div><div class="r"><span class="pk" style="--c:#7088DC"><i>?</i></span><b>확인</b><span>뭐가 있어</span></div><div class="r"><span class="pk" style="--c:#5DB48C"><i>✓</i></span><b>이동</b><span>가는 중</span></div><div class="r"><span class="pk" style="--c:#D9707F"><i>✕</i></span><b>위험</b><span>가지 마</span></div></div>
 <div class="files" aria-label="폴더">
 <button type="button" class="fd" data-folder="Lost"><svg class="fsv" aria-hidden="true" viewBox="0 0 64 50"><path d="M3 9 c0-3 2-5 5-5 h15 c2 0 3 .6 4.2 1.8 L30 9 h26 c3 0 5 2 5 5 v29 c0 3-2 5-5 5 H8 c-3 0-5-2-5-5z" fill="#5FAEE8"/><path d="M3 15 c0-2.2 1.8-4 4-4 h50 c2.2 0 4 1.8 4 4 v28 c0 3-2 5-5 5 H8 c-3 0-5-2-5-5z" fill="url(#fg)"/><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AD3FA"/><stop offset="1" stop-color="#6DBBF0"/></linearGradient></defs><path d="M3.5 15.5 h57" stroke="#FFFFFF" stroke-opacity=".45"/></svg><span class="fl">Lost</span></button>
 <button type="button" class="fd" data-folder="and"><svg class="fsv" aria-hidden="true" viewBox="0 0 64 50"><path d="M3 9 c0-3 2-5 5-5 h15 c2 0 3 .6 4.2 1.8 L30 9 h26 c3 0 5 2 5 5 v29 c0 3-2 5-5 5 H8 c-3 0-5-2-5-5z" fill="#5FAEE8"/><path d="M3 15 c0-2.2 1.8-4 4-4 h50 c2.2 0 4 1.8 4 4 v28 c0 3-2 5-5 5 H8 c-3 0-5-2-5-5z" fill="url(#fg)"/><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AD3FA"/><stop offset="1" stop-color="#6DBBF0"/></linearGradient></defs><path d="M3.5 15.5 h57" stroke="#FFFFFF" stroke-opacity=".45"/></svg><span class="fl">and</span></button>
@@ -482,11 +482,11 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 <div class="win-bar mbar2"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="tbtn">편집 ⌄</span><span class="tbtn">≡ ⌄</span><span class="sp"></span><span class="tbtn round" aria-hidden="true">⠿</span><span class="srch"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15 L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>검색</span></div>
 <div class="pwrap"><div class="plist"><b class="ph1">최근 통화</b><ul id="callList"></ul></div><div class="pdet" id="callDet"></div></div>
 </section>
-<section class="pop" id="msg" style="--w:820px;height:min(500px,calc(100% - 60px))" aria-label="메시지">
+<section class="pop" id="msg" style="--w:820px;height:min(620px,calc(100% - 60px))" aria-label="메시지">
 <div class="win-bar mbar2"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="srch" style="width:190px;margin-left:10px"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15 L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>검색</span><span class="sp"></span><span class="mto" id="msgTo"></span><span class="sp"></span><span class="tbtn round" aria-hidden="true">✎</span></div>
 <div class="mwrap"><ul class="mside" id="msgList"></ul><div class="mthread"><div class="mbody" id="msgBody"></div><div class="minput"><span>iMessage</span></div></div></div>
 </section>
-<section class="pop" id="folder" style="--w:760px;height:min(440px,calc(100% - 60px))" aria-label="폴더">
+<section class="pop" id="folder" style="--w:620px;height:min(540px,calc(100% - 60px))" aria-label="폴더">
 <div class="win-bar fbar"><span class="fl3"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span></span><span class="nav2"><b>‹</b><i></i><b class="off">›</b></span><span class="t2" id="fdTitle">폴더</span><span class="sp"></span><span class="vgrp"><b class="on">▦</b><b>☰</b><b>▥</b><b>▭</b></span><span class="vgrp"><b>⋯</b></span><span class="tbtn round"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15 L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
 <div class="fwin2"><nav class="fside2"><span class="fi"><i class="fic2">◷</i>최근 항목</span><span class="fi"><i class="fic2">⚇</i>공유</span><em>즐겨찾기</em><span class="fi"><i class="fic2">A</i>응용 프로그램</span><span class="fi"><i class="fic2">▭</i>데스크탑</span><span class="fi"><i class="fic2">▯</i>문서</span><span class="fi"><i class="fic2">↓</i>다운로드</span><em>위치</em><em>태그</em><span class="fi"><i class="tg" style="border:1.6px solid #8A8A96;background:transparent"></i>무제</span><span class="fi"><i class="tg" style="background:#F0453B"></i>빨간색</span><span class="fi"><i class="tg" style="background:#F2932B"></i>주황색</span></nav><div class="fmain2" id="fdMain"></div></div>
 </section>
@@ -762,40 +762,34 @@ renderWCal(); setInterval(renderWCal, 60000);
   document.getElementById('tdList').innerHTML = TODO.map(([t, x]) => `<li><span class="ck" aria-hidden="true"></span><b class="tt">${t}</b><span class="tx">${x}</span></li>`).join('');
   document.getElementById('tdCount').textContent = TODO.length + '개';
 })();
-// ── 핑 휠: 맵을 오른쪽 클릭(휴대폰은 전체 맵에서 길게 누르기) → 핑 찍기
+// ── 핑 휠: 맵 빈 곳을 좌클릭(휴대폰은 전체 맵에서 탭) → 핑을 골라 맵 위에 꽂기 (맵을 돌리면 같이 돎)
 (() => {
   const P = [['집결', '!', '#E2A94E'], ['확인', '?', '#7088DC'], ['이동', '✓', '#5DB48C'], ['위험', '✕', '#D9707F']]; // 위·오른쪽·아래·왼쪽
-  const svg = deskEl.querySelector('.mapwall'); if (!svg) return;
-  let wheel = null, ox = 0, oy = 0, held = false;
-  const at = (e) => { const d = deskEl.getBoundingClientRect(); return [e.clientX - d.left, e.clientY - d.top]; };
-  const pick = (x, y) => { const dx = x - ox, dy = y - oy; if (Math.hypot(dx, dy) < 24) return -1; const a = Math.atan2(dy, dx) * 180 / Math.PI; return a < -135 || a >= 135 ? 3 : a < -45 ? 0 : a < 45 ? 1 : 2; };
-  function close() { if (wheel) { wheel.remove(); wheel = null; } held = false; }
+  let wheel = null, wx = 0, wy = 0, pins = [], loop = 0;
+  const rel = (x, y) => { const d = deskEl.getBoundingClientRect(); return [x - d.left, y - d.top]; };
+  const close = () => { if (wheel) { wheel.remove(); wheel = null; } };
+  function place() {
+    pins = pins.filter(p => p.el.isConnected);
+    pins.forEach(p => { const q = window.mapProject && window.mapProject(p.x, p.y, 0); if (!q) return; const [x, y] = rel(q[0], q[1]); p.el.style.left = x + 'px'; p.el.style.top = y + 'px'; });
+    loop = pins.length ? requestAnimationFrame(place) : 0;
+  }
   function drop(i) {
-    const [n, k, c] = P[i], p = document.createElement('div');
-    p.className = 'ppin'; p.style.cssText = `left:${ox}px;top:${oy}px;--c:${c}`;
-    p.innerHTML = `<span class="ring"></span><span class="ring"></span><span class="st"></span><span class="pk"><i>${k}</i></span><span class="lb">${n}</span>`;
-    deskEl.appendChild(p); setTimeout(() => p.remove(), 10200); close();
+    const [n, k, c] = P[i], el = document.createElement('div');
+    el.className = 'ppin'; el.style.setProperty('--c', c);
+    el.innerHTML = `<span class="ring"></span><span class="ring"></span><span class="st"></span><span class="pk"><i>${k}</i></span><span class="lb">${n}</span>`;
+    deskEl.appendChild(el); pins.push({ el, x: wx, y: wy }); setTimeout(() => el.remove(), 10200);
+    close(); if (!loop) place();
   }
-  function open(x, y, h) {
-    close(); ox = x; oy = y; held = h;
+  window.onMapBlank = (e) => {
+    if (wheel) { close(); return; }
+    const g = window.mapGround && window.mapGround(e.clientX, e.clientY); if (!g) return;
+    [wx, wy] = g; const [x, y] = rel(e.clientX, e.clientY);
     wheel = document.createElement('div'); wheel.className = 'pwheel'; wheel.style.left = x + 'px'; wheel.style.top = y + 'px';
-    wheel.innerHTML = '<span class="ctr"></span>' + P.map(([n, k, c], i) => { const a = [-90, 0, 90, 180][i] * Math.PI / 180; return `<button type="button" style="--c:${c};left:${100 + 66 * Math.cos(a)}px;top:${100 + 66 * Math.sin(a)}px" data-p="${i}">${k}<small>${n}</small></button>`; }).join('');
-    wheel.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) drop(+b.dataset.p); });
+    wheel.innerHTML = '<span class="ctr"></span>' + P.map(([n, k, c], i) => { const a = [-90, 0, 90, 180][i] * Math.PI / 180; return `<button type="button" style="--c:${c};left:${115 + 76 * Math.cos(a)}px;top:${115 + 76 * Math.sin(a)}px" data-p="${i}">${k}<small>${n}</small></button>`; }).join('');
+    wheel.addEventListener('click', (ev) => { const b = ev.target.closest('[data-p]'); if (b) drop(+b.dataset.p); });
     deskEl.appendChild(wheel);
-  }
-  svg.addEventListener('contextmenu', (e) => { e.preventDefault(); if (!wheel) { const [x, y] = at(e); open(x, y, false); } });
-  svg.addEventListener('pointerdown', (e) => { if (e.button === 2) { e.stopImmediatePropagation(); const [x, y] = at(e); open(x, y, true); } }, true);
-  // 휠이 떠 있는 동안에는 맵이 돌아가지 않게
-  svg.addEventListener('pointermove', (e) => { if (wheel) e.stopImmediatePropagation(); }, true);
-  // 휴대폰: 전체 맵에서 길게 누르기
-  let lp = null, sx = 0, sy = 0;
-  svg.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch' || !deskEl.classList.contains('mapfull')) return; sx = e.clientX; sy = e.clientY; lp = setTimeout(() => { const [x, y] = at(e); open(x, y, true); if (navigator.vibrate) navigator.vibrate(12); }, 480); });
-  svg.addEventListener('pointermove', (e) => { if (lp && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) { clearTimeout(lp); lp = null; } });
-  window.addEventListener('pointerup', () => { clearTimeout(lp); lp = null; });
-  // 누른 채로 끌어서 고르기
-  window.addEventListener('pointermove', (e) => { if (!wheel || !held) return; const [x, y] = at(e), i = pick(x, y); wheel.querySelectorAll('[data-p]').forEach((b, j) => b.classList.toggle('hi', j === i)); if (e.pointerType === 'touch') e.preventDefault(); }, { passive: false });
-  window.addEventListener('pointerup', (e) => { if (!wheel || !held) return; const [x, y] = at(e), i = pick(x, y); held = false; if (i >= 0) drop(i); });
-  document.addEventListener('pointerdown', (e) => { if (wheel && !held && !wheel.contains(e.target)) close(); });
+  };
+  document.addEventListener('pointerdown', (e) => { if (wheel && !wheel.contains(e.target)) close(); }, true);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 })();
 // ── 폴더 (파인더 모양, 지금은 비어 있음)
@@ -811,7 +805,7 @@ const ICO = { call: '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M8
   const CALLS = [
     ['류빛가람', 'miss', '휴대전화', '오전 3:12', '오늘 · 오전 3:12'],
     ['류빛가람', 'miss', '휴대전화', '오전 3:09', '오늘 · 오전 3:09'],
-    ['석영', 'out', '휴대전화', '어제', '어제 · 오후 8:02', '2분'],
+    ['류빛가람', 'out', '휴대전화', '어제', '어제 · 오후 8:02', '2분'],
     ['류빛가람', 'miss', '휴대전화', '어제', '어제 · 오후 11:28'],
     ['건전한닉네임28', 'in', '휴대전화', '일요일', '일요일 · 오후 7:55', '48초'],
     ['알 수 없음', 'miss', '대한민국', '목요일', '목요일 · 오전 1:28']
@@ -833,7 +827,7 @@ const ICO = { call: '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M8
 (() => {
   const TH = [
     { n: '류빛가람', t: '오전 3:14', p: '입력 중…', items: [['ts', '오늘 오전 3:14'], ['typ']] },
-    { n: '흑요석 길드', t: '어제', p: '오늘 20:00 정기 레이드', items: [['ts', '어제 오후 6:00'], ['in', '오늘 20:00 정기 레이드']] }
+    { n: '건전한닉네임28', t: '어제', p: '오늘 20:00 정기 레이드', items: [['ts', '어제 오후 6:00'], ['in', '오늘 20:00 정기 레이드']] }
   ];
   const list = document.getElementById('msgList'), body = document.getElementById('msgBody');
   list.innerHTML = TH.map((c, i) => `<li data-i="${i}"><span class="cav">${ini(c.n)}</span><span class="mt2"><div><b>${c.n}</b><small>${c.t}</small></div><p>${c.p}</p></span></li>`).join('');

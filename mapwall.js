@@ -72,7 +72,10 @@
     if (gt > 0.99) b.push(prism(oct(40), 260, 380, '#7CCBFF'), prism(oct(26), 380, 460, '#7CCBFF', 'M' + P(500, 450, 460) + 'L' + P(500, 450, 520)));
     b.sort((p, q) => p.d - q.d);
     const fo = Math.min(1, prog * 2.5).toFixed(2);
-    let h = '<g opacity="' + fo + '">' + '<path d="' + grid + '" stroke="#1F4E8C" stroke-width="1" opacity=".4" fill="none"/>'
+    // 바닥 격자는 도시 바깥으로 갈수록 흐려지게 (끝선이 뚝 끊겨 보이지 않도록)
+    const [gx, gy] = P(500, 450, 0).split(',').map(Number), gr = 640 * K;
+    let h = '<defs><radialGradient id="wpGF" gradientUnits="userSpaceOnUse" cx="' + gx + '" cy="' + gy + '" r="' + gr.toFixed(1) + '" gradientTransform="translate(' + gx + ' ' + gy + ') scale(1 ' + sp.toFixed(3) + ') translate(' + (-gx) + ' ' + (-gy) + ')"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="wpGM" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="8000" height="8000"><rect x="-4000" y="-4000" width="8000" height="8000" fill="url(#wpGF)"/></mask></defs>'
+      + '<g opacity="' + fo + '">' + '<path d="' + grid + '" stroke="#1F4E8C" stroke-width="1" opacity=".4" fill="none" mask="url(#wpGM)"/>'
       + '<path d="' + cells(D.C['0']) + '" fill="#0E3866" fill-opacity=".85" stroke="#6FD3FF" stroke-opacity=".45" stroke-width=".7"/>'
       + '<path d="' + cells(D.C['1'].concat(D.C['2'])) + '" fill="#155294" fill-opacity=".9" stroke="#7CCBFF" stroke-opacity=".6" stroke-width=".7"/>'
       + '<path d="' + cells(D.C['3']) + '" fill="#5A1E45" fill-opacity=".85" stroke="#FF6FB5" stroke-opacity=".55" stroke-width=".7"/>'
@@ -89,7 +92,13 @@
         + '<rect x="' + (+px - 24) + '" y="' + (+py - 24) + '" width="' + (48 + NAMES[i].length * 13) + '" height="48" fill="transparent"/></g>';
     });
     dyn.innerHTML = th(h);
+    PROJ = P; GK = { c, s, K, sp };
+    if (window.onMapDraw) window.onMapDraw();
   }
+  let PROJ = null, GK = null;
+  // 맵 바닥 좌표 ↔ 화면 좌표 (핑을 맵에 꽂을 때 사용)
+  window.mapProject = (x, y, z) => { if (!PROJ) return null; const [px, py] = PROJ(x, y, z || 0).split(',').map(Number), m = svg.getScreenCTM(); if (!m) return null; const p = new DOMPoint(px, py).matrixTransform(m); return [p.x, p.y]; };
+  window.mapGround = (cx, cy) => { const m = svg.getScreenCTM(); if (!m || !GK) return null; const p = new DOMPoint(cx, cy).matrixTransform(m.inverse()), { c, s, K, sp } = GK; const u = p.x / K, v = (p.y - 60) / (sp * K), xr = (u + v) * 0.7071, yr = (v - u) * 0.7071; return [xr * c + yr * s + 500, -xr * s + yr * c + 450]; };
   function tick() { if (dirty) { draw(); dirty = false; } requestAnimationFrame(tick); }
   let sx = 0, sy = 0, hit = null;
   svg.addEventListener('pointerdown', (e) => { const g = e.target.closest && e.target.closest('[data-dot]'); hit = g ? +g.dataset.dot : null; sx = e.clientX; sy = e.clientY; last = e.clientX; lastY = e.clientY; svg.setPointerCapture(e.pointerId); svg.classList.add('grab'); });
@@ -97,7 +106,9 @@
   const up = (e) => {
     last = null; svg.classList.remove('grab');
     // 점을 (끌지 않고) 누르면 그 점에 연결된 창 열기
-    if (hit !== null && e && e.type === 'pointerup' && Math.hypot(e.clientX - sx, e.clientY - sy) < 6 && window.onMapDot) window.onMapDot(hit);
+    const tap = e && e.type === 'pointerup' && e.button === 0 && Math.hypot(e.clientX - sx, e.clientY - sy) < 6;
+    if (tap && hit !== null && window.onMapDot) window.onMapDot(hit);
+    else if (tap && hit === null && window.onMapBlank) window.onMapBlank(e);
     hit = null;
   };
   // 점의 화면 위치 (창을 점에서 띄울 때 사용)
