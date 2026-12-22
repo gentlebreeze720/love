@@ -252,13 +252,14 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}.wg{transiti
 .wcg .h{font-size:9.5px;color:#8A8A96}.wcg .s{color:#D9443A}.wcg .sa{color:#2F45D0}.wcg .o{opacity:.0}
 .wcg .t{position:relative;color:#FFFFFF}.wcg .t::before{content:"";position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;background:#D9443A;z-index:-1}
 .wcg .an{color:#2F45D0;box-shadow:inset 0 -2px #2F45D0}
-.wcd{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px;font-weight:700;line-height:14px;color:#4A4A55;white-space:nowrap}.wcd span,.wcd b{display:flex;align-items:center;height:14px}.wcd b{font-family:'Silkscreen',monospace;font-size:11px;font-weight:400;color:#2F45D0}
+.wcd{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px;font-weight:700;line-height:14px;color:#4A4A55;white-space:nowrap}.wcd span,.wcd b{display:flex;align-items:center;gap:3px;height:14px}.wcd b{font-family:'Silkscreen',monospace;font-size:11px;font-weight:400;color:#2F45D0}
 .wwx{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(94,122,214,.92),rgba(47,69,208,.88));border-color:transparent;color:#FFFFFF}
 .wxc{font-size:13px;font-weight:800}.wxt{font-size:44px;font-weight:300;line-height:1.05;margin-top:2px}
 .wxi{margin-top:auto;height:20px}.wxi svg{display:block}.wxs{font-size:12px;font-weight:700;margin-top:2px}.wxr{font-size:11px;font-weight:700;opacity:.85}
-.wtodo{grid-column:span 2;display:flex;flex-direction:column}
+.wtodo{grid-column:span 2;display:flex;flex-direction:column;height:96px}
+#tdList .tt{flex:none;font-family:'Silkscreen',monospace;font-size:12px;font-weight:400;color:#2F45D0}.hrt{font-style:normal;color:#E5576F}
 .wth{display:flex;justify-content:space-between;align-items:baseline}.wth b{font-family:'Silkscreen',monospace;font-size:13px;letter-spacing:.06em;color:#2F45D0}.wth span{font-size:11px;color:#8A8A96}
-#tdList{flex:1;margin:8px 0 6px;padding:0;list-style:none;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+#tdList{flex:1;margin:10px 0 0;padding:0;list-style:none;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
 #tdList li{display:flex;align-items:center;gap:8px;font-size:13px;min-height:22px}
 #tdList .ck{flex:none;width:18px;height:18px;padding:0;border-radius:50%;border:1.6px solid #B5B5C0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:11px}
 #tdList li.done .ck{background:#2F45D0;border-color:#2F45D0}#tdList li.done .tx{color:#A0A0AA;text-decoration:line-through}
@@ -270,7 +271,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}.wg{transiti
 .desk:not(.light) .wg:not(.wwx){background:rgba(16,26,56,.72);border-color:rgba(255,255,255,.12);color:#E6ECFF}
 .desk:not(.light) .wcd,.desk:not(.light) .wcg .h{color:#AEB8DA}.desk:not(.light) #tdForm input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#E6ECFF}
 .desk:not(.light) .wcg .an,.desk:not(.light) .wcd b,.desk:not(.light) .wth b{color:#8FA8FF}
-.apps{top:446px;left:26px;right:auto;grid-template-columns:repeat(4,84px);gap:20px 8px}.apps .app{width:84px}
+.apps{top:356px;left:26px;right:auto;grid-template-columns:repeat(4,84px);gap:20px 8px}.apps .app{width:84px}
 .files{position:absolute;z-index:2;top:44px;right:22px;display:flex;flex-direction:column;gap:14px}
 .fd{width:92px;padding:4px 0;border:none;border-radius:10px;background:transparent;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:inherit}
 .fd:hover .fic{transform:translateY(-2px)}.fd:focus-visible{outline:2px solid #2F45D0}
@@ -324,7 +325,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}.wg{transiti
 <div class="dw" aria-label="위젯">
 <button type="button" class="wg wcal" data-open="cal" aria-label="캘린더 열기"><span class="wcm" id="wcMon"></span><span class="wcg" id="wcGrid"></span><span class="wcd" id="wcDday"></span></button>
 <div class="wg wwx" id="wwx" aria-label="날씨"><span class="wxc">서울특별시</span><b class="wxt" id="wxT">--°</b><span class="wxi" id="wxI" aria-hidden="true"></span><span class="wxs" id="wxS">불러오는 중</span><span class="wxr" id="wxR"></span></div>
-<div class="wg wtodo" aria-label="할 일"><div class="wth"><b>TODO</b><span id="tdCount"></span></div><ul id="tdList"></ul><form id="tdForm" autocomplete="off"><input id="tdIn" maxlength="60" placeholder="오늘의 할 일은?" aria-label="할 일 추가"><button type="submit" aria-label="추가">＋</button></form></div>
+<div class="wg wtodo" aria-label="할 일"><div class="wth"><b>TODO</b><span id="tdCount"></span></div><ul id="tdList"></ul></div>
 </div>
 <div class="files" aria-label="폴더">
 <button type="button" class="fd" data-folder="Lost"><span class="fic" aria-hidden="true"></span><span class="fl">Lost</span></button>
@@ -691,10 +692,10 @@ function renderWCal() {
     h += `<span${c ? ` class="${c}"` : ''}${an ? ` title="${an[2]}"` : ''}>${i}</span>`;
   }
   document.getElementById('wcGrid').innerHTML = h;
-  // 10.28부터 세는 날 (그날을 D+1로)
+  // 10.28 ♥ 부터 세는 날 (그날을 D+1로)
   const today = new Date(y, m, d.getDate()), START = new Date(2026, 9, 28);
   const dp = Math.round((today - START) / 864e5) + 1;
-  document.getElementById('wcDday').innerHTML = `<span>10.28부터</span><b>D+${dp}</b>`;
+  document.getElementById('wcDday').innerHTML = `<span>10.28 <i class="hrt">♥</i></span><b>D+${dp}</b>`;
 }
 renderWCal(); setInterval(renderWCal, 60000);
 // ── 날씨 (서울, Open-Meteo)
@@ -714,23 +715,11 @@ renderWCal(); setInterval(renderWCal, 60000);
     }).catch(() => { document.getElementById('wxS').textContent = '날씨를 불러오지 못했어요'; });
   load(); setInterval(load, 1800000);
 })();
-// ── 할 일 (이 브라우저에 저장)
+// ── 할 일 (고정 목록: [시간, 내용])
 (() => {
-  const K = 'bf-todo', list = document.getElementById('tdList');
-  let td = []; try { td = JSON.parse(localStorage.getItem(K) || '[]'); } catch (e) {}
-  const save = () => { try { localStorage.setItem(K, JSON.stringify(td)); } catch (e) {} };
-  const esc = (t) => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  function draw() {
-    list.innerHTML = td.length ? td.map((t, i) => `<li class="${t.d ? 'done' : ''}"><button type="button" class="ck" data-i="${i}" aria-label="${t.d ? '완료 취소' : '완료'}">${t.d ? '✓' : ''}</button><span class="tx">${esc(t.t)}</span><button type="button" class="rm" data-r="${i}" aria-label="지우기">✕</button></li>`).join('') : '<li class="empty">할 일을 적어 보세요.</li>';
-    const left = td.filter(t => !t.d).length; document.getElementById('tdCount').textContent = td.length ? `${left}개 남음` : '';
-  }
-  list.addEventListener('click', (e) => {
-    const c = e.target.closest('[data-i]'), r = e.target.closest('[data-r]');
-    if (c) { td[+c.dataset.i].d = !td[+c.dataset.i].d; save(); draw(); }
-    if (r) { td.splice(+r.dataset.r, 1); save(); draw(); }
-  });
-  document.getElementById('tdForm').addEventListener('submit', (e) => { e.preventDefault(); const v = document.getElementById('tdIn').value.trim(); if (!v) return; td.push({ t: v, d: false }); document.getElementById('tdIn').value = ''; save(); draw(); });
-  draw();
+  const TODO = [['20:00', '흑요석 정기 레이드']];
+  document.getElementById('tdList').innerHTML = TODO.map(([t, x]) => `<li><span class="ck" aria-hidden="true"></span><b class="tt">${t}</b><span class="tx">${x}</span></li>`).join('');
+  document.getElementById('tdCount').textContent = TODO.length + '개';
 })();
 // ── 빈 폴더
 document.querySelectorAll('.fd').forEach(b => b.addEventListener('click', () => {
