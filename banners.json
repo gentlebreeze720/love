@@ -9,7 +9,10 @@
   "link": "https://panoptes.blue/",
   "name": "p"
  },
- null,
+ {
+  "img": "assets/banners/1797920833405-haka.webp",
+  "name": "haka.webp"
+ },
  null,
  {
   "img": "assets/banners/vega.jpg",
