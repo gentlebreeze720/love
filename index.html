@@ -252,7 +252,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}.wg{transiti
 .wcg .h{font-size:9.5px;color:#8A8A96}.wcg .s{color:#D9443A}.wcg .sa{color:#2F45D0}.wcg .o{opacity:.0}
 .wcg .t{position:relative;color:#FFFFFF}.wcg .t::before{content:"";position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;background:#D9443A;z-index:-1}
 .wcg .an{color:#2F45D0;box-shadow:inset 0 -2px #2F45D0}
-.wcd{margin-top:auto;display:flex;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:700;color:#4A4A55;white-space:nowrap}.wcd b{font-family:'Silkscreen',monospace;color:#2F45D0}
+.wcd{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px;font-weight:700;line-height:14px;color:#4A4A55;white-space:nowrap}.wcd span,.wcd b{display:flex;align-items:center;height:14px}.wcd b{font-family:'Silkscreen',monospace;font-size:11px;font-weight:400;color:#2F45D0}
 .wwx{display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(94,122,214,.92),rgba(47,69,208,.88));border-color:transparent;color:#FFFFFF}
 .wxc{font-size:13px;font-weight:800}.wxt{font-size:44px;font-weight:300;line-height:1.05;margin-top:2px}
 .wxi{margin-top:auto;height:20px}.wxi svg{display:block}.wxs{font-size:12px;font-weight:700;margin-top:2px}.wxr{font-size:11px;font-weight:700;opacity:.85}
@@ -295,6 +295,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}.wg{transiti
 .fempty{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:#A0A0AA}.ffoot{padding:6px 14px;font-size:11px;color:#8A8A96;border-top:1px solid #EEEEF2;text-align:center}
 @media (max-width:760px){.dw,.files{display:none!important}.dock [aria-label=BACKUP],.dock [aria-label=MUSIC],.dock [aria-label=PHONE],.dock [aria-label=MESSAGE],.dksep{display:none!important}}
 .desk:not(.light) .mw-mus .t{color:#E6ECFF}.desk:not(.light) .mw-mus .a{color:#AEB8DA}.desk:not(.light) .dock{background:rgba(16,26,56,.62);border-color:rgba(255,255,255,.12)}
+@media (min-width:761px){.dock [aria-label=CALENDAR]{display:none}}
 </style>
 </head>
 <body>
@@ -326,10 +327,10 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}.wg{transiti
 <div class="wg wtodo" aria-label="할 일"><div class="wth"><b>TODO</b><span id="tdCount"></span></div><ul id="tdList"></ul><form id="tdForm" autocomplete="off"><input id="tdIn" maxlength="60" placeholder="오늘의 할 일은?" aria-label="할 일 추가"><button type="submit" aria-label="추가">＋</button></form></div>
 </div>
 <div class="files" aria-label="폴더">
-<button type="button" class="fd" data-folder="Lost and Found"><span class="fic" aria-hidden="true"></span><span class="fl">Lost<br>and<br>Found</span></button>
+<button type="button" class="fd" data-folder="Lost"><span class="fic" aria-hidden="true"></span><span class="fl">Lost</span></button>
+<button type="button" class="fd" data-folder="and"><span class="fic" aria-hidden="true"></span><span class="fl">and</span></button>
+<button type="button" class="fd" data-folder="Found"><span class="fic" aria-hidden="true"></span><span class="fl">Found</span></button>
 <button type="button" class="fd" data-folder="untitled"><span class="fic" aria-hidden="true"></span><span class="fl">untitled</span></button>
-<button type="button" class="fd" data-folder="untitled 2"><span class="fic" aria-hidden="true"></span><span class="fl">untitled 2</span></button>
-<button type="button" class="fd" data-folder="untitled 3"><span class="fic" aria-hidden="true"></span><span class="fl">untitled 3</span></button>
 </div>
 <button type="button" class="mw mw-map" id="mwMap" aria-label="전체 맵 열기"><b>OBSIDIAN · 흑요석</b></button>
 <div class="mw mw-dday"><small>11.28 · 류빛가람</small><strong id="mwD">D-0</strong><span>생일까지</span></div>
@@ -690,11 +691,12 @@ function renderWCal() {
     h += `<span${c ? ` class="${c}"` : ''}${an ? ` title="${an[2]}"` : ''}>${i}</span>`;
   }
   document.getElementById('wcGrid').innerHTML = h;
-  const today = new Date(y, m, d.getDate());
-  const next = ANNIV.map(([am, ad, name]) => { let t = new Date(y, am - 1, ad); if (t < today) t = new Date(y + 1, am - 1, ad); return [Math.round((t - today) / 864e5), am, ad, name]; }).sort((a, b) => a[0] - b[0])[0];
-  document.getElementById('wcDday').innerHTML = next ? `<span>${next[1]}.${next[2]} ${next[3]}</span><b>${next[0] === 0 ? 'D-DAY' : 'D-' + next[0]}</b>` : '';
+  // 10.28부터 세는 날 (그날을 D+1로)
+  const today = new Date(y, m, d.getDate()), START = new Date(2026, 9, 28);
+  const dp = Math.round((today - START) / 864e5) + 1;
+  document.getElementById('wcDday').innerHTML = `<span>10.28부터</span><b>D+${dp}</b>`;
 }
-renderWCal(); setInterval(renderWCal, 600000);
+renderWCal(); setInterval(renderWCal, 60000);
 // ── 날씨 (서울, Open-Meteo)
 (() => {
   const ICON = { sun: '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.5" fill="#FFFFFF"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/></svg>',
