@@ -41,5 +41,6 @@ document.querySelectorAll('.xid').forEach(function(el){el.setAttribute('role','l
   var go=function(){ if(parent!==window) parent.postMessage({type:'open-x'},'*'); };
   el.addEventListener('click',go); el.addEventListener('keydown',function(e){if(e.key==='Enter')go();});});
 </script>
+<script src="sfx.js?v=1"></script>
 </body>
 </html>

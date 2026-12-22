@@ -139,7 +139,7 @@ let sel = 0;
 characters.forEach((c, i) => {
   const b = document.createElement('button');
   b.type = 'button';
-  b.className = 'row filled';
+  b.className = 'row filled'; b.dataset.sfx = 'select';
   b.style.animationDelay = (3.2 + i * 0.1).toFixed(1) + 's';
   b.setAttribute('aria-label', c.name + ' 선택');
   b.innerHTML = `<div class="icon" aria-hidden="true">${star}</div>
@@ -175,5 +175,6 @@ document.getElementById('start').addEventListener('click', (e) => {
 window.addEventListener('pageshow', () => document.getElementById('go').classList.remove('on'));
 select(0);
 </script>
+<script src="sfx.js?v=1"></script>
 </body>
 </html>

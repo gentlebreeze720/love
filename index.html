@@ -644,6 +644,7 @@ function openPop(id) {
 }
 document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openPop(b.dataset.open)));
 window.onMapDot = (i) => {
+  if (window.sfx) sfx('click');
   const id = dotPop[i]; if (!id) return;
   // 이미 열려 있는 창의 점을 한 번 더 누르면 닫기
   const p = document.getElementById(id);
@@ -788,7 +789,7 @@ renderWCal(); setInterval(renderWCal, 60000);
     wheel = document.createElement('div'); wheel.className = 'pwheel'; wheel.style.left = x + 'px'; wheel.style.top = y + 'px';
     wheel.innerHTML = '<span class="ctr"></span>' + P.map(([n, k, c], i) => { const a = [-90, 0, 90, 180][i] * Math.PI / 180; return `<button type="button" style="--c:${c};left:${115 + 76 * Math.cos(a)}px;top:${115 + 76 * Math.sin(a)}px" data-p="${i}">${k}<small>${n}</small></button>`; }).join('');
     wheel.addEventListener('click', (ev) => { const b = ev.target.closest('[data-p]'); if (b) drop(+b.dataset.p); });
-    deskEl.appendChild(wheel);
+    deskEl.appendChild(wheel); if (window.sfx) sfx('click');
   };
   document.addEventListener('pointerdown', (e) => { if (wheel && !wheel.contains(e.target)) close(); }, true);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
@@ -1113,5 +1114,6 @@ showMeta();
 const webPop = document.getElementById('web');
 const webB = new TabBrowser(webPop, { onCloseAll() { webPop.classList.remove('on'); webB.add('newtab.html'); } });
 </script>
+<script src="sfx.js?v=1"></script>
 </body>
 </html>

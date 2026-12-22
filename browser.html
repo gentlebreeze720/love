@@ -35,5 +35,6 @@ const q = new URLSearchParams(location.search);
 const open = q.get('url') && /^[\w-]+\.html/.test(q.get('url')) ? [q.get('url')] : (q.get('open') || 'new').split(',').map(k => MAP[k] || 'newtab.html');
 new TabBrowser(document.getElementById('bwin'), { start: open, onCloseAll() { location.href = 'index.html#desk'; } });
 </script>
+<script src="sfx.js?v=1"></script>
 </body>
 </html>
