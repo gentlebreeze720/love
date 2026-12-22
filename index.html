@@ -222,7 +222,7 @@ a.bslot:hover{border-color:#2F45D0}
 .mus .mt{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mus .ma{margin-top:2px;font-size:11px;color:#6B6B76}
 .mus .mbar{margin-top:14px;height:4px;border-radius:2px;background:rgba(28,28,34,.12);cursor:pointer}
-.mus .mbar i{display:block;width:0;height:100%;border-radius:2px;background:#2F45D0}
+.mus .mbar i{display:block;width:0;height:100%;border-radius:2px;background:#EC6F8C}
 .mus .mtime{margin-top:4px;display:flex;justify-content:space-between;font-family:'Silkscreen',monospace;font-size:9px;color:#6B6B76}
 .mus .mctl{margin-top:6px;display:flex;justify-content:center;gap:8px}
 .mus .mctl button{width:44px;height:44px;padding:0;border:none;border-radius:50%;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
@@ -243,7 +243,7 @@ a.bslot:hover{border-color:#2F45D0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* 데스크탑 위젯 · 폴더 */
-.dw{position:absolute;z-index:2;top:44px;right:26px;display:grid;grid-template-columns:repeat(2,174px);gap:14px}
+.dw{position:absolute;z-index:2;top:44px;left:26px;display:grid;grid-template-columns:repeat(2,174px);gap:14px}
 .wg{position:relative;box-sizing:border-box;height:174px;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.74);border:1px solid #DCDCE2;box-shadow:0 8px 24px rgba(28,28,34,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#1C1C22;font:inherit;text-align:left;overflow:hidden}
 button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}.wg{transition:transform .15s}
 .wcal{display:flex;flex-direction:column}
@@ -270,12 +270,12 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}.wg{transiti
 .desk:not(.light) .wg:not(.wwx){background:rgba(16,26,56,.72);border-color:rgba(255,255,255,.12);color:#E6ECFF}
 .desk:not(.light) .wcd,.desk:not(.light) .wcg .h{color:#AEB8DA}.desk:not(.light) #tdForm input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#E6ECFF}
 .desk:not(.light) .wcg .an,.desk:not(.light) .wcd b,.desk:not(.light) .wth b{color:#8FA8FF}
-.apps{top:446px;grid-template-columns:repeat(4,84px);gap:20px 8px}.apps .app{width:84px}
-.files{position:absolute;z-index:2;top:44px;left:22px;display:flex;flex-direction:column;gap:14px}
+.apps{top:446px;left:26px;right:auto;grid-template-columns:repeat(4,84px);gap:20px 8px}.apps .app{width:84px}
+.files{position:absolute;z-index:2;top:44px;right:22px;display:flex;flex-direction:column;gap:14px}
 .fd{width:92px;padding:4px 0;border:none;border-radius:10px;background:transparent;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:inherit}
 .fd:hover .fic{transform:translateY(-2px)}.fd:focus-visible{outline:2px solid #2F45D0}
-.fic{position:relative;width:58px;height:44px;margin-top:6px;border-radius:4px 7px 7px 7px;background:linear-gradient(180deg,#9DBBFF,#6B90F2);box-shadow:0 3px 8px rgba(47,69,208,.22);transition:transform .15s}
-.fic::before{content:"";position:absolute;left:0;top:-6px;width:24px;height:9px;border-radius:4px 4px 0 0;background:#86A6F7}
+.fic{position:relative;width:58px;height:44px;margin-top:6px;border-radius:4px 7px 7px 7px;background:linear-gradient(180deg,#B5E3FF,#78C6F2);box-shadow:0 3px 8px rgba(60,150,210,.25);transition:transform .15s}
+.fic::before{content:"";position:absolute;left:0;top:-6px;width:24px;height:9px;border-radius:4px 4px 0 0;background:#93D1F7}
 .fic::after{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:rgba(255,255,255,.45)}
 .fl{padding:2px 8px;border-radius:5px;font-size:12px;font-weight:500;background:rgba(255,255,255,.75);color:#1C1C22;max-width:92px;text-align:center;line-height:1.3}
 .dksep{width:1px;height:40px;margin:0 2px;background:#CFCFD8}
@@ -326,10 +326,10 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}.wg{transiti
 <div class="wg wtodo" aria-label="할 일"><div class="wth"><b>TODO</b><span id="tdCount"></span></div><ul id="tdList"></ul><form id="tdForm" autocomplete="off"><input id="tdIn" maxlength="60" placeholder="오늘의 할 일은?" aria-label="할 일 추가"><button type="submit" aria-label="추가">＋</button></form></div>
 </div>
 <div class="files" aria-label="폴더">
-<button type="button" class="fd" data-folder="Lost and Found"><span class="fic" aria-hidden="true"></span><span class="fl">Lost and Found</span></button>
-<button type="button" class="fd" data-folder="새 폴더"><span class="fic" aria-hidden="true"></span><span class="fl">새 폴더</span></button>
-<button type="button" class="fd" data-folder="무제"><span class="fic" aria-hidden="true"></span><span class="fl">무제</span></button>
-<button type="button" class="fd" data-folder="untitled folder"><span class="fic" aria-hidden="true"></span><span class="fl">untitled folder</span></button>
+<button type="button" class="fd" data-folder="Lost and Found"><span class="fic" aria-hidden="true"></span><span class="fl">Lost<br>and<br>Found</span></button>
+<button type="button" class="fd" data-folder="untitled"><span class="fic" aria-hidden="true"></span><span class="fl">untitled</span></button>
+<button type="button" class="fd" data-folder="untitled 2"><span class="fic" aria-hidden="true"></span><span class="fl">untitled 2</span></button>
+<button type="button" class="fd" data-folder="untitled 3"><span class="fic" aria-hidden="true"></span><span class="fl">untitled 3</span></button>
 </div>
 <button type="button" class="mw mw-map" id="mwMap" aria-label="전체 맵 열기"><b>OBSIDIAN · 흑요석</b></button>
 <div class="mw mw-dday"><small>11.28 · 류빛가람</small><strong id="mwD">D-0</strong><span>생일까지</span></div>
@@ -465,12 +465,12 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}.wg{transiti
 <button type="button" class="dk" data-open="web" aria-label="INTERNET"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="#2F45D0" stroke-width="2.2"/><path d="M5 16 h22 M16 5 c-5 5 -5 17 0 22 M16 5 c5 5 5 17 0 22" fill="none" stroke="#2F45D0" stroke-width="2"/></svg></span></button>
 <button type="button" class="dk" data-open="cal" aria-label="CALENDAR"><span class="tile" style="width:52px;height:52px"><span style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:9px;font-weight:700;color:#D94A4A" class="calMon">DEC</span><span style="font-size:24px;font-weight:700;color:#1C1C22" class="calDay">16</span></span></span></button>
 <span class="dksep" aria-hidden="true"></span>
-<button type="button" class="dk" id="dkMus" aria-label="MUSIC"><span class="tile" style="width:52px;height:52px;background:linear-gradient(160deg,#3B55E6,#16205A);border-color:transparent"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path d="M12 22 V9 L24 6.5 V19" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.5" cy="22" r="3" fill="#FFFFFF"/><circle cx="21.5" cy="19" r="3" fill="#FFFFFF"/></svg></span></button>
+<button type="button" class="dk" id="dkMus" aria-label="MUSIC"><span class="tile" style="width:52px;height:52px;background:linear-gradient(160deg,#FFB1C1,#EC6F8C);border-color:transparent"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path d="M12 22 V9 L24 6.5 V19" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.5" cy="22" r="3" fill="#FFFFFF"/><circle cx="21.5" cy="19" r="3" fill="#FFFFFF"/></svg></span></button>
 <button type="button" class="dk" data-open="phone" aria-label="PHONE"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path d="M11.2 6.5 l2.6 4.6 -2.2 2.1 c1.3 2.8 3.4 4.9 6.2 6.2 l2.1 -2.2 4.6 2.6 -1.1 3.9 c-.3 .9 -1.1 1.5 -2 1.4 C13.6 24.4 7.6 18.4 6.9 10.6 c-.1 -.9 .5 -1.7 1.4 -2 z" fill="none" stroke="#1C1C22" stroke-width="2.1" stroke-linejoin="round"/></svg></span></button>
 <button type="button" class="dk" data-open="msg" aria-label="MESSAGE"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path d="M6 9 c0 -1.7 1.3 -3 3 -3 h14 c1.7 0 3 1.3 3 3 v9 c0 1.7 -1.3 3 -3 3 h-8 l-5 4 v-4 h-1 c-1.7 0 -3 -1.3 -3 -3 z" fill="none" stroke="#1C1C22" stroke-width="2.1" stroke-linejoin="round"/><circle cx="11.5" cy="13.5" r="1.4" fill="#2F45D0"/><circle cx="16" cy="13.5" r="1.4" fill="#2F45D0"/><circle cx="20.5" cy="13.5" r="1.4" fill="#2F45D0"/></svg></span></button>
 </div>
 </div>
-<script>window.MAP_INTRO = true; window.MAP_SHIFT = 140;</script>
+<script>window.MAP_INTRO = true; window.MAP_SHIFT = -140;</script>
 <script src="mapwall.js?v=13"></script>
 <script src="browser.js?v=7"></script>
 <script>
