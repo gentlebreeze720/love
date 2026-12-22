@@ -52,7 +52,14 @@ footer{height:96px;flex:none;padding:0 40px;display:flex;align-items:center;just
 @keyframes slide{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
-@media (max-width:760px){header,.sub,.list,footer{padding-left:16px;padding-right:16px}.row{gap:12px}.icon{display:none}.name{font-size:22px}.banner{width:45%}.sub span:last-child,.btn-ghost{display:none}footer{gap:12px}.start{padding:0 20px;font-size:16px}}
+@media (max-width:760px){
+header{height:56px;padding:0 16px}header img{height:30px!important}header span{font-size:11px!important}.exit{font-size:12px;padding:6px 2px}
+.sub{padding:12px 16px 6px}.sub span:first-child{font-size:14px!important}.sub span:last-child,.btn-ghost,.icon{display:none}
+.list{padding:0 16px}.row{height:88px;gap:10px;margin-bottom:6px;padding:6px 6px 6px 12px;border-width:2px;border-radius:16px}
+.name{font-size:17px}.meta{font-size:11px}.banner{width:46%;height:68px;border-radius:0 12px 12px 0}.tag{right:8px;top:8px;padding:3px 7px;font-size:9px}
+footer{height:auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:10px}footer .pixel{font-size:9px!important}
+footer>div:first-child>div:last-child{font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#selMeta{font-size:11px!important}
+.start{height:42px;padding:0 16px;font-size:12px;white-space:nowrap;box-shadow:0 4px 0 #1B2A8C}}
 .quick .loader{display:none}
 .quick header,.quick .sub,.quick footer,.quick .row{animation-delay:0s!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}

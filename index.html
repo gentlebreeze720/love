@@ -62,16 +62,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .mw small{display:block;font-size:11px;font-weight:800}
 .mw-mus{top:calc(56px + var(--mapH,190px));left:16px;right:16px;width:auto;height:var(--wH,84px);padding:0 14px;align-items:center;gap:12px;box-sizing:border-box}
 .mw-mus .art{flex:none;width:52px;height:52px;border-radius:12px;background:linear-gradient(160deg,#2F45D0,#16205A) center/cover;box-shadow:0 3px 8px rgba(22,32,90,.15)}
-.mw-mus .info{flex:1;min-width:0;height:52px;margin:0;display:flex;flex-direction:column;justify-content:space-between}
+.mw-mus .info{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .mw-mus .info>*{line-height:1.25}
 .mw-mus small{color:#2F45D0;letter-spacing:.08em;font-size:9px;line-height:1.2}
 .mw-mus .t{margin:0;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mw-mus .a{font-size:12px;font-weight:500;opacity:.7}
-.mw-mus .eq{display:flex;align-items:flex-end;gap:2px;height:12px;line-height:0}
-.mw-mus .eq i{width:3px;height:12px;border-radius:1.5px;background:#2F45D0;transform:scaleY(.25);transform-origin:50% 100%;transition:transform .4s ease}
-.mw-mus.on .eq i{animation:eq 1.4s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
-.mw-mus .eq i:nth-child(2n){animation-duration:1.15s}.mw-mus .eq i:nth-child(3n){animation-duration:1.7s}.mw-mus .eq i:nth-child(5n){animation-duration:.95s}
-@keyframes eq{0%{transform:scaleY(.2)}50%{transform:scaleY(.75)}100%{transform:scaleY(1)}}
+.mw-mus .a{font-size:10.5px;font-weight:500;opacity:.7}
 .mw-mus .c{flex:none;display:flex;align-items:center;gap:8px;align-self:center}
 .mw-mus .c button{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:none;background:none;line-height:0;color:#16205A;cursor:pointer}
 .mw-mus .c .pl{width:36px;height:36px;border-radius:50%;background:#16205A;color:#FFFFFF}.mw-mus .c .pl svg{width:16px;height:16px}
@@ -277,7 +272,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 @media (max-width:760px){.dw,.files{display:none!important}.dock [aria-label=BACKUP],.dock [aria-label=MUSIC],.dock [aria-label=PHONE],.dock [aria-label=MESSAGE],.dksep{display:none!important}}
 .desk:not(.light) .mw-mus .t{color:#E6ECFF}.desk:not(.light) .mw-mus .a{color:#AEB8DA}.desk:not(.light) .dock{background:rgba(16,26,56,.62);border-color:rgba(255,255,255,.12)}
 @media (min-width:761px){.dock [aria-label=CALENDAR]{display:none}}
-#kf.on{display:flex;flex-direction:column}#kf iframe{min-height:0}.kfout{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#8A93A5;text-decoration:none;font-size:14px;font-weight:700}.kfout:hover{color:#FFFFFF}#kf .win-bar{position:relative;flex:none}
+#kf.on{display:flex;flex-direction:column}#kf .win-bar .x::before{border-color:#FFFFFF!important}#kf iframe{min-height:0}.kfout{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#8A93A5;text-decoration:none;font-size:14px;font-weight:700}.kfout:hover{color:#FFFFFF}#kf .win-bar{position:relative;flex:none}
 </style>
 </head>
 <body>
@@ -315,7 +310,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 <button type="button" class="fd" data-folder="untitled"><span class="fic" aria-hidden="true"></span><span class="fl">untitled</span></button>
 </div>
 <button type="button" class="mw mw-map" id="mwMap" aria-label="전체 맵 열기"><b>OBSIDIAN · 흑요석</b></button>
-<div class="mw mw-mus"><span class="art" aria-hidden="true"></span><div class="info"><small>♪ NOW PLAYING</small><div class="t"><span id="mwT"></span> <span class="a" id="mwA"></span></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="c"><button type="button" data-m="musPrev" aria-label="이전 곡"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 5.5v13L8.5 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button type="button" data-m="musPlay" aria-label="재생/일시정지" id="mwP" class="pl"><span class="ip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ipa"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></svg></span></button><button type="button" data-m="musNext" aria-label="다음 곡"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 5.5v13L15.5 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div></div>
+<div class="mw mw-mus"><span class="art" aria-hidden="true"></span><div class="info"><small>♪ NOW PLAYING</small><div class="t"><span id="mwT"></span> <span class="a" id="mwA"></span></div></div><div class="c"><button type="button" data-m="musPrev" aria-label="이전 곡"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 5.5v13L8.5 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button type="button" data-m="musPlay" aria-label="재생/일시정지" id="mwP" class="pl"><span class="ip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ipa"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></svg></span></button><button type="button" data-m="musNext" aria-label="다음 곡"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 5.5v13L15.5 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div></div>
 <button type="button" class="mback" id="mBack">‹ 홈</button>
 <div class="mchips"><button type="button" data-open="notes">INFO</button><button type="button" data-open="prompt">PROMPT</button><button type="button" data-open="banner">BANNER</button><button type="button" data-open="list">LIST</button></div>
 
@@ -977,8 +972,7 @@ showMeta();
   // D-day는 독의 캘린더 아이콘 배지로
   const cal = document.querySelector('.dock [aria-label=CALENDAR] .tile');
   if (cal) { cal.style.position = 'relative'; const bg = document.createElement('span'); bg.className = 'dkbadge mo-only'; bg.textContent = dd === 0 ? 'D-DAY' : 'D-' + dd; cal.appendChild(bg); }
-  // 음악 위젯은 메뉴바 플레이어를 그대로 조작 (재생 막대는 조금씩 어긋나게)
-  document.querySelectorAll('.mw-mus .eq i').forEach((e, k) => { e.style.animationDelay = -(k + 1) * .17 + 's'; });
+  // 음악 위젯은 메뉴바 플레이어를 그대로 조작
   document.querySelectorAll('.mw-mus [data-m]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.m).click()));
   const sync = () => {
     document.getElementById('mwT').textContent = document.getElementById('musTitle').textContent;
