@@ -55,5 +55,11 @@ button{font:inherit;cursor:pointer}
 .card-body .small{font-size:9px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-body .redact{width:80%!important;height:12px!important;margin-top:4px!important}
 .card-body .mono{font-size:8px!important;letter-spacing:0!important}
-.tab{padding:0 8px;font-size:13px}
+.tab{min-height:42px;padding:0 6px;font-size:12px;white-space:nowrap;letter-spacing:0}
+.wrap{padding-left:16px;padding-right:16px}
+.top-in{padding-top:10px;padding-bottom:10px;gap:8px 16px}.brand{font-size:17px;gap:8px}.mark{width:28px;height:28px;font-size:15px}.menu{font-size:13px;gap:4px 16px}
+.band-in{padding-top:20px;padding-bottom:16px}h1.display{font-size:34px!important}
+.pill{min-height:34px;padding:0 12px;font-size:12px}
+.tabs{margin-top:18px}
+.small{font-size:11px}
 }

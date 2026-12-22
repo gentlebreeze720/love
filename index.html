@@ -122,12 +122,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .actl{display:flex;flex-direction:column;gap:3px}.actl button{padding:2px 7px}
 .aadd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .asave{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.am{color:#2F45D0}
-.bgrid{margin-top:10px;max-height:min(46vh,430px);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.bslot{position:relative}
-.bslot img{position:relative;width:100%;height:100%;object-fit:cover;display:block}
+.bgrid{margin-top:10px;max-height:min(46vh,430px);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));grid-auto-rows:max-content;align-content:start;gap:12px}
+.bslot img,.bslot span{position:absolute;left:0;top:0;width:100%;height:100%}.bslot img{object-fit:cover;display:block}.bslot span{display:flex;align-items:center;justify-content:center}
 a.bslot{border-style:solid;border-color:#E4E4E8;overflow:hidden}
 a.bslot:hover{border-color:#2F45D0}
-.bslot{aspect-ratio:4/1;border-radius:6px;border:1px dashed #C9C9D2;background:#FAFAFB;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9A9AA5}
+.bslot{position:relative;display:block;height:0;padding-top:25%;border-radius:6px;border:1px dashed #C9C9D2;background:#FAFAFB;overflow:hidden;font-size:11px;color:#9A9AA5}
 .term{max-height:62vh;overflow:auto;box-sizing:border-box;padding:22px 26px 26px;background:#0B1328;color:#CFE6FF;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;line-height:1.9}
 #tout{margin-top:12px;white-space:pre-wrap}
 #tout .ok{color:#7CF5C0}#tout .no{color:#FF7A9C}#tout .dim{color:#6F93C8}#tout .hl{color:#7CCBFF}
@@ -545,7 +544,7 @@ function renderBanners() {
   for (let i = 0; i < Math.max(6, BANNERS.length); i++) { const b = BANNERS[i];
     if (b && b.img) { const a = document.createElement('a'); a.className = 'bslot'; if (b.link) { a.href = b.link; a.target = '_blank'; a.rel = 'noopener'; } if (b.title) a.title = b.title;
       const im = document.createElement('img'); im.src = b.img; im.alt = b.name || ''; im.loading = 'lazy'; a.appendChild(im); g.appendChild(a); }
-    else { const d = document.createElement('div'); d.className = 'bslot'; d.textContent = '배너 자리'; g.appendChild(d); } }
+    else { const d = document.createElement('div'); d.className = 'bslot'; d.innerHTML = '<span>배너 자리</span>'; g.appendChild(d); } }
 }
 fetch('banners.json?t=' + Date.now()).then(r => r.json()).then(j => {
   // GitHub 연결 없이 저장한 배너는 이 브라우저에만 남아 있어요
