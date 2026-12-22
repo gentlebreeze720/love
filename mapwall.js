@@ -11,12 +11,13 @@
   // 휴대폰에서는 맵을 위쪽에 모아 점 4개가 다 보이게
   const mq = window.matchMedia('(max-width:760px)');
   // 확대: zoom 배율과 화면 중심 이동(zx, zy)으로 viewBox를 좁힘
-  let zoom = 1, zx = mq.matches ? 0 : (window.MAP_SHIFT || 0), zy = 0;
+  let shiftNow = window.MAP_SHIFT || 0; // 데스크탑에서 맵을 옆으로 밀어 두는 양
+  let zoom = 1, zx = mq.matches ? 0 : shiftNow, zy = 0;
   const baseView = () => mq.matches ? [-440, -300, 880, 640] : [-700, -470, 1400, 900];
   const applyView = () => {
     const [bx, by, bw, bh] = baseView(), w = bw / zoom, h = bh / zoom;
     const mx = (bw - w) / 2, my = (bh - h) / 2;
-    const sx = mq.matches ? 0 : (window.MAP_SHIFT || 0);
+    const sx = mq.matches ? 0 : shiftNow;
     zx = Math.max(sx - mx, Math.min(sx + mx, zx)); zy = Math.max(-my, Math.min(my, zy));
     svg.setAttribute('viewBox', [bx + mx + zx, by + my + zy, w, h].map(v => v.toFixed(1)).join(' '));
   };
@@ -115,7 +116,7 @@
     }
     zoom = nz; applyView(); if (zbox) zbox.dataset.z = zoom > 1.01 ? 'on' : '';
   }
-  window.mapZoom = (f) => f === 0 ? (zx = mq.matches ? 0 : (window.MAP_SHIFT || 0), zy = 0, zoom !== 1 ? zoomTo(1) : (applyView(), zbox && (zbox.dataset.z = ""))) : zoomTo(zoom * f);
+  window.mapZoom = (f) => f === 0 ? (zx = mq.matches ? 0 : shiftNow, zy = 0, zoom !== 1 ? zoomTo(1) : (applyView(), zbox && (zbox.dataset.z = ""))) : zoomTo(zoom * f);
   // 마우스 휠로 확대 · 축소
   svg.addEventListener('wheel', (e) => { e.preventDefault(); zoomTo(zoom * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
   // 두 손가락으로 벌리고 오므리기
@@ -144,6 +145,8 @@
   try { inner = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
   if (window.MAP_INTRO && !seen && !inner && location.hash !== '#desk' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     prog = 0; desk.classList.add('introing');
+    // 인트로는 화면 가운데에서, 끝나면 배경 자리로 미끄러지듯 이동
+    const S = shiftNow; shiftNow = 0; zx = 0; applyView();
     const ld = document.createElement('div'); ld.className = 'intro-load'; ld.setAttribute('aria-live', 'polite');
     ld.innerHTML = '<div class="il-t">loading.</div><div class="il-bar"><i></i></div><div class="il-p">0%</div>';
     desk.appendChild(ld);
@@ -156,6 +159,7 @@
       setTimeout(() => {
         const crt = document.createElement('div'); crt.className = 'intro-crt'; crt.innerHTML = '<i></i><b></b>';
         desk.appendChild(crt); ld.remove(); desk.classList.remove('introing');
+        if (S && !mq.matches) { const m0 = performance.now(); const slide = (now) => { const t = Math.min(1, (now - m0) / 900), e = 1 - Math.pow(1 - t, 3); shiftNow = S * e; zx = shiftNow; applyView(); if (t < 1) requestAnimationFrame(slide); }; requestAnimationFrame(slide); } else shiftNow = S;
         setTimeout(() => crt.remove(), 1200);
       }, 450);
     };
