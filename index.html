@@ -695,7 +695,7 @@ function renderWCal() {
   // 10.28 ♥ 부터 세는 날 (그날을 D+1로)
   const today = new Date(y, m, d.getDate()), START = new Date(2026, 9, 28);
   const dp = Math.round((today - START) / 864e5) + 1;
-  document.getElementById('wcDday').innerHTML = `<span>10.28 <i class="hrt">♥</i></span><b>D+${dp}</b>`;
+  document.getElementById('wcDday').innerHTML = `<span><i class="hrt">♥</i></span><b>D+${dp}</b>`;
 }
 renderWCal(); setInterval(renderWCal, 60000);
 // ── 날씨 (서울, Open-Meteo)
