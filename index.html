@@ -29,7 +29,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pop.front{z-index:5}
 .pop.rs{resize:both;min-width:340px;min-height:260px;max-width:100%;max-height:calc(100% - 28px)}
 .pop.rs.on{display:flex;flex-direction:column}
-.pop.rs>.body{flex:1;min-height:0;overflow:auto}
+.pop.rs>.body{flex:1;min-height:0;overflow:auto}.pop.rs>.win-bar{flex:none}
 .pop.rs.max{left:0!important;top:28px!important;width:100%!important;height:calc(100% - 28px)!important;border-radius:0;resize:none}
 .pop.rs .d.g{cursor:pointer}
 .pop .win-bar,.pop .tabs-row{cursor:grab;user-select:none;-webkit-user-select:none}
@@ -288,7 +288,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 .tbtn.round{width:32px;padding:0;justify-content:center}
 .srch{display:inline-flex;align-items:center;gap:6px;width:220px;height:30px;padding:0 12px;border-radius:999px;background:#EEEEF1;font-size:12px;color:#8A8A96}
 /* 전화 */
-.pwrap{flex:1;min-height:0;display:flex;gap:14px;padding:4px 14px 14px;height:calc(100% - 52px);box-sizing:border-box}
+.pwrap{flex:1;min-height:0;display:flex;gap:14px;padding:4px 14px 14px;box-sizing:border-box}
 .plist{flex:1;min-width:0;overflow-y:auto}.ph1{display:block;margin:6px 6px 8px;font-size:17px;font-weight:800}
 #callList{margin:0;padding:0;list-style:none}
 #callList li{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;cursor:pointer}
@@ -305,7 +305,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 .plog .lr{display:flex;justify-content:space-between;padding-top:8px}.plog .lr span{opacity:.75}.plog .lr b.miss{color:#FF8A80}
 /* 메시지 */
 .mto{font-size:12px;color:#8A8A96}.mto b{color:#1C1C22;font-weight:600}
-.mwrap{display:flex;height:calc(100% - 52px)}
+.mwrap{flex:1;min-height:0;display:flex}
 .mside{width:250px;flex:none;margin:0;padding:6px 8px;list-style:none;overflow-y:auto;border-right:1px solid #EFEFF3;background:#FAFAFB}
 .mside li{display:flex;gap:10px;align-items:center;padding:9px 8px;border-radius:10px;cursor:pointer}.mside li.on{background:#2F7CF6;color:#FFFFFF}
 .mside .cav{width:40px;height:40px}
@@ -325,7 +325,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 .nav2{display:flex;align-items:center;height:30px;padding:0 4px;border-radius:999px;border:1px solid #E6E6EB}.nav2 b{width:24px;text-align:center;font-size:17px;color:#6B6B76}.nav2 b.off{opacity:.35}.nav2 i{width:1px;height:16px;background:#E1E1E6}
 .t2{font-size:15px;font-weight:700;color:#1C1C22;margin-left:4px}
 .vgrp{display:flex;align-items:center;height:30px;padding:0 4px;border-radius:999px;border:1px solid #E6E6EB}.vgrp b{min-width:26px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#3A3A44}.vgrp b.on{background:#ECECEF}
-.fwin2{display:flex;height:calc(100% - 52px)}
+.fwin2{flex:1;min-height:0;display:flex}
 .fside2{width:180px;flex:none;padding:10px 10px;box-sizing:border-box;background:#F2F2F4;border-right:1px solid #E6E6EA;display:flex;flex-direction:column;gap:2px;overflow-y:auto;font-size:12.5px;color:#1C1C22}
 .fside2 em{margin:10px 6px 2px;font-style:normal;font-size:10.5px;font-weight:700;color:#9A9AA3}
 .fi{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px}.fi:hover{background:#E6E6EA}
@@ -376,9 +376,9 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 <button type="button" class="mback" id="mBack">‹ 홈</button>
 <div class="mchips"><button type="button" data-open="notes">INFO</button><button type="button" data-open="prompt">PROMPT</button><button type="button" data-open="banner">BANNER</button><button type="button" data-open="list">LIST</button></div>
 
-<section class="pop" id="game" aria-label="BLUE FAIRY 런처">
+<section class="pop rs" id="game" aria-label="BLUE FAIRY 런처">
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">BLUE FAIRY LAUNCHER</span></div>
-<div style="padding:32px 36px 30px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+<div class="body" style="padding:32px 36px 30px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
 <img src="assets/bluefairy-app.png" alt="BLUE FAIRY" style="width:300px;max-width:80%;height:auto">
 <div class="pixel" style="font-size:11px;letter-spacing:.12em;color:#2F45D0">ANOTHER WORLD · ANOTHER STORY</div>
 <div style="width:100%;max-width:380px;margin-top:6px">
@@ -402,15 +402,14 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 <div class="memo" data-memo="info">
 <h2>MAIN</h2>
 <div class="info">
-<p><b style="font-size:15px">owo</b><br><span style="color:#6B6B76">#오웬 #성인여성 #AI채팅계정</span></p>
-<p><b>블루페어리 석영</b> ONLY</p>
-<p>성향 반사, 배려는 MAIN으로 하고 있습니다.</p>
-<p>추가 겹드 수용 X</p>
+<p><b style="font-size:15px">owo</b><span style="display:block;margin-top:1px;font-size:12px;line-height:1.4;color:#6B6B76">#오웬 #성인여성 #AI채팅계정</span></p>
+<p><b>블루페어리 석영</b> ONLY<br>성향 반사, 배려는 MAIN으로 하고 있습니다.</p>
+<p>추가 겹드 수용 X<br><span style="color:#8A8A95">[BL·HL 2페어]</span></p>
 </div>
 </div>
 <div class="memo" data-memo="sub" hidden>
 <h2>ABOUT</h2>
-<div class="info"><p>MO1 이반 | 멈머버스 픽터<br>일괄 배려 필요하지 않습니다.</p><p>로그 누수, 애호, 짤뽑 O<br><b>근친</b> 등 민감한 소재 소비합니다.</p><p>LPL (LoL) VCN (VAL) 등 실제 프로게이머 이야기 多...</p></div>
+<div class="info"><p>MO1 이반 | 멈머버스 픽터<br>일괄 배려 필요하지 않습니다. 찍먹 O</p><p>로그 누수, 애호, 짤뽑 O<br><b>근친</b> 등 민감한 소재 소비합니다.</p><p>LPL (LoL) VCN (VAL) 등 실제 프로게이머 이야기 多...</p></div>
 </div>
 <div class="memo" data-memo="ng" hidden>
 <h2>NG</h2>
@@ -466,9 +465,9 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 </div>
 </section>
 <div class="gview" id="gView" role="dialog" aria-label="사진 크게 보기"><img id="gViewImg" alt=""></div>
-<section class="pop" id="cal" style="--w:clamp(340px,34vw,620px)" aria-label="캘린더">
+<section class="pop rs" id="cal" style="--w:clamp(340px,34vw,620px)" aria-label="캘린더">
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">캘린더</span></div>
-<div style="padding:22px 26px 26px">
+<div class="body" style="padding:22px 26px 26px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span id="calTitle" style="font-size:22px;font-weight:900"></span><div class="calnav"><button type="button" id="calPrev" aria-label="이전 달">‹</button><button type="button" id="calNow" style="width:auto;padding:0 10px;font-size:11px">오늘</button><button type="button" id="calNext" aria-label="다음 달">›</button></div></div>
 <div id="calToday" style="margin-top:4px;font-size:13px;color:#6B6B76"></div>
 <div class="cal" style="margin-top:14px"><span class="h sun">일</span><span class="h">월</span><span class="h">화</span><span class="h">수</span><span class="h">목</span><span class="h">금</span><span class="h sat">토</span></div>
@@ -477,15 +476,15 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 </div>
 </section>
 
-<section class="pop" id="phone" style="--w:760px;height:min(480px,calc(100% - 60px))" aria-label="전화">
+<section class="pop rs" id="phone" style="--w:760px;height:min(480px,calc(100% - 60px))" aria-label="전화">
 <div class="win-bar mbar2"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="tbtn">편집 ⌄</span><span class="tbtn">≡ ⌄</span><span class="sp"></span><span class="tbtn round" aria-hidden="true">⠿</span><span class="srch"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15 L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>검색</span></div>
 <div class="pwrap"><div class="plist"><b class="ph1">최근 통화</b><ul id="callList"></ul></div><div class="pdet" id="callDet"></div></div>
 </section>
-<section class="pop" id="msg" style="--w:820px;height:min(620px,calc(100% - 60px))" aria-label="메시지">
+<section class="pop rs" id="msg" style="--w:820px;height:min(620px,calc(100% - 60px))" aria-label="메시지">
 <div class="win-bar mbar2"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="srch" style="width:190px;margin-left:10px"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15 L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>검색</span><span class="sp"></span><span class="mto" id="msgTo"></span><span class="sp"></span><span class="tbtn round" aria-hidden="true">✎</span></div>
 <div class="mwrap"><ul class="mside" id="msgList"></ul><div class="mthread"><div class="mbody" id="msgBody"></div><div class="minput"><span>iMessage</span></div></div></div>
 </section>
-<section class="pop" id="folder" style="--w:620px;height:min(540px,calc(100% - 60px))" aria-label="폴더">
+<section class="pop rs" id="folder" style="--w:620px;height:min(540px,calc(100% - 60px))" aria-label="폴더">
 <div class="win-bar fbar"><span class="fl3"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span></span><span class="nav2"><b>‹</b><i></i><b class="off">›</b></span><span class="t2" id="fdTitle">폴더</span><span class="sp"></span><span class="vgrp"><b class="on">▦</b><b>☰</b><b>▥</b><b>▭</b></span><span class="vgrp"><b>⋯</b></span><span class="tbtn round"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15 L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
 <div class="fwin2"><nav class="fside2"><span class="fi"><i class="fic2">◷</i>최근 항목</span><span class="fi"><i class="fic2">⚇</i>공유</span><em>즐겨찾기</em><span class="fi"><i class="fic2">A</i>응용 프로그램</span><span class="fi"><i class="fic2">▭</i>데스크탑</span><span class="fi"><i class="fic2">▯</i>문서</span><span class="fi"><i class="fic2">↓</i>다운로드</span><em>위치</em><em>태그</em><span class="fi"><i class="tg" style="border:1.6px solid #8A8A96;background:transparent"></i>무제</span><span class="fi"><i class="tg" style="background:#F0453B"></i>빨간색</span><span class="fi"><i class="tg" style="background:#F2932B"></i>주황색</span></nav><div class="fmain2" id="fdMain"></div></div>
 </section>
