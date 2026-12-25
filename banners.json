@@ -13,7 +13,10 @@
   "img": "assets/banners/1797920833405-haka.webp",
   "name": "haka.webp"
  },
- null,
+ {
+  "img": "assets/banners/1798202927815-43_20261223063744.png",
+  "name": "43_20261223063744.png"
+ },
  {
   "img": "assets/banners/vega.jpg",
   "link": "https://owos2.tistory.com/85",
