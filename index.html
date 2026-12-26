@@ -337,11 +337,35 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 .fmain2 .it{width:90px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#1C1C22}.fmain2 .it .fsv{width:64px;height:50px}
 .fmain2 .none{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;color:#B0B0B8}
 .desk:not(.light) .fl{background:rgba(16,26,56,.6);color:#E6ECFF}
+
+/* 휴대폰: 아이폰 홈 화면 목업 */
+.iosb,.homebar,.pgdots{display:none}
+@media (max-width:760px){
+.menubar{height:44px;padding:0 26px 0 30px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;box-shadow:none}
+.menubar>.left,.menubar>.mright{display:none!important}
+.iosb{display:flex;width:100%;align-items:center;justify-content:space-between;color:#16205A}.iosb b{font-size:16px;font-weight:700;letter-spacing:-.01em;font-family:-apple-system,'SF Pro Text','Noto Sans KR',sans-serif}
+.sbi{display:flex;align-items:center;gap:6px}.sbi svg{fill:currentColor;display:block}
+.desk:not(.light) .iosb{color:#FFFFFF}
+.desk .mapwall,.mw-map{top:54px}.mw-mus{top:calc(70px + var(--mapH,190px))}
+.apps{top:calc(94px + var(--mapH,190px) + var(--wH,150px))!important}
+.pop,.pop.rs{top:44px!important;height:calc(100% - 44px)!important}
+.desk.mapfull .mapwall{top:44px;height:calc(100% - 44px)}.desk.mapfull .mback{top:56px}
+.app .lab{padding:0;background:none!important;box-shadow:none!important;font-size:11px;font-weight:500;color:#16205A;letter-spacing:0}
+.desk:not(.light) .app .lab{color:#FFFFFF}
+.dock{bottom:calc(26px + env(safe-area-inset-bottom));padding:12px 14px;border-radius:32px;background:rgba(255,255,255,.38);border:none;backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:none}
+.desk:not(.light) .dock{background:rgba(30,40,70,.45)}
+.dock .lab{display:none}
+.pgdots{display:flex;position:absolute;z-index:3;left:50%;bottom:calc(122px + env(safe-area-inset-bottom));transform:translateX(-50%);gap:8px}.pgdots i{width:7px;height:7px;border-radius:50%;background:rgba(22,32,90,.25)}.pgdots i.on{background:rgba(22,32,90,.75)}
+.homebar{display:block;position:absolute;z-index:45;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#16205A;opacity:.85;pointer-events:none}
+.desk:not(.light) .homebar{background:#FFFFFF}.desk:not(.light) .pgdots i{background:rgba(255,255,255,.3)}.desk:not(.light) .pgdots i.on{background:#FFFFFF}
+.desk.mapfull .pgdots{display:none}
+}
 </style>
 </head>
 <body>
 <div class="desk">
 <header class="menubar">
+<div class="iosb" aria-hidden="true"><b id="sbTime">9:41</b><span class="sbi"><svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 11.2 L5.6 8.7 a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.4 6.5 a6.5 6.5 0 0 1 9.2 0 l-1.4 1.4 a4.5 4.5 0 0 0 -6.4 0z"/><path d="M1.2 4.3 a9.6 9.6 0 0 1 13.6 0 l-1.4 1.4 a7.6 7.6 0 0 0 -10.8 0z"/></svg><svg viewBox="0 0 27 13" width="27" height="13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2"/><path d="M25 4.5 v4 a2 2 0 0 0 0 -4z" fill-opacity=".45"/></svg></span></div>
 <div class="left"><span class="star" aria-hidden="true">✦</span><span>파일</span><span>보기</span><span>창</span></div>
 <div class="mright"><button type="button" class="mb" id="musBtn" aria-label="뮤직 플레이어" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18 V5 L20 3 V16"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor" stroke="none"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor" stroke="none"/></svg></button><button type="button" class="mb" id="themeBtn" aria-label="라이트 / 다크 모드 바꾸기"><span class="i-moon"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5 A8 8 0 1 1 9.5 4 A6.5 6.5 0 0 0 20 14.5 Z"/></svg></span><span class="i-sun"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5 V5 M12 19 V21.5 M2.5 12 H5 M19 12 H21.5 M5.2 5.2 L6.9 6.9 M17.1 17.1 L18.8 18.8 M5.2 18.8 L6.9 17.1 M17.1 6.9 L18.8 5.2"/></svg></span></button><span id="clock"></span></div>
 </header>
@@ -512,6 +536,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 <button type="button" class="dk" data-open="phone" aria-label="PHONE"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path d="M11.2 6.5 l2.6 4.6 -2.2 2.1 c1.3 2.8 3.4 4.9 6.2 6.2 l2.1 -2.2 4.6 2.6 -1.1 3.9 c-.3 .9 -1.1 1.5 -2 1.4 C13.6 24.4 7.6 18.4 6.9 10.6 c-.1 -.9 .5 -1.7 1.4 -2 z" fill="none" stroke="#1C1C22" stroke-width="2.1" stroke-linejoin="round"/></svg></span></button>
 <button type="button" class="dk" data-open="msg" aria-label="MESSAGE"><span class="tile" style="width:52px;height:52px"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path d="M6 9 c0 -1.7 1.3 -3 3 -3 h14 c1.7 0 3 1.3 3 3 v9 c0 1.7 -1.3 3 -3 3 h-8 l-5 4 v-4 h-1 c-1.7 0 -3 -1.3 -3 -3 z" fill="none" stroke="#1C1C22" stroke-width="2.1" stroke-linejoin="round"/><circle cx="11.5" cy="13.5" r="1.4" fill="#2F45D0"/><circle cx="16" cy="13.5" r="1.4" fill="#2F45D0"/><circle cx="20.5" cy="13.5" r="1.4" fill="#2F45D0"/></svg></span></button>
 </div>
+<div class="pgdots" aria-hidden="true"><i class="on"></i><i></i></div><div class="homebar" aria-hidden="true"></div>
 </div>
 <script>window.MAP_INTRO = true; window.MAP_SHIFT = -140;</script>
 <script src="mapwall.js?v=13"></script>
@@ -741,6 +766,8 @@ function renderWCal() {
   document.getElementById('wcDday').innerHTML = `<span><i class="hrt">♥</i></span><b>D+${dp}</b>`;
 }
 renderWCal(); setInterval(renderWCal, 60000);
+// 휴대폰 상태바 시계
+const sbt = () => { const d = new Date(); document.getElementById('sbTime').textContent = (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); }; sbt(); setInterval(sbt, 15000);
 // ── 날씨 (서울, Open-Meteo)
 (() => {
   const ICON = { sun: '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.5" fill="#FFFFFF"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/></svg>',
