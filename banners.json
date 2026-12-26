@@ -38,15 +38,19 @@
   "name": "love"
  },
  {
-  "img": "assets/banners/v.jpg",
-  "link": "https://pandemonium.tistory.com/",
-  "name": "v"
- },
- {
   "img": "assets/banners/deadcenter.jpg",
   "link": "https://eden.zip",
   "name": "DEAD CENTER",
   "title": "DEAD CENTER — 내 현실은 여기야. 네 옆엔 나고, 내 앞엔 너야."
+ },
+ {
+  "img": "https://hongyejun.me/banner.gif",
+  "link": "https://hongyejun.me"
+ },
+ {
+  "img": "assets/banners/v.jpg",
+  "link": "https://pandemonium.tistory.com/",
+  "name": "v"
  },
  {
   "img": "assets/banners/sekai.jpg",
@@ -89,7 +93,8 @@
   "title": "Love Error Code"
  },
  {
-  "img": "https://hongyejun.me/banner.gif",
-  "link": "https://hongyejun.me"
+  "img": "assets/banners/1798257534288-nunyang.jpeg",
+  "link": "https://nunyang.naru.pub/",
+  "name": "nunyang.jpeg"
  }
 ]
