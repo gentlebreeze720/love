@@ -262,10 +262,11 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 .ph2{display:flex;justify-content:space-between;align-items:baseline}.ph2 span{font-size:11px;color:#8A8FA8}
 .pk{flex:none;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;background:var(--c)}
 .pk i{transform:rotate(45deg);font-style:normal;font-size:10px;font-weight:900;color:#FFFFFF}
-.pwheel{position:absolute;z-index:30;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:radial-gradient(circle,transparent 38px,rgba(22,32,90,.16) 39px);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 10px 30px rgba(22,32,90,.12);animation:pwIn .16s ease-out both}
-.pwheel button{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border:none;border-radius:50%;background:var(--c);opacity:.62;color:#FFFFFF;font:inherit;font-weight:900;font-size:17px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s,opacity .12s}
-.pwheel button small{font-size:10px;margin-top:2px}.pwheel button:hover{opacity:.9;transform:scale(1.1)}
-.pwheel .ctr{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 0 3px rgba(22,32,90,.25)}
+.pwheel{position:absolute;z-index:30;width:240px;height:240px;margin:-120px 0 0 -120px;animation:pwIn .14s ease-out both;filter:drop-shadow(0 8px 20px rgba(22,32,90,.18))}.pwheel svg{display:block;overflow:visible}
+.pwheel .sec{cursor:pointer}.pwheel .sec path{fill:var(--c);fill-opacity:.38;stroke:rgba(255,255,255,.55);stroke-width:1.5;transition:fill-opacity .12s}
+.pwheel .sec.hi path,.pwheel .sec:hover path{fill-opacity:.82}
+.pwheel text{fill:#FFFFFF;text-anchor:middle;font-weight:900;pointer-events:none;paint-order:stroke;stroke:rgba(22,32,90,.25);stroke-width:2px}.pwheel .k{font-size:18px}.pwheel .n{font-size:11px}
+.pwheel .hub{fill:rgba(22,32,90,.28)}.pwheel .dot{fill:#FFFFFF}.pwheel .aim{stroke:#FFFFFF;stroke-width:2.5;stroke-linecap:round;transition:opacity .1s}.pwheel .aim,.pwheel .hub,.pwheel .dot{pointer-events:none}
 @keyframes pwIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .ppin{position:absolute;z-index:4;pointer-events:none;animation:ppOut .5s ease 9.5s forwards}
 .ppin .ring{position:absolute;left:0;top:0;width:110px;height:55px;margin:-27.5px 0 0 -55px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:ppRing 1.6s ease-out 3}
@@ -365,7 +366,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 <div class="wg wwx" id="wwx" aria-label="날씨"><span class="wxc">서울특별시</span><b class="wxt" id="wxT">--°</b><span class="wxi" id="wxI" aria-hidden="true"></span><span class="wxs" id="wxS">불러오는 중</span><span class="wxr" id="wxR"></span></div>
 <div class="wg wtodo" aria-label="할 일"><div class="wth"><b>TODO</b><span id="tdCount"></span></div><ul id="tdList"></ul></div>
 </div>
-<div class="pingbox" aria-label="핑 휠 안내"><div class="ph2"><b class="h">PING WHEEL</b><span>맵 빈 곳 좌클릭</span></div><div class="r"><span class="pk" style="--c:#E2A94E"><i>!</i></span><b>집결</b><span>여기로 모여</span></div><div class="r"><span class="pk" style="--c:#7088DC"><i>?</i></span><b>확인</b><span>뭐가 있어</span></div><div class="r"><span class="pk" style="--c:#5DB48C"><i>✓</i></span><b>이동</b><span>가는 중</span></div><div class="r"><span class="pk" style="--c:#D9707F"><i>✕</i></span><b>위험</b><span>가지 마</span></div></div>
+<div class="pingbox" aria-label="핑 휠 안내"><div class="ph2"><b class="h">PING WHEEL</b><span>우클릭 → 원하는 방향으로 끌기</span></div><div class="r"><span class="pk" style="--c:#E2A94E"><i>!</i></span><b>집결</b><span>여기로 모여</span></div><div class="r"><span class="pk" style="--c:#7088DC"><i>?</i></span><b>확인</b><span>뭐가 있어</span></div><div class="r"><span class="pk" style="--c:#5DB48C"><i>✓</i></span><b>이동</b><span>가는 중</span></div><div class="r"><span class="pk" style="--c:#D9707F"><i>✕</i></span><b>위험</b><span>가지 마</span></div></div>
 <div class="files" aria-label="폴더">
 <button type="button" class="fd" data-folder="Lost"><svg class="fsv" aria-hidden="true" viewBox="0 0 64 50"><path d="M3 9 c0-3 2-5 5-5 h15 c2 0 3 .6 4.2 1.8 L30 9 h26 c3 0 5 2 5 5 v29 c0 3-2 5-5 5 H8 c-3 0-5-2-5-5z" fill="#5FAEE8"/><path d="M3 15 c0-2.2 1.8-4 4-4 h50 c2.2 0 4 1.8 4 4 v28 c0 3-2 5-5 5 H8 c-3 0-5-2-5-5z" fill="url(#fg)"/><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AD3FA"/><stop offset="1" stop-color="#6DBBF0"/></linearGradient></defs></svg><span class="fl">Lost</span></button>
 <button type="button" class="fd" data-folder="and"><svg class="fsv" aria-hidden="true" viewBox="0 0 64 50"><path d="M3 9 c0-3 2-5 5-5 h15 c2 0 3 .6 4.2 1.8 L30 9 h26 c3 0 5 2 5 5 v29 c0 3-2 5-5 5 H8 c-3 0-5-2-5-5z" fill="#5FAEE8"/><path d="M3 15 c0-2.2 1.8-4 4-4 h50 c2.2 0 4 1.8 4 4 v28 c0 3-2 5-5 5 H8 c-3 0-5-2-5-5z" fill="url(#fg)"/><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AD3FA"/><stop offset="1" stop-color="#6DBBF0"/></linearGradient></defs></svg><span class="fl">and</span></button>
@@ -762,12 +763,16 @@ renderWCal(); setInterval(renderWCal, 60000);
   document.getElementById('tdList').innerHTML = TODO.map(([t, x]) => `<li><span class="ck" aria-hidden="true"></span><b class="tt">${t}</b><span class="tx">${x}</span></li>`).join('');
   document.getElementById('tdCount').textContent = TODO.length + '개';
 })();
-// ── 핑 휠: 컴퓨터에서 맵 빈 곳을 좌클릭 → 핑을 골라 맵 위에 꽂기 (맵을 돌리면 같이 돎)
+// ── 핑 휠: 컴퓨터에서 맵을 우클릭 → 누른 채 원하는 방향으로 끌었다 놓으면 그 핑 (그냥 떼면 휠이 남아 클릭으로 고름)
 (() => {
   const P = [['집결', '!', '#E2A94E'], ['확인', '?', '#7088DC'], ['이동', '✓', '#5DB48C'], ['위험', '✕', '#D9707F']]; // 위·오른쪽·아래·왼쪽
-  let wheel = null, wx = 0, wy = 0, pins = [], loop = 0;
+  const R0 = 36, R1 = 112, C = 120;
+  const svg = deskEl.querySelector('.mapwall'); if (!svg) return;
+  let wheel = null, wx = 0, wy = 0, ox = 0, oy = 0, held = false, cur = -1, pins = [], loop = 0;
   const rel = (x, y) => { const d = deskEl.getBoundingClientRect(); return [x - d.left, y - d.top]; };
-  const close = () => { if (wheel) { wheel.remove(); wheel = null; } };
+  const close = () => { if (wheel) { wheel.remove(); wheel = null; } held = false; cur = -1; };
+  const arc = (i) => { const a0 = (-135 + i * 90) * Math.PI / 180, a1 = a0 + Math.PI / 2, p = (r, a) => (C + r * Math.cos(a)).toFixed(1) + ' ' + (C + r * Math.sin(a)).toFixed(1);
+    return `M${p(R0 + 2, a0 + .03)} L${p(R1, a0 + .02)} A${R1} ${R1} 0 0 1 ${p(R1, a1 - .02)} L${p(R0 + 2, a1 - .03)} A${R0 + 2} ${R0 + 2} 0 0 0 ${p(R0 + 2, a0 + .03)}Z`; };
   function place() {
     pins = pins.filter(p => p.el.isConnected);
     pins.forEach(p => { const q = window.mapProject && window.mapProject(p.x, p.y, 0); if (!q) return; const [x, y] = rel(q[0], q[1]); p.el.style.left = x + 'px'; p.el.style.top = y + 'px'; });
@@ -778,20 +783,37 @@ renderWCal(); setInterval(renderWCal, 60000);
     el.className = 'ppin'; el.style.setProperty('--c', c);
     el.innerHTML = `<span class="ring"></span><span class="ring"></span><span class="st"></span><span class="pk"><i>${k}</i></span><span class="lb">${n}</span>`;
     deskEl.appendChild(el); pins.push({ el, x: wx, y: wy }); setTimeout(() => el.remove(), 10200);
-    close(); if (!loop) place();
+    close(); if (window.sfx) sfx('click'); if (!loop) place();
   }
-  window.onMapBlank = (e) => {
-    // 컴퓨터에서 마우스 좌클릭할 때만 (휴대폰 터치·좁은 화면에서는 안 뜸)
-    if (e.pointerType !== 'mouse' || matchMedia('(max-width:760px)').matches) return;
-    if (wheel) { close(); return; }
+  function aim(cx, cy) {
+    if (!wheel) return;
+    const [x, y] = rel(cx, cy), dx = x - ox, dy = y - oy, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx) * 180 / Math.PI;
+    cur = d < R0 * .6 ? -1 : a < -135 || a >= 135 ? 3 : a < -45 ? 0 : a < 45 ? 1 : 2;
+    wheel.querySelectorAll('.sec').forEach((g, j) => g.classList.toggle('hi', j === cur));
+    const ln = wheel.querySelector('.aim'), k = Math.min(d, R1 - 6) / (d || 1);
+    ln.setAttribute('x2', C + dx * k); ln.setAttribute('y2', C + dy * k); ln.style.opacity = cur < 0 ? 0 : 1;
+  }
+  function open(e) {
+    close();
     const g = window.mapGround && window.mapGround(e.clientX, e.clientY); if (!g) return;
-    [wx, wy] = g; const [x, y] = rel(e.clientX, e.clientY);
-    wheel = document.createElement('div'); wheel.className = 'pwheel'; wheel.style.left = x + 'px'; wheel.style.top = y + 'px';
-    wheel.innerHTML = '<span class="ctr"></span>' + P.map(([n, k, c], i) => { const a = [-90, 0, 90, 180][i] * Math.PI / 180; return `<button type="button" style="--c:${c};left:${115 + 76 * Math.cos(a)}px;top:${115 + 76 * Math.sin(a)}px" data-p="${i}">${k}<small>${n}</small></button>`; }).join('');
+    [wx, wy] = g; [ox, oy] = rel(e.clientX, e.clientY); held = true;
+    wheel = document.createElement('div'); wheel.className = 'pwheel'; wheel.style.left = ox + 'px'; wheel.style.top = oy + 'px';
+    const mid = (i, r) => { const a = (-90 + i * 90) * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+    wheel.innerHTML = `<svg viewBox="0 0 ${2 * C} ${2 * C}" width="${2 * C}" height="${2 * C}">` + P.map(([n, k, c], i) => { const [mx, my] = mid(i, (R0 + R1) / 2 + 4);
+      return `<g class="sec" data-p="${i}" style="--c:${c}"><path d="${arc(i)}"/><text x="${mx}" y="${my - 3}" class="k">${k}</text><text x="${mx}" y="${my + 14}" class="n">${n}</text></g>`; }).join('')
+      + `<circle cx="${C}" cy="${C}" r="${R0 - 6}" class="hub"/><line class="aim" x1="${C}" y1="${C}" x2="${C}" y2="${C}"/><circle cx="${C}" cy="${C}" r="4" class="dot"/></svg>`;
     wheel.addEventListener('click', (ev) => { const b = ev.target.closest('[data-p]'); if (b) drop(+b.dataset.p); });
+    wheel.addEventListener('mousemove', (ev) => { if (!held) aim(ev.clientX, ev.clientY); });
+    wheel.addEventListener('contextmenu', (ev) => ev.preventDefault());
     deskEl.appendChild(wheel); if (window.sfx) sfx('click');
-  };
-  document.addEventListener('pointerdown', (e) => { if (wheel && !wheel.contains(e.target)) close(); }, true);
+  }
+  const ok = (e) => e.pointerType === 'mouse' && !matchMedia('(max-width:760px)').matches;
+  svg.addEventListener('contextmenu', (e) => e.preventDefault());
+  svg.addEventListener('pointerdown', (e) => { if (e.button !== 2 || !ok(e)) return; e.stopImmediatePropagation(); e.preventDefault(); open(e); }, true);
+  window.addEventListener('pointermove', (e) => { if (wheel && held) aim(e.clientX, e.clientY); });
+  window.addEventListener('pointerup', (e) => { if (!wheel || !held || e.button !== 2) return; held = false; if (cur >= 0) drop(cur); });
+  svg.addEventListener('pointermove', (e) => { if (wheel && held) e.stopImmediatePropagation(); }, true);
+  document.addEventListener('pointerdown', (e) => { if (wheel && !held && !wheel.contains(e.target)) close(); }, true);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 })();
 // ── 폴더 (파인더 모양, 지금은 비어 있음)
