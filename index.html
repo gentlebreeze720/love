@@ -196,7 +196,7 @@ a.bslot:hover{border-color:#2F45D0}
 .mus{position:absolute;z-index:9;top:32px;right:150px;width:280px;padding:14px;box-sizing:border-box;border-radius:14px;background:rgba(255,255,255,.94);border:1px solid #DCDCE2;box-shadow:0 18px 40px rgba(0,0,0,.28);backdrop-filter:blur(14px);color:#1C1C22;}
 .mus.shut{opacity:0;pointer-events:none;transform:translateY(-6px);animation:none;transition:opacity .15s,transform .15s}
 .mus{transition:opacity .15s,transform .15s}
-.mus .ytwrap{width:252px;height:200px;margin-bottom:12px;border-radius:10px;overflow:hidden;background:#0B1328}
+.mus .ytwrap{position:relative;width:252px;height:200px;margin-bottom:12px;border-radius:10px;overflow:hidden;background:#0B1328}#musCover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mus .ytwrap iframe{display:block;border:0}
 
 .mus .mt{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -347,7 +347,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 </header>
 
 <div class="mus shut" id="mus" role="dialog" aria-label="뮤직 플레이어" aria-hidden="true">
-<div class="ytwrap"><div id="ytBox"></div></div>
+<div class="ytwrap"><div id="ytBox"></div><img id="musCover" alt="" hidden></div>
 <div style="display:flex;gap:12px;align-items:center">
 <div style="min-width:0"><div class="mt" id="musTitle"></div><div class="ma" id="musArtist"></div></div>
 </div>
@@ -1065,32 +1065,41 @@ document.querySelectorAll('.lsw').forEach(b => b.addEventListener('click', () =>
 // 메뉴 막대: 라이트 / 다크 모드
 document.getElementById('themeBtn').addEventListener('click', () => { if (window.setMapTheme) window.setMapTheme(window.getMapTheme() === 'light' ? 'dark' : 'light'); });
 // 메뉴 막대: 뮤직 플레이어 (YouTube 플레이어로 재생)
+// src = 사이트에 올린 음악 파일, yt = 유튜브 영상 ID
 const TRACKS = [
+  { title: 'AFK', artist: 'Vexa (to Yeol-hae)', src: 'assets/music/afk.mp3', art: 'assets/music/afk.jpg' },
   { title: "STAR WALKIN'", artist: 'Lil Nas X', yt: 'HYsz1hP0BFo' }
 ];
+const au = new Audio(); au.preload = 'none';
+const isA = () => !!TRACKS[mi].src;
 const mus = document.getElementById('mus'), musBtn = document.getElementById('musBtn');
 let mi = 0, yt = null, ytReady = false, wantPlay = false, vol = 35;
+au.volume = vol / 100;
 const fmt = (t) => t > 0 && isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '--:--';
-function showMeta() { document.getElementById('musTitle').textContent = TRACKS[mi].title; document.getElementById('musArtist').textContent = TRACKS[mi].artist; }
+function showMeta() { const cv = document.getElementById('musCover'); cv.hidden = !TRACKS[mi].src; if (TRACKS[mi].art) cv.src = TRACKS[mi].art; document.getElementById('musTitle').textContent = TRACKS[mi].title; document.getElementById('musArtist').textContent = TRACKS[mi].artist; }
 function loadYT() {
   if (window.YT || document.getElementById('ytApi')) return;
   const s = document.createElement('script'); s.id = 'ytApi'; s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
 }
 window.onYouTubeIframeAPIReady = () => {
-  yt = new YT.Player('ytBox', { width: '252', height: '200', videoId: TRACKS[mi].yt, playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+  yt = new YT.Player('ytBox', { width: '252', height: '200', videoId: (TRACKS.find(t => t.yt) || {}).yt, playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
     events: {
-      onReady: () => { ytReady = true; yt.setVolume(vol); if (wantPlay) yt.playVideo(); },
-      onStateChange: (e) => { if (e.data === YT.PlayerState.PLAYING) mus.classList.add('playing'); else if (e.data === YT.PlayerState.PAUSED) mus.classList.remove('playing'); else if (e.data === YT.PlayerState.ENDED) go(mi + 1, true); }
+      onReady: () => { ytReady = true; yt.setVolume(vol); if (wantPlay && !isA()) { yt.loadVideoById(TRACKS[mi].yt); } },
+      onStateChange: (e) => { if (isA()) return; if (e.data === YT.PlayerState.PLAYING) mus.classList.add('playing'); else if (e.data === YT.PlayerState.PAUSED) mus.classList.remove('playing'); else if (e.data === YT.PlayerState.ENDED) go(mi + 1, true); }
     } });
 };
 function go(i, play) {
   mi = (i + TRACKS.length) % TRACKS.length; showMeta();
   document.getElementById('musFill').style.width = '0'; document.getElementById('musCur').textContent = '0:00'; document.getElementById('musDur').textContent = '--:--';
-  if (ytReady) { play ? yt.loadVideoById(TRACKS[mi].yt) : yt.cueVideoById(TRACKS[mi].yt); }
+  if (isA()) { if (ytReady) yt.pauseVideo(); au.src = TRACKS[mi].src; if (play) au.play().catch(() => {}); }
+  else { au.pause(); if (play) loadYT(); if (ytReady) { play ? yt.loadVideoById(TRACKS[mi].yt) : yt.cueVideoById(TRACKS[mi].yt); } }
   if (!play) mus.classList.remove('playing');
 }
-function playIt() { wantPlay = true; mus.classList.add('playing'); loadYT(); if (ytReady) yt.playVideo(); }
-function pauseIt() { wantPlay = false; mus.classList.remove('playing'); if (ytReady) yt.pauseVideo(); }
+function playIt() { wantPlay = true; mus.classList.add('playing'); if (isA()) { if (!au.src) au.src = TRACKS[mi].src; au.play().catch(() => {}); return; } loadYT(); if (ytReady) yt.playVideo(); }
+function pauseIt() { wantPlay = false; mus.classList.remove('playing'); au.pause(); if (ytReady) yt.pauseVideo(); }
+au.addEventListener('ended', () => go(mi + 1, true));
+au.addEventListener('play', () => mus.classList.add('playing'));
+au.addEventListener('pause', () => { if (isA()) mus.classList.remove('playing'); });
 function setOpen(open) { mus.classList.toggle('shut', !open); mus.setAttribute('aria-hidden', !open); musBtn.setAttribute('aria-expanded', open); }
 musBtn.addEventListener('click', (e) => {
   e.stopPropagation(); loadYT();
@@ -1101,9 +1110,9 @@ document.addEventListener('pointerdown', (e) => { if (!mus.classList.contains('s
 document.getElementById('musPlay').addEventListener('click', () => mus.classList.contains('playing') ? pauseIt() : playIt());
 document.getElementById('musPrev').addEventListener('click', () => go(mi - 1, mus.classList.contains('playing')));
 document.getElementById('musNext').addEventListener('click', () => go(mi + 1, mus.classList.contains('playing')));
-document.getElementById('musVol').addEventListener('input', (e) => { vol = Math.round(+e.target.value * 100); if (ytReady) yt.setVolume(vol); });
-document.getElementById('musBar').addEventListener('click', (e) => { if (!ytReady) return; const d = yt.getDuration(); if (!d) return; const r = e.currentTarget.getBoundingClientRect(); yt.seekTo((e.clientX - r.left) / r.width * d, true); });
-setInterval(() => { if (!ytReady || !yt.getDuration) return; const c = yt.getCurrentTime(), d = yt.getDuration(); document.getElementById('musFill').style.width = (d ? c / d * 100 : 0) + '%'; document.getElementById('musCur').textContent = fmt(c) === '--:--' ? '0:00' : fmt(c); document.getElementById('musDur').textContent = fmt(d); }, 500);
+document.getElementById('musVol').addEventListener('input', (e) => { vol = Math.round(+e.target.value * 100); au.volume = vol / 100; if (ytReady) yt.setVolume(vol); });
+document.getElementById('musBar').addEventListener('click', (e) => { if (isA()) { if (!au.duration) return; const r = e.currentTarget.getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * au.duration; return; } if (!ytReady) return; const d = yt.getDuration(); if (!d) return; const r = e.currentTarget.getBoundingClientRect(); yt.seekTo((e.clientX - r.left) / r.width * d, true); });
+setInterval(() => { let c, d; if (isA()) { c = au.currentTime; d = au.duration; } else { if (!ytReady || !yt.getDuration) return; c = yt.getCurrentTime(); d = yt.getDuration(); } document.getElementById('musFill').style.width = (d ? c / d * 100 : 0) + '%'; document.getElementById('musCur').textContent = fmt(c) === '--:--' ? '0:00' : fmt(c); document.getElementById('musDur').textContent = fmt(d); }, 500);
 showMeta();
 
 // ── 휴대폰 홈: 맵 위젯 · 독 D-day 배지 · 음악 위젯 ──
@@ -1126,8 +1135,8 @@ showMeta();
     document.getElementById('mwA').textContent = document.getElementById('musArtist').textContent;
     const on = document.getElementById('mus').classList.contains('playing');
     document.querySelector('.mw-mus').classList.toggle('on', on);
-    const v = TRACKS[mi] && TRACKS[mi].yt;
-    if (v) document.querySelector('.mw-mus .art').style.backgroundImage = `url(https://i.ytimg.com/vi/${v}/mqdefault.jpg), linear-gradient(160deg,#2F45D0,#16205A)`;
+    const T = TRACKS[mi] || {}, img = T.art || (T.yt ? `https://i.ytimg.com/vi/${T.yt}/mqdefault.jpg` : '');
+    if (img) document.querySelector('.mw-mus .art').style.backgroundImage = `url(${img}), linear-gradient(160deg,#2F45D0,#16205A)`;
   };
   sync(); new MutationObserver(sync).observe(document.getElementById('mus'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
 })();
