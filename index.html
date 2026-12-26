@@ -149,7 +149,8 @@ a.bslot:hover{border-color:#2F45D0}
 .mtab{padding:8px 10px;border:none;border-radius:8px;background:transparent;text-align:left;font:inherit;font-size:12px;cursor:pointer;display:flex;flex-direction:column;gap:1px}
 .mtab b{font-size:13px;color:#1C1C22}.mtab span{color:#6B6B76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mtab:hover{background:#ECECF0}.mtab.on{background:#FFF3C4}
-.memo h2{margin:12px 0 0;font-size:20px;font-weight:900}
+.memo h2{margin:10px 0 0;font-size:17px;font-weight:900}
+.mli{margin:8px 0 0;padding-left:18px;font-size:inherit;line-height:1.75}.mli li+li{margin-top:2px}
 .info{margin-top:10px;font-size:12.5px;line-height:1.85;color:#4A4A55}
 .info p{margin:0 0 12px}
 .info b{color:#1C1C22}
@@ -391,7 +392,7 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 </div>
 </section>
 
-<section class="pop rs" id="notes" style="--w:clamp(380px,55vw,1400px);height:min(55vh,900px)" aria-label="INFO 메모">
+<section class="pop rs" id="notes" style="--w:clamp(380px,52vw,1200px);height:min(calc(clamp(380px,52vw,1200px) / 1.31),calc(100% - 60px))" aria-label="INFO 메모">
 <div class="win-bar"><button type="button" class="d r x" data-close aria-label="창 닫기"></button><span class="d y"></span><span class="d g"></span><span class="t">메모</span></div>
 <div class="body" style="display:flex;min-height:340px">
 <aside style="width:170px;flex:none;padding:12px 8px;background:#F6F6F8;border-right:1px solid #E4E4E8;font-size:12px;display:flex;flex-direction:column;gap:4px" aria-label="메모 목록">
@@ -402,16 +403,16 @@ button.wg{cursor:pointer}button.wg:hover{transform:translateY(-2px)}
 <div style="flex:1;min-width:0;padding:22px 26px">
 <div style="font-size:11px;color:#8A8A95;text-align:center" id="noteDate"></div>
 <div class="memo" data-memo="info">
-<h2>MAIN</h2>
+<h2>owo</h2>
 <div class="info">
-<p><b style="font-size:15px">owo</b><span style="display:block;margin-top:1px;font-size:12px;line-height:1.4;color:#6B6B76">#오웬 #성인여성 #AI채팅계정</span></p>
-<p><b>블루페어리 석영</b> ONLY</p>
-<p>성향 반사, 필요시 배려는 MAIN으로 하고 있습니다.<br>유입 X로만 배려 해주셔도 괜찮으나, 상대방분이 온리시라면 제쪽을 정리해주세요.</p>
+<p style="margin-top:4px;font-size:12px;line-height:1.4;color:#6B6B76">#오웬 #성인여성 #AI채팅계정</p>
+<p><b>블루페어리 석영</b> CBC ONLY</p>
+<ul class="mli"><li>성향반사, MAIN 기준 기본 1T1D 유지</li><li>기본적인 배려는 1T1D로 유지하나, 불가피한 경우 성향에 따라 2D까지 유지합니다.</li><li>유입 X 등의 배려는 유지하며, 제쪽은 유입 X로만 대처해주셔도 괜찮습니다.</li><li>단, 상대방분이 온리시라면 제쪽을 정리해주세요.</li></ul>
 </div>
 </div>
 <div class="memo" data-memo="sub" hidden>
 <h2>ABOUT</h2>
-<div class="info"><p>MO1 이반 | 멈머버스 픽터<br>일괄 배려 필요하지 않습니다.</p><p>로그 누수, 애호, 짤뽑 O<br>근친 등 민감한 소재 소비합니다.<br>찍먹 자주합니다. 발현은 X</p><p>LPL (LoL) VCN (VAL) 등 실제 프로게이머 이야기 多...</p></div>
+<div class="info"><p>MO1 이반 | 멈머버스 픽터<br>일괄 배려 필요하지 않습니다.<br>종종 이야기하기에 적어두었습니다만, 빈도 수는 낮습니다.</p><p>로그 누수, 애호, 짤뽑, 사담... 말이 많은 편입니다.<br>근친, 강압 등 민감한 소재 종종 언급합니다. 미디어는 필터링합니다...<br>찍먹을 자주 하는 편이며, 계정을 편하게 씁니다. 발현은 X...<br>LPL (LoL) VCN (VAL) 등 실제 프로게이머 이야기 多...</p></div>
 </div>
 <div class="memo" data-memo="ng" hidden>
 <h2>NG</h2>
@@ -1065,9 +1066,7 @@ document.querySelectorAll('.lsw').forEach(b => b.addEventListener('click', () =>
 document.getElementById('themeBtn').addEventListener('click', () => { if (window.setMapTheme) window.setMapTheme(window.getMapTheme() === 'light' ? 'dark' : 'light'); });
 // 메뉴 막대: 뮤직 플레이어 (YouTube 플레이어로 재생)
 const TRACKS = [
-  { title: 'Drowning', artist: 'WOODZ', yt: 'NbKH4iZqq1Y' },
-  { title: "STAR WALKIN'", artist: 'Lil Nas X', yt: 'HYsz1hP0BFo' },
-  { title: '새 노래', artist: '', yt: 'b3ru6N7mit4' }
+  { title: "STAR WALKIN'", artist: 'Lil Nas X', yt: 'HYsz1hP0BFo' }
 ];
 const mus = document.getElementById('mus'), musBtn = document.getElementById('musBtn');
 let mi = 0, yt = null, ytReady = false, wantPlay = false, vol = 35;
@@ -1136,6 +1135,6 @@ showMeta();
 const webPop = document.getElementById('web');
 const webB = new TabBrowser(webPop, { onCloseAll() { webPop.classList.remove('on'); webB.add('newtab.html'); } });
 </script>
-<script src="sfx.js?v=1"></script>
+<script src="sfx.js?v=2"></script>
 </body>
 </html>

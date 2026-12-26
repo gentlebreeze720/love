@@ -36,6 +36,6 @@ a{color:inherit;text-decoration:none}
 // 블루페어리에서 해당 장면을 본 뒤에만 방문 기록에 나타남 (벡사: 로스터 · 위키 / 무음: X)
 document.querySelectorAll('[data-unlock]').forEach(a => { let ok = false; try { ok = !!localStorage.getItem(a.dataset.unlock); } catch (e) {} if (!ok) a.remove(); });
 </script>
-<script src="sfx.js?v=1"></script>
+<script src="sfx.js?v=2"></script>
 </body>
 </html>
