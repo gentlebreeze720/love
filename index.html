@@ -386,6 +386,15 @@ body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-
 #notes aside+div{padding:14px 22px 24px!important;overflow-y:auto}
 #notes .memo h2{font-size:20px}
 }
+
+/* 휴대폰: 실제 화면 크기(430×932)로 그린 뒤 틀 크기에 맞게 축소 → 앱·글씨가 비율대로 작아짐 */
+@media (max-width:760px){
+.desk{width:430px!important;height:932px!important;aspect-ratio:auto;zoom:var(--pk,.84);border-radius:56px;box-shadow:0 0 0 10px #101114,0 0 0 12px #3B3D44,0 28px 70px rgba(22,32,90,.35)}
+.island{top:12px;width:29%;height:34px;border-radius:20px}
+.menubar{height:52px!important;padding:0 30px 0 38px}.iosb b{font-size:16px}
+.desk .mapwall,.mw-map{top:62px}.apps{top:calc(86px + var(--mapH,190px))!important}.pop,.pop.rs{top:52px!important;height:calc(100% - 52px)!important}
+.desk:has(.pop.on) .mapzoom{display:none}.desk{--mapH:230px}
+}
 </style>
 </head>
 <body>
@@ -1199,5 +1208,9 @@ const webPop = document.getElementById('web');
 const webB = new TabBrowser(webPop, { onCloseAll() { webPop.classList.remove('on'); webB.add('newtab.html'); } });
 </script>
 <script src="sfx.js?v=2"></script>
+<script>
+// 휴대폰 틀 축소 비율
+(function(){const f=()=>{const k=Math.min((innerWidth-34)/430,(innerHeight-34)/932,1);document.documentElement.style.setProperty('--pk',k.toFixed(4));};f();addEventListener('resize',f);})();
+</script>
 </body>
 </html>
